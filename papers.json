@@ -146,5 +146,31 @@
     "pdf": "papers/dbhl-narrow-terrain-whole-body-locomotion/original.pdf",
     "cover": "papers/dbhl-narrow-terrain-whole-body-locomotion/assets/figures/fig-01.png",
     "status": "已完成"
+  },
+  {
+    "id": "flexible-object-handling-ilc",
+    "title": "使用学习控制实现机械臂无振动搬运柔性物体",
+    "title_original": "Vibration Free Flexible Object Handling with a Robot Manipulator Using Learning Control",
+    "authors": [
+      "Daniele Ronzani",
+      "Shamil Mamedov",
+      "Jan Swevers"
+    ],
+    "year": 2022,
+    "venue": "arXiv:2211.11076v1",
+    "doi": "10.48550/arXiv.2211.11076",
+    "tags": [
+      "机械臂",
+      "迭代学习控制",
+      "柔性物体",
+      "振动抑制",
+      "最优控制"
+    ],
+    "abstract": "使用机械臂自身的力矩估计学习柔性梁的模型参数和残余动力学，再优化点到点轨迹，以减小运动停止后的振动。",
+    "project": "papers/flexible-object-handling-ilc",
+    "reader": "papers/flexible-object-handling-ilc/translation-reading.html",
+    "pdf": "papers/flexible-object-handling-ilc/original.pdf",
+    "cover": "papers/flexible-object-handling-ilc/assets/figures/fig-01.png",
+    "status": "已完成"
   }
 ]

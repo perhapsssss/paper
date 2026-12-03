@@ -1,0 +1,92 @@
+Fig. 2. Top: error norm along the ILC iterations between
+the predicted, from (12), and the measured output.
+Bottom: comparison of the measured and prediction
+output for ilc and ilc-p at the 10-th iteration.
+4. EXPERIMENTS
+In this section, we describe the experimental setup, the
+task and the ILC settings. Then, we present the experi-
+mental validation of the proposed approach and compare
+it with an existent solution.
+4.1 Setup description
+The setup used to validate our approach consists of a 7-dof
+Franka Emika Panda manipulator and a ﬂexible beam with
+dimensions 60 × 6 × 0.1 cm rigidly attached to the arm’s
+end-eﬀector. The beam is made of stainless steel 316L with
+ρ = 6.3 g/cm3, EI = 1.267 N · m2. The actual inputs to
+the setup are reference joint velocities ˙qr(t) retrieved by
+integrating the joint accelerations ui. The given outputs
+from the setup are joint positions q(t), velocities
+˙q(t)
+and estimated ﬁltered external torques ˆτext(t) at 1kHz as
+detailed in section 2.3.
+4.2 Task deﬁnitions and ILC settings
+To demonstrate the functioning and the eﬀectiveness of
+the proposed ILC we consider the following beam handling
+task: starting from q0 = [−π
+2 , −π
+6 , 0, −2π
+3 , 0, π
+2 , π
+4 ]⊤move
+the end-eﬀector by [0.20 0 −0.20]⊤m relative to {0} within
+0.48 s. The ILC algorithm is initialized with p0 obtained
+analytically from the beam material properties, as detailed
+in (Sakawa et al., 1985), and d0 = 0. The estimation
+problems (10) and (11) consider a horizon of N = 240
+samples with integration interval of 6·10−3 s. Likewise, the
+control and prediction horizons in (12) consist respectively
+of Nc = 48, Np = 144 samples with integration interval of
+10−2 s.
+The proposed ILC approach is compared with the baseline
+approach, described in (Mamedov et al., 2022), that rep-
+resent a special case of the OCP (12) where only the
+parametric model is considered. The model parameters
+used in baseline were determined by means of a data-
+driven method that rely on several ad hoc experiments.
+Fig. 3. Top: comparison of the vibration performance
+metric along the ILC iteration. Bottom: comparison of
+the residual vibrations induced in the measurements
+ˆτ for the ﬁrst and last iteration of ilc and ilc-p and
+for the baseline.
+To quantify the performance of the experiments we deﬁne
+as metric the normalized integral of the absolute value of
+the zero mean residual vibrations (vibrations that persist
+after the end of the motion)
+V = 1
+Nr
+N+Nr
+X
+k=N
+ˆτ −¯ˆτ
+ ,
+(15)
+where ¯ˆτ is the average value of ˆτ and Nr are samples of a
+suﬃciently long time horizon such that it contains several
+of its periods in case of signiﬁcant vibrations. In this paper,
+we consider a time window of 5 s in addition to the task
+motion time.
+4.3 Validation
+The proposed ILC algorithm combines a parametric model
+and a disturbance that represents the residual dynamics.
+To understand its functioning, we perform Algorithm 1
+(ilc) and compare it to the case where the parameter
+estimation does not include the residual dynamics (ilc-
+p), i.e., di = 0. Figure 2 shows that by combining the
+parametric and the disturbance models, the ilc more
+accurately predicts the output with respect to ilc-p,
+especially the residual vibrations. This result motivates the
+need to learn the residual dynamics and leverage it via the
+extended prediction horizon cost (14). Figure 3 compares
+the performance of both ilc, ilc-p and the baseline. The
+top ﬁgures shows the evolution of the residual vibrations as
+a function of the ILC iterations. ilc achieves nearly zero
+residual after a short time interval, especially compared
+to the ﬁrst experiment that exploits the analytical model.
+Despite of that, ilc-p still achieve a considerable reduction
+of the vibration w.r.t the initial experiment and obtains a
+comparable vibration suppression to baseline. Note that
+ilc and ilc-p learn the model parameter by exploiting
+the execution of the task, while baseline requires ad-
+hoc experiments prior to the task. A visual demonstration
+of the experiments can be found at https://youtu.be/
+c8vi91NDlkg.

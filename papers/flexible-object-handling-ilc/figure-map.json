@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fig-01",
+    "source_page": 2,
+    "path": "assets/figures/fig-01.png",
+    "caption_id": "fig-01-caption",
+    "caption_zh": "**图 1.** 用长度为 $l$、集中质量为 $m$ 的简单摆近似安装在机械臂末端的梁。摆通过刚度为 $k$、阻尼为 $c$ 的被动转动关节连接到末端。",
+    "status": "cropped"
+  },
+  {
+    "id": "fig-02",
+    "source_page": 5,
+    "path": "assets/figures/fig-02.png",
+    "caption_id": "fig-02-caption",
+    "caption_zh": "**图 2.** 上：各轮 ILC 迭代中，式（12）预测输出与测量输出之间的误差范数。下：ILC 与 ILC-P 在第 10 次迭代的测量输出和预测输出。",
+    "status": "cropped"
+  },
+  {
+    "id": "fig-03",
+    "source_page": 5,
+    "path": "assets/figures/fig-03.png",
+    "caption_id": "fig-03-caption",
+    "caption_zh": "**图 3.** 上：随 ILC 迭代变化的振动性能指标。下：ILC 和 ILC-P 各自第一轮与最后一轮，以及基线方案的测量力矩 $\\hat\\tau$ 中的残余振动。",
+    "status": "cropped"
+  }
+]

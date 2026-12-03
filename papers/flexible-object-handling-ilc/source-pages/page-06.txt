@@ -1,0 +1,130 @@
+5. CONCLUSION
+This paper proposes an ILC algorithm for vibration free
+ﬂexible object handling with a robot manipulator. As-
+suming that the beam handling is repetitive, this paper
+extends the work by Mamedov et al. (2022). We present
+a measurement model for the external torque induced by
+the ﬂexible object that accounts for the estimation error
+introduced by the manipulator software. The model en-
+ables learning of a parametric model and residual dynam-
+ics without relying on any exteroceptive sensors. Unlike
+other ILC approaches, the proposed algorithm introduces
+a PTP optimal control strategy that accounts for residual
+vibration, nonlinear kinematics and physical limits of the
+manipulator. The approach is experimentally validated
+and shows a threefold improvement compared with the
+available state-of-the-art method. This result is mainly
+due to estimating and exploiting the residual dynamics.
+This work can provide a solution for learning PTP mo-
+tion primitives useful for executing more challenging and
+industrially relevant handling tasks.
+REFERENCES
+Andersson, J.A.E., Gillis, J., Horn, G., Rawlings, J.B.,
+and Diehl, M. (2019). CasADi – A software framework
+for nonlinear optimization and optimal control. Math-
+ematical Programming Computation, 11(1), 1–36. doi:
+10.1007/s12532-018-0139-4.
+Arimoto, S., Kawamura, S., and Miyazaki, F. (1984).
+Bettering operation of Robots by learning.
+Journal
+of Robotic Systems, 1(2), 123–140.
+doi:10.1002/rob.
+4620010203.
+Boyd, S. and Vandenberghe, L. (2004). Convex Optimiza-
+tion. Cambridge University Press.
+Bristow, D.A., Tharayil, M., and Alleyne, A.G. (2006).
+Survey Of Iterative Learning Control: A Learning-Based
+Method for High-Performance Tracking Control. IEEE
+Control Systems, 26(3), 96–114. doi:10.1109/MCS.2006.
+1636313.
+Carpentier, J., Saurel, G., Buondonno, G., Mirabel, J.,
+Lamiraux, F., Stasse, O., and Mansard, N. (2019). The
+pinocchio c++ library – a fast and ﬂexible implemen-
+tation of rigid body dynamics algorithms and their an-
+alytical derivatives. In IEEE International Symposium
+on System Integrations (SII).
+Freeman, C.T. (2011).
+Constrained Point-to-Point Iter-
+ative Learning Control.
+IFAC Proceedings Volumes,
+44(1), 3611–3616.
+doi:10.3182/20110828-6-IT-1002.
+00231.
+Kapsalas, C.N., Sakellariou, J.S., Koustoumpardis, P.N.,
+and Aspragathos, N.A. (2018). An ARX-based method
+for the vibration control of ﬂexible beams manipulated
+by industrial robots. Robotics and Computer-Integrated
+Manufacturing, 52, 76–91. doi:10.1016/j.rcim.2017.11.
+001.
+Ko¸c, O., Maeda, G., and Peters, J. (2019). Optimizing the
+Execution of Dynamic Robot Movements with Learning
+Control. IEEE Transactions on Robotics, 35(4), 909–
+924. doi:10.1109/TRO.2019.2906558.
+Mamedov, S., Astudillo, A., Ronzani, D., Decr´e, W., No¨el,
+J.P., and Swevers, J. (2022).
+An optimal open-loop
+strategy for handling a ﬂexible beam with a robot
+manipulator. arXiv preprint arXiv:2210.00578.
+Mamedov, S. and Mikhel, S. (2020). Practical aspects of
+model-based collision detection. Frontiers in Robotics
+and AI, 7, 571574.
+Petrea, R.A.B., Bertoni, M., and Oboe, R. (2021). On the
+interaction force sensing accuracy of franka emika panda
+robot. In IECON 2021–47th Annual Conference of the
+IEEE Industrial Electronics Society, 1–6. IEEE.
+Saadat, M. and Nan, P. (2002). Industrial applications of
+automatic manipulation of ﬂexible materials. Industrial
+Robot, 29(5), 434–442. doi:10.1108/01439910210440255.
+Sakawa, Y., Matsuno, F., and Fukushima, S. (1985).
+Modeling and feedback control of a ﬂexible arm. Journal
+of Robotic Systems, 2(4), 453–472.
+doi:10.1002/rob.
+4620020409.
+Sciavicco, L. and Siciliano, B. (2001). Modelling and con-
+trol of robot manipulators. Springer Science & Business
+Media.
+Singer, N.C. and Seering, W.P. (1990). Preshaping Com-
+mand Inputs to Reduce System Vibration. Journal of
+Dynamic Systems, Measurement, and Control, 112(1),
+76–82. doi:10.1115/1.2894142.
+Son, T.D., Ahn, H.S., and Moore, K.L. (2013). Iterative
+learning control in optimal tracking problems with spec-
+iﬁed data points. Automatica, 49(5), 1465–1472. doi:
+10.1016/J.AUTOMATICA.2013.02.008.
+Steinhauser, A. and Swevers, J. (2017). Iterative Learning
+of Feasible Time-optimal Trajectories for Robot Manip-
+ulators. IFAC-PapersOnLine, 50(1), 12095–12100. doi:
+10.1016/j.ifacol.2017.08.2123.
+Van De Wijdeven, J. and Bosgra, O. (2008).
+Residual
+vibration suppression using Hankel iterative learning
+control. International Journal of Robust and Nonlinear
+Control, 18(10), 1034–1051. doi:10.1002/rnc.1228.
+Verschueren, R., Ferreau, H.J., Zanarini, A., Mercangoz,
+M., and Diehl, M. (2018). A stabilizing nonlinear model
+predictive control scheme for time-optimal point-to-
+point motions. 2017 IEEE 56th Annual Conference on
+Decision and Control, CDC 2017, 2018-January, 2525–
+2530. doi:10.1109/CDC.2017.8264024.
+Volckaert, M., Diehl, M., and Swevers, J. (2013). General-
+ization of norm optimal ILC for nonlinear systems with
+constraints. Mechanical Systems and Signal Processing,
+39(1-2), 280–296. doi:10.1016/j.ymssp.2013.03.009.
+W¨achter, A. and Biegler, L.T. (2006). On the implemen-
+tation of an interior-point ﬁlter line-search algorithm
+for large-scale nonlinear programming.
+Mathematical
+programming, 106(1), 25–57.
+Wang, C., Zheng, M., Wang, Z., Peng, C., and Tomizuka,
+M. (2018).
+Robust iterative learning control for vi-
+bration suppression of industrial robot manipulators.
+Journal of Dynamic Systems, Measurement and Con-
+trol, Transactions of the ASME, 140(1). doi:10.1115/1.
+4037265.
+Zhou, T., Goldenberg, A.A., and Zu, J.W. (2002). Modal
+force based input shaper for vibration suppression of
+ﬂexible payloads.
+Proceedings - IEEE International
+Conference on Robotics and Automation, 3(May), 2430–
+2435. doi:10.1109/robot.2002.1013596.

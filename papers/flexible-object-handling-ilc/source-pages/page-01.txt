@@ -1,0 +1,83 @@
+Vibration Free Flexible Object Handling
+with a Robot Manipulator Using Learning
+Control
+Daniele Ronzani1 ∗Shamil Mamedov1 ∗Jan Swevers ∗
+∗MECO Research Team, Dept. of Mechanical Engineering,
+KU Leuven, Belgium (e-mail: ﬁrstname.lastname@kuleuven.be)
+and DMMS lab, Flanders Make, Leuven, Belgium.
+Abstract: Many industries extensively use ﬂexible materials. Eﬀective approaches for handling
+ﬂexible objects with a robot manipulator must address residual vibrations. Existing solutions
+rely on complex models, use additional instrumentation for sensing the vibrations, or do not
+exploit the repetitive nature of most industrial tasks. This paper develops an iterative learning
+control approach that jointly learns model parameters and residual dynamics using only the
+interoceptive sensors of the robot. The learned model is subsequently utilized to design optimal
+point-to-point (PTP) trajectories that accounts for residual vibration, nonlinear kinematics of
+the manipulator and joint limits. We experimentally show that the proposed approach reduces
+the residual vibrations by an order of magnitude compared with optimal vibration suppression
+using the analytical model and threefold compared with the available state-of-the-art method.
+These results demonstrate that eﬀective handling of a ﬂexible object does not require neither
+complex models nor additional instrumentation.
+Keywords: Iterative Learning Control, Vibration Suppression, Robotic Manipulation
+1. INTRODUCTION
+Innovative solutions in many industries require lighter,
+more durable, and often, consequently, ﬂexible materials
+(Saadat and Nan, 2002). Applying standard solutions from
+rigid object manipulation to objects made from novel ﬂex-
+ible materials lead to large vibrations. Existing feedback
+solutions require accurate sensing of the vibrations using
+an additional sensors and complex analytical or data-
+driven models. On the other hand, existing feedforward
+solutions increase the task execution time (Singer and
+Seering, 1990). Therefore, the industry can substantially
+beneﬁt from new eﬀective, yet simple solutions for ﬂexible
+object handling.
+In this paper we address the general problem of manip-
+ulating a ﬂexible beam with a rigid robot arm (Kapsalas
+et al., 2018). We focus on solutions that do not use ex-
+teroceptive sensors for sensing vibrations of the beam –
+such as external force-torque sensors at the end-eﬀector or
+position tracking system – only a joint torque estimator,
+available in the manipulator software, is used. Recently
+Mamedov et al. (2022) showed that using simple pendulum
+approximation of the beam and trajectory optimization,
+they can handle ﬂexible objects better than existing meth-
+ods. However, some residual vibration were still present.
+Assuming that the beam handling is repetitive, this paper
+extends the work by Mamedov et al. (2022) and investi-
+gates whether vibrations can be further reduced by Itera-
+1 These authors contributed equally.
+⋆This research was supported by the FWO-Vlaanderen through
+SBO project ELYSA for cobot applications (S001821N).
+tive Learning Control (ILC). A typical ILC algorithm uses
+the output error of the current task execution to update
+the input of the next run (Bristow et al., 2006). Robotic
+manipulators have been a common application for such
+learning techniques since its ﬁrst mention (Arimoto et al.,
+1984) to more recent advances (Ko¸c et al., 2019). Gen-
+erating a feasible input for robot manipulators with ILC
+requires the algorithm to cope with nonlinear dynamics
+and hard joint constraints. Wang et al. (2018) used a ﬁlter-
+based ILC with linearized model that demands a robust
+H∞design to account for such approximation. Steinhauser
+and Swevers (2017) obtained feasible trajectories with an
+optimization-based ILC formulation where the the nonlin-
+ear dynamics and joint constraints were directly accounted
+for. In this paper we adopt a similar optimization-based
+strategy. Speciﬁcally, the problem at hand requires de-
+signing a PTP trajectory for the manipulator which does
+not result in residual vibrations of the beam. Several ILC
+techniques for optimizing PTP trajectories are available,
+e.g. Freeman (2011), Son et al. (2013), however they do
+not consider residual vibrations after motion. In contrast,
+Van De Wijdeven and Bosgra (2008) proposed a vibration
+suppression ILC that is, however, based on a predeﬁned
+trajectory. Nonetheless, their method accounts for residual
+vibrations by formulating the problem with a separate
+control and prediction horizon similar to the proposed ILC.
+This paper proposes a vibration suppression ILC for ﬂex-
+ible object handling with a robot manipulator. The ap-
+proach exploits the generic formulation from Volckaert
+et al. (2013) of an explicit learning and control steps,
+shown to be equivalent to a norm-optimal ILC. The learn-
+ing step consists of two estimation problems: the ﬁrst,
+arXiv:2211.11076v1  [cs.RO]  20 Nov 2022

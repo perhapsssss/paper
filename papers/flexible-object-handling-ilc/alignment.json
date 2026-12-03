@@ -1,0 +1,1314 @@
+[
+  {
+    "id": "block-001",
+    "type": "title",
+    "section": "使用学习控制实现机械臂无振动搬运柔性物体",
+    "source_ids": [
+      "1:0"
+    ],
+    "translation_ids": [
+      "zh-block-001"
+    ],
+    "source": "# Vibration Free Flexible Object Handling with a Robot Manipulator Using Learning Control",
+    "translation": [
+      "# 使用学习控制实现机械臂无振动搬运柔性物体"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-002",
+    "type": "paragraph",
+    "section": "使用学习控制实现机械臂无振动搬运柔性物体",
+    "source_ids": [
+      "1:1,2,12"
+    ],
+    "translation_ids": [
+      "zh-block-002"
+    ],
+    "source": "Daniele Ronzani1 ∗Shamil Mamedov1 ∗Jan Swevers ∗ ∗MECO Research Team, Dept. of Mechanical Engineering, KU Leuven, Belgium (e-mail: firstname.lastname@kuleuven.be) and DMMS lab, Flanders Make, Leuven, Belgium. arXiv:2211.11076v1 [cs.RO] 20 Nov 2022",
+    "translation": [
+      "Daniele Ronzani、Shamil Mamedov、Jan Swevers\n\n比利时鲁汶大学机械工程系 MECO 研究团队及 Flanders Make 鲁汶 DMMS 实验室。\n\narXiv:2211.11076v1，2022 年 11 月 20 日。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-003",
+    "type": "abstract",
+    "section": "使用学习控制实现机械臂无振动搬运柔性物体",
+    "source_ids": [
+      "1:3"
+    ],
+    "translation_ids": [
+      "zh-block-003"
+    ],
+    "source": "## Abstract\n\nMany industries extensively use flexible materials. Effective approaches for handling flexible objects with a robot manipulator must address residual vibrations. Existing solutions rely on complex models, use additional instrumentation for sensing the vibrations, or do not exploit the repetitive nature of most industrial tasks. This paper develops an iterative learning control approach that jointly learns model parameters and residual dynamics using only the interoceptive sensors of the robot. The learned model is subsequently utilized to design optimal point-to-point (PTP) trajectories that accounts for residual vibration, nonlinear kinematics of the manipulator and joint limits. We experimentally show that the proposed approach reduces the residual vibrations by an order of magnitude compared with optimal vibration suppression using the analytical model and threefold compared with the available state-of-the-art method. These results demonstrate that effective handling of a flexible object does not require neither complex models nor additional instrumentation.",
+    "translation": [
+      "## 摘要\n\n许多行业大量使用柔性材料。机械臂要有效搬运柔性物体，必须处理残余振动。现有方案往往依赖复杂模型、使用额外仪器测量振动，或未利用大多数工业任务的重复性。本文提出一种迭代学习控制（Iterative Learning Control, ILC）方法，仅使用机器人的内部传感信息，同时学习模型参数和残余动力学。随后利用学习所得的模型设计最优点到点（Point-to-Point, PTP）轨迹，将残余振动、机械臂的非线性运动学及关节限制纳入设计。实验表明，与采用解析模型的最优抑振相比，本方法将残余振动降低约一个数量级；与已有先进方法相比，降至约三分之一。这些结果表明，可以在无需复杂模型和附加仪器的情况下有效搬运柔性物体。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-004",
+    "type": "paragraph",
+    "section": "使用学习控制实现机械臂无振动搬运柔性物体",
+    "source_ids": [
+      "1:4"
+    ],
+    "translation_ids": [
+      "zh-block-004"
+    ],
+    "source": "Keywords: Iterative Learning Control, Vibration Suppression, Robotic Manipulation",
+    "translation": [
+      "**关键词：** 迭代学习控制、振动抑制、机器人操作。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-005",
+    "type": "heading",
+    "section": "1. 引言",
+    "source_ids": [
+      "1:5"
+    ],
+    "translation_ids": [
+      "zh-block-005"
+    ],
+    "source": "## 1. INTRODUCTION",
+    "translation": [
+      "## 1. 引言"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-006",
+    "type": "paragraph",
+    "section": "1. 引言",
+    "source_ids": [
+      "1:6"
+    ],
+    "translation_ids": [
+      "zh-block-006"
+    ],
+    "source": "Innovative solutions in many industries require lighter, more durable, and often, consequently, flexible materials (Saadat and Nan, 2002). Applying standard solutions from rigid object manipulation to objects made from novel flexible materials lead to large vibrations. Existing feedback solutions require accurate sensing of the vibrations using an additional sensors and complex analytical or datadriven models. On the other hand, existing feedforward solutions increase the task execution time (Singer and Seering, 1990). Therefore, the industry can substantially benefit from new effective, yet simple solutions for flexible object handling.",
+    "translation": [
+      "许多行业的创新方案要求材料更轻、更耐用，因此往往也更柔软（Saadat 和 Nan，2002）。如果直接把刚性物体的标准操作方法用于由新型柔性材料制成的物体，就会产生较大的振动。现有反馈方案需要通过额外传感器精确测量振动，并采用复杂的解析模型或数据驱动模型。现有前馈方案则会延长任务执行时间（Singer 和 Seering，1990）。因此，工业应用可以从新的、简洁有效的柔性物体搬运方案中受益。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-007",
+    "type": "paragraph",
+    "section": "1. 引言",
+    "source_ids": [
+      "1:7"
+    ],
+    "translation_ids": [
+      "zh-block-007"
+    ],
+    "source": "In this paper we address the general problem of manipulating a flexible beam with a rigid robot arm (Kapsalas et al., 2018). We focus on solutions that do not use exteroceptive sensors for sensing vibrations of the beam – such as external force-torque sensors at the end-effector or position tracking system – only a joint torque estimator, available in the manipulator software, is used. Recently Mamedov et al. (2022) showed that using simple pendulum approximation of the beam and trajectory optimization, they can handle flexible objects better than existing methods. However, some residual vibration were still present.",
+    "translation": [
+      "本文研究刚性机械臂操作柔性梁这一一般性问题（Kapsalas 等，2018）。我们关注无需外部感知传感器测量梁振动的方案，例如无需末端外置力与力矩传感器或位置跟踪系统，只使用机械臂软件自带的关节力矩估计器。Mamedov 等（2022）表明，将梁近似为简单摆并优化轨迹，可以取得优于已有方法的搬运效果，但仍会留下部分残余振动。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-008",
+    "type": "paragraph",
+    "section": "1. 引言",
+    "source_ids": [
+      "1:8,10"
+    ],
+    "translation_ids": [
+      "zh-block-008"
+    ],
+    "source": "Assuming that the beam handling is repetitive, this paper extends the work by Mamedov et al. (2022) and investigates whether vibrations can be further reduced by Iterative Learning Control (ILC). A typical ILC algorithm uses the output error of the current task execution to update the input of the next run (Bristow et al., 2006). Robotic manipulators have been a common application for such learning techniques since its first mention (Arimoto et al., 1984) to more recent advances (Ko ̧c et al., 2019). Generating a feasible input for robot manipulators with ILC requires the algorithm to cope with nonlinear dynamics and hard joint constraints. Wang et al. (2018) used a filterbased ILC with linearized model that demands a robust H∞design to account for such approximation. Steinhauser and Swevers (2017) obtained feasible trajectories with an optimization-based ILC formulation where the the nonlinear dynamics and joint constraints were directly accounted for. In this paper we adopt a similar optimization-based strategy. Specifically, the problem at hand requires designing a PTP trajectory for the manipulator which does not result in residual vibrations of the beam. Several ILC techniques for optimizing PTP trajectories are available, e.g. Freeman (2011), Son et al. (2013), however they do not consider residual vibrations after motion. In contrast, Van De Wijdeven and Bosgra (2008) proposed a vibration suppression ILC that is, however, based on a predefined trajectory. Nonetheless, their method accounts for residual vibrations by formulating the problem with a separate control and prediction horizon similar to the proposed ILC.",
+    "translation": [
+      "在梁的搬运任务具有重复性的假设下，本文延续 Mamedov 等（2022）的工作，研究能否通过 ILC 进一步减小振动。典型的 ILC 算法用当前任务执行时的输出误差更新下一次运行的输入（Bristow 等，2006）。机械臂是这类学习技术的常见应用，从早期的 Arimoto 等（1984）到较新的 Koç 等（2019）均有研究。要用 ILC 为机械臂生成可行输入，算法必须处理非线性动力学和关节硬约束。Wang 等（2018）使用基于滤波器的 ILC 和线性化模型，需要用鲁棒 $H_\\infty$ 设计弥补近似误差。Steinhauser 和 Swevers（2017）使用基于优化的 ILC，在问题中直接考虑非线性动力学及关节约束，从而得到可行轨迹。本文采用类似的优化思路，具体目标是设计使柔性梁不产生残余振动的机械臂 PTP 轨迹。已有若干面向 PTP 轨迹优化的 ILC 方法（Freeman，2011；Son 等，2013），但它们没有考虑运动结束后的残余振动。Van De Wijdeven 和 Bosgra（2008）提出的抑振 ILC 能处理残余振动，但需要预定义轨迹。该工作通过区分控制时域与预测时域纳入残余振动，这与本文的方法类似。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-009",
+    "type": "paragraph",
+    "section": "1. 引言",
+    "source_ids": [
+      "1:11;2:0"
+    ],
+    "translation_ids": [
+      "zh-block-009"
+    ],
+    "source": "This paper proposes a vibration suppression ILC for flexible object handling with a robot manipulator. The approach exploits the generic formulation from Volckaert et al. (2013) of an explicit learning and control steps, shown to be equivalent to a norm-optimal ILC. The learning step consists of two estimation problems: the first, to learn a simple yet effective parametric model that approximates the flexible beam and considers the nonlinear kinematics of the robot manipulator; the second, to learn an equivalent output disturbance to account for the residual dynamics. Finally, in the control step, we formulate a vibration suppression Optimal Control Problem (OCP) for PTP motions that exploits the learned dynamics and accounts for input and joints limits. Namely, we make the following contributions:",
+    "translation": [
+      "本文提出一种用于机械臂搬运柔性物体的抑振 ILC。我们采用 Volckaert 等（2013）的通用表述，将学习与控制作为显式的两个步骤。已有研究表明，该表述与范数最优 ILC 等价。学习步骤包含两个估计问题：首先学习一个简单而有效的参数模型，在近似柔性梁的同时考虑机械臂的非线性运动学；其次学习一个等效输出扰动，用来描述残余动力学。在控制步骤中，我们利用学习所得的动力学，针对 PTP 运动建立一个抑振最优控制问题（Optimal Control Problem, OCP），并纳入输入与关节限制。具体贡献如下。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-010",
+    "type": "paragraph",
+    "section": "1. 引言",
+    "source_ids": [
+      "2:1"
+    ],
+    "translation_ids": [
+      "zh-block-010"
+    ],
+    "source": "• a measurement model for the external torque induced by a flexible object at the end-effector that accounts for the estimation error of the external torque provided by the manipulator software; • a generalization of OCP formulation from (Mamedov et al., 2022) that leverages the learned residual dynamics and exploit a time-optimal-like formulation to induce zero residual vibration; • experimental validation of the ILC scheme.",
+    "translation": [
+      "- 建立柔性物体在末端执行器处诱发外部力矩的测量模型，并纳入机械臂软件给出的外部力矩估计误差。\n- 推广 Mamedov 等（2022）的 OCP，利用学到的残余动力学和类似时间最优的表述，使运动结束后尽快达到零残余振动。\n- 通过实验验证 ILC 方案。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-011",
+    "type": "paragraph",
+    "section": "1. 引言",
+    "source_ids": [
+      "2:2"
+    ],
+    "translation_ids": [
+      "zh-block-011"
+    ],
+    "source": "This paper is organized as follows: Section 2 addresses the modeling of the robot arm, beam and external torque sensing. Section 3 discusses the proposed ILC algorithm. Section 4 presents experimental results, followed by a discussion. Section 5 concludes the paper.",
+    "translation": [
+      "第 2 节建立机械臂、柔性梁和外部力矩感知的模型。第 3 节介绍 ILC 算法。第 4 节给出实验结果与讨论，第 5 节总结全文。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-012",
+    "type": "paragraph",
+    "section": "1. 引言",
+    "source_ids": [
+      "1:9"
+    ],
+    "translation_ids": [
+      "zh-block-012"
+    ],
+    "source": "1 These authors contributed equally. ⋆This research was supported by the FWO-Vlaanderen through SBO project ELYSA for cobot applications (S001821N).",
+    "translation": [
+      "Daniele Ronzani 与 Shamil Mamedov 贡献相同。本研究由 FWO-Vlaanderen 通过协作机器人应用相关的 SBO 项目 ELYSA（S001821N）资助。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-013",
+    "type": "heading",
+    "section": "2. 建模",
+    "source_ids": [
+      "2:3"
+    ],
+    "translation_ids": [
+      "zh-block-013"
+    ],
+    "source": "## 2. MODELING",
+    "translation": [
+      "## 2. 建模"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-014",
+    "type": "paragraph",
+    "section": "2. 建模",
+    "source_ids": [
+      "2:4"
+    ],
+    "translation_ids": [
+      "zh-block-014"
+    ],
+    "source": "The vibration suppression OCP PTP motion controller requires a system model. Flexible objects are infinite dimensional systems; they are accurately modeled by partial differential equations (PDE) that are computationally demanding to solve and are seldom used in control and trajectory optimization. In robotics, for computationally tractable modeling of flexible objects, researchers make simplifying assumptions to convert PDE to ordinary differential equations (Sakawa et al., 1985; Zhou et al., 2002). The model parameters in the above-mentioned methods are obtained from CAD models because otherwise, in practice, it is difficult to estimate them. Data-driven methods approach modeling beam dynamics differently; they infer the model structure from data (Kapsalas et al., 2018). For modeling the beam we adapt the simple lumped modeling approach from Mamedov et al. (2022) and briefly describe it in this section for completeness.",
+    "translation": [
+      "使用 OCP 实现 PTP 运动抑振需要系统模型。柔性物体是无限维系统，偏微分方程（PDE）能够准确描述其行为，但求解成本较高，因此在控制和轨迹优化中较少使用。为了让机器人中的柔性物体模型便于计算，研究者采用简化假设，将 PDE 转化为常微分方程（Sakawa 等，1985；Zhou 等，2002）。这些方法从 CAD 模型获得参数，因为实践中很难用其他方式估计。数据驱动方法则通过数据推断梁的模型结构（Kapsalas 等，2018）。本文沿用 Mamedov 等（2022）的简单集中参数模型，下文简述该模型。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-015",
+    "type": "heading",
+    "section": "2.1 机械臂动力学",
+    "source_ids": [
+      "2:5"
+    ],
+    "translation_ids": [
+      "zh-block-015"
+    ],
+    "source": "### 2.1 Manipulator dynamics",
+    "translation": [
+      "### 2.1 机械臂动力学"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-016",
+    "type": "paragraph",
+    "section": "2.1 机械臂动力学",
+    "source_ids": [
+      "2:6"
+    ],
+    "translation_ids": [
+      "zh-block-016"
+    ],
+    "source": "For a robot arm with ndof degrees of freedom (dof), let q ∈Rndof be the vector of joint positions and assume that: Assumption 1. The robot joint controller can accurately track the given joint reference trajectories.",
+    "translation": [
+      "对于具有 $n_{\\mathrm{dof}}$ 个自由度的机械臂，令 $q\\in\\mathbb R^{n_{\\mathrm{dof}}}$ 表示关节位置向量。**假设 1：** 机器人的关节控制器能够准确跟踪给定的关节参考轨迹。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-017",
+    "type": "paragraph",
+    "section": "2.1 机械臂动力学",
+    "source_ids": [
+      "2:7"
+    ],
+    "translation_ids": [
+      "zh-block-017"
+    ],
+    "source": "Then, a double integrator model suffices to accurately describes the manipulators dynamics:",
+    "translation": [
+      "于是，可用双积分器描述机械臂动力学，其中 $\\ddot q$ 为关节加速度向量，$u$ 为输入，即参考关节加速度。两者均属于 $\\mathbb R^{n_{\\mathrm{dof}}}$。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-01",
+    "type": "equation",
+    "section": "2.1 机械臂动力学",
+    "source_ids": [
+      "2:7"
+    ],
+    "translation_ids": [
+      "zh-eq-01"
+    ],
+    "source": "$$\\ddot q=u.\\tag{1}$$",
+    "translation": [
+      "$$\\ddot q=u.\\tag{1}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-019",
+    "type": "heading",
+    "section": "2.2 末端执行器上的柔性梁动力学",
+    "source_ids": [
+      "2:8,9,11"
+    ],
+    "translation_ids": [
+      "zh-block-019"
+    ],
+    "source": "### 2.2 Beam dynamics on the end-effector\n\nFor modeling the beam dynamics manipulated by a robot arm, we make another critical and simplifying assumption: Assumption 2. The beam can be approximated by a simple pendulum of mass m and lenght l connected to the end-effector of a robot arm through passive revolute joint with stiffness k and damping c, as shown in Fig. 1.",
+    "translation": [
+      "### 2.2 末端执行器上的柔性梁动力学\n\n对机械臂操作的柔性梁建模时，引入以下关键的简化假设。**假设 2：** 将梁近似为质量 $m$、长度 $l$ 的简单摆，经由刚度为 $k$、阻尼为 $c$ 的被动转动关节连接到机械臂末端，如图 1 所示。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "fig-01-caption",
+    "type": "caption",
+    "section": "2.2 末端执行器上的柔性梁动力学",
+    "source_ids": [
+      "2:10"
+    ],
+    "translation_ids": [
+      "zh-fig-01-caption"
+    ],
+    "source": "Fig. 1. Approximation of a beam attached to the end-effector of a robot arm with a simple pendulum of length l and a lumped mass m connected to the end-effector through a passive revolute joint with stiffness k and damping c.",
+    "translation": [
+      "![图 1：柔性梁的等效摆模型](assets/figures/fig-01.png)\n\n**图 1.** 用长度为 $l$、集中质量为 $m$ 的简单摆近似安装在机械臂末端的梁。摆通过刚度为 $k$、阻尼为 $c$ 的被动转动关节连接到末端。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-021",
+    "type": "paragraph",
+    "section": "2.2 末端执行器上的柔性梁动力学",
+    "source_ids": [
+      "2:12"
+    ],
+    "translation_ids": [
+      "zh-block-021"
+    ],
+    "source": "By making such assumption, we consider only the first natural frequency of a beam and only the lateral vibrations.",
+    "translation": [
+      "该假设仅考虑梁的一阶固有频率和横向振动。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-022",
+    "type": "paragraph",
+    "section": "2.2 末端执行器上的柔性梁动力学",
+    "source_ids": [
+      "2:13"
+    ],
+    "translation_ids": [
+      "zh-block-022"
+    ],
+    "source": "To derive the pendulum dynamics using the Lagrange formulation (Sciavicco and Siciliano, 2001, Ch. 7), let p0 m ∈R3 denote the position of the pendulum mass m in the robot’s base frame",
+    "translation": [
+      "为了用拉格朗日方法推导摆动力学（Sciavicco 和 Siciliano，2001，第 7 章），令 $p_m^0\\in\\mathbb R^3$ 表示质量 $m$ 在机器人基坐标系中的位置。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-02",
+    "type": "equation",
+    "section": "2.2 末端执行器上的柔性梁动力学",
+    "source_ids": [
+      "2:13"
+    ],
+    "translation_ids": [
+      "zh-eq-02"
+    ],
+    "source": "$$p_m^0(q,\\theta)=p_b^0(q)+lR_b^0(q)R_z(\\theta)i.\\tag{2}$$",
+    "translation": [
+      "$$p_m^0(q,\\theta)=p_b^0(q)+lR_b^0(q)R_z(\\theta)i.\\tag{2}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-024",
+    "type": "paragraph",
+    "section": "2.2 末端执行器上的柔性梁动力学",
+    "source_ids": [
+      "2:14"
+    ],
+    "translation_ids": [
+      "zh-block-024"
+    ],
+    "source": "where [p0 b R0 b] = fk(q) are the position and the orientation of the origin of frame {b}, connected to the end-effector, in base frame {0}, respectively and are obtained from the forward kinematics of the manipulator, Rz(θ) ∈SO(3) is a rotation matrix around Zb axis, θ is the angular position of the pendulum and i = [1 0 0]⊤is a unit vector. From now on, we drop superscript (0) and explicit dependence of variables on joint positions q and velocities ̇q for convenience. Using (2) and its time derivative, it is possible to formulate the Lagrangian. Finally, applying the Lagrange equations leads the final expression for the pendulum dynamics ̈",
+    "translation": [
+      "机械臂正运动学 $[p_b^0\\ R_b^0]=f_k(q)$ 给出与末端执行器相连的坐标系 $\\{b\\}$ 相对于基坐标系 $\\{0\\}$ 的原点位置及姿态。$R_z(\\theta)\\in SO(3)$ 为绕 $Z_b$ 轴的旋转矩阵，$\\theta$ 为摆角，$i=[1\\ 0\\ 0]^\\top$ 为单位向量。为简洁起见，下文省略上标 0 以及变量对 $q$ 和 $\\dot q$ 的显式依赖。用式（2）及其时间导数构造拉格朗日量，再应用拉格朗日方程，可得到摆动力学："
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-03",
+    "type": "equation",
+    "section": "2.2 末端执行器上的柔性梁动力学",
+    "source_ids": [
+      "2:14-25"
+    ],
+    "translation_ids": [
+      "zh-eq-03"
+    ],
+    "source": "$$\\begin{aligned}\n\\ddot\\theta &= f_p(q,\\dot q,\\theta,\\dot\\theta)\\\\\n&=-\\frac{c\\dot\\theta+k\\theta}{ml^2}+\\frac1l i^\\top\\left(\\frac{dR_z(\\theta)}{d\\theta}\\right)^\\top R_b^\\top(g-\\ddot p_b)\\\\\n&\\quad-i^\\top\\left(\\frac{dR_z(\\theta)}{d\\theta}\\right)^\\top R_b^\\top S(\\dot\\omega_b)R_bR_z(\\theta)i\\\\\n&\\quad+i^\\top\\left(\\frac{dR_z(\\theta)}{d\\theta}\\right)^\\top R_b^\\top S(\\omega_b)^\\top S(\\omega_b)R_bR_z(\\theta)i .\n\\end{aligned}\\tag{3}$$",
+    "translation": [
+      "$$\\begin{aligned}\n\\ddot\\theta &= f_p(q,\\dot q,\\theta,\\dot\\theta)\\\\\n&=-\\frac{c\\dot\\theta+k\\theta}{ml^2}+\\frac1l i^\\top\\left(\\frac{dR_z(\\theta)}{d\\theta}\\right)^\\top R_b^\\top(g-\\ddot p_b)\\\\\n&\\quad-i^\\top\\left(\\frac{dR_z(\\theta)}{d\\theta}\\right)^\\top R_b^\\top S(\\dot\\omega_b)R_bR_z(\\theta)i\\\\\n&\\quad+i^\\top\\left(\\frac{dR_z(\\theta)}{d\\theta}\\right)^\\top R_b^\\top S(\\omega_b)^\\top S(\\omega_b)R_bR_z(\\theta)i .\n\\end{aligned}\\tag{3}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-026",
+    "type": "paragraph",
+    "section": "2.2 末端执行器上的柔性梁动力学",
+    "source_ids": [
+      "2:26"
+    ],
+    "translation_ids": [
+      "zh-block-026"
+    ],
+    "source": "where ωb ∈R3 and ̇ωb ∈R3 are the angular velocity and acceleration of frame {b} with respect to {0} expressed in {0} respectively, S( ̇ωb) := ̇RbR⊤ b ∈R3×3 is a skewsymmetric matrix and g = [0 0 −9.81]⊤m/s2 is the gravity acceleration vector.",
+    "translation": [
+      "其中 $\\omega_b,\\dot\\omega_b\\in\\mathbb R^3$ 分别表示坐标系 $\\{b\\}$ 相对于 $\\{0\\}$ 的角速度和角加速度，均用 $\\{0\\}$ 表示。$S(\\dot\\omega_b):=\\dot R_bR_b^\\top\\in\\mathbb R^{3\\times3}$ 是反对称矩阵（这里沿用原文记号），$g=[0\\ 0\\ {-9.81}]^\\top\\,\\mathrm{m/s^2}$ 是重力加速度向量。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-027",
+    "type": "heading",
+    "section": "2.3 外部力矩感知",
+    "source_ids": [
+      "2:27"
+    ],
+    "translation_ids": [
+      "zh-block-027"
+    ],
+    "source": "### 2.3 External torque sensing",
+    "translation": [
+      "### 2.3 外部力矩感知"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-028",
+    "type": "paragraph",
+    "section": "2.3 外部力矩感知",
+    "source_ids": [
+      "2:28"
+    ],
+    "translation_ids": [
+      "zh-block-028"
+    ],
+    "source": "Any control strategy that attempts to improve the manipulation of the flexible beam requires measurements or estimates of the beam motion in response to the control actions. Hence, in this subsection we develop an output model which complements the setup dynamics model from Mamedov et al. (2022).",
+    "translation": [
+      "为改进柔性梁的操作，需要测量或估计梁对控制输入的运动响应。因此，本节建立一个输出模型，补充 Mamedov 等（2022）的装置动力学模型。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-029",
+    "type": "paragraph",
+    "section": "2.3 外部力矩感知",
+    "source_ids": [
+      "3:0"
+    ],
+    "translation_ids": [
+      "zh-block-029"
+    ],
+    "source": "In absence of exteroceptive sensors, the beam dynamics can be inferred from the torque that its motion generates at frame {b} along the Zb axis (see Fig. 1). Following the pendulum approximation of the beam (3), this reaction torque in frame {b} along the Zb axis is written as:",
+    "translation": [
+      "没有外部感知传感器时，可以通过梁的运动在坐标系 $\\{b\\}$ 中沿 $Z_b$ 轴产生的力矩推断梁的动力学（见图 1）。根据式（3）的摆近似，这个反作用力矩为"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-04",
+    "type": "equation",
+    "section": "2.3 外部力矩感知",
+    "source_ids": [
+      "3:1"
+    ],
+    "translation_ids": [
+      "zh-eq-04"
+    ],
+    "source": "$$\\tau:=\\tau_{b,z}^{b}=-c\\dot\\theta-k\\theta.\\tag{4}$$",
+    "translation": [
+      "$$\\tau:=\\tau_{b,z}^{b}=-c\\dot\\theta-k\\theta.\\tag{4}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-031",
+    "type": "paragraph",
+    "section": "2.3 外部力矩感知",
+    "source_ids": [
+      "3:2"
+    ],
+    "translation_ids": [
+      "zh-block-031"
+    ],
+    "source": "The software available in the robot manipulator drive system provides a filtered version of the external joint torque estimates τext (Mamedov and Mikhel, 2020; Petrea et al., 2021) that is based on the dynamic model of the robot and torque measurement either at the joint or motor side. Therefore, a filtered version ˆτb,z in (4) is retrieved by using ˆτext and the robots kinematics to compute the external wrench ˆFb at the {b}:",
+    "translation": [
+      "机械臂驱动系统的软件提供经滤波的外部关节力矩估计 $\\hat\\tau_{\\mathrm{ext}}$。该估计基于机器人的动力学模型和关节侧或电机侧的力矩测量（Mamedov 和 Mikhel，2020；Petrea 等，2021）。因此，将该估计与机器人运动学结合，用于计算坐标系 $\\{b\\}$ 中的外部力与力矩向量，即可从其中取出式（4）所需的滤波量 $\\hat\\tau_{b,z}$。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-05",
+    "type": "equation",
+    "section": "2.3 外部力矩感知",
+    "source_ids": [
+      "3:3"
+    ],
+    "translation_ids": [
+      "zh-eq-05"
+    ],
+    "source": "$$J_b^b(q)^\\top\\hat\\tau_{\\mathrm{ext}}=\\hat F_b^b=[\\hat F_{b,x}^b\\ \\hat F_{b,y}^b\\ \\hat F_{b,z}^b\\ \\hat\\tau_{b,x}^b\\ \\hat\\tau_{b,y}^b\\ \\hat\\tau_{b,z}^b]^\\top .\\tag{5}$$",
+    "translation": [
+      "$$J_b^b(q)^\\top\\hat\\tau_{\\mathrm{ext}}=\\hat F_b^b=[\\hat F_{b,x}^b\\ \\hat F_{b,y}^b\\ \\hat F_{b,z}^b\\ \\hat\\tau_{b,x}^b\\ \\hat\\tau_{b,y}^b\\ \\hat\\tau_{b,z}^b]^\\top .\\tag{5}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-033",
+    "type": "paragraph",
+    "section": "2.3 外部力矩感知",
+    "source_ids": [
+      "3:4"
+    ],
+    "translation_ids": [
+      "zh-block-033"
+    ],
+    "source": "where Jb b is the manipulator Jacobian in the {b} frame. As our variable of interest τ (4) can only be retrieved from its filtered version ˆτ := ˆτ b b,z, we make the following output modeling assumption: Assumption 3. The available output measurement is the external torque estimate in the frame {b} along the Zb axis, filtered with a first-order low-pass filter:",
+    "translation": [
+      "$J_b^b$ 为坐标系 $\\{b\\}$ 中的机械臂雅可比矩阵。目标量 $\\tau$ 只能通过滤波后的 $\\hat\\tau:=\\hat\\tau^b_{b,z}$ 获得，因此引入输出建模假设。**假设 3：** 可用的输出测量是坐标系 $\\{b\\}$ 中沿 $Z_b$ 轴的外部力矩估计，经过一阶低通滤波。式（5）的矩阵乘法按原文保留。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-06",
+    "type": "equation",
+    "section": "2.3 外部力矩感知",
+    "source_ids": [
+      "3:4"
+    ],
+    "translation_ids": [
+      "zh-eq-06"
+    ],
+    "source": "$$\\begin{aligned}\\dot{\\hat\\tau}&=f_\\tau(\\hat\\tau,\\tau,\\tau_e)=-a\\hat\\tau+a(\\tau+\\tau_e),\\\\y&=\\hat\\tau .\\end{aligned}\\tag{6}$$",
+    "translation": [
+      "$$\\begin{aligned}\\dot{\\hat\\tau}&=f_\\tau(\\hat\\tau,\\tau,\\tau_e)=-a\\hat\\tau+a(\\tau+\\tau_e),\\\\y&=\\hat\\tau .\\end{aligned}\\tag{6}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-035",
+    "type": "paragraph",
+    "section": "2.3 外部力矩感知",
+    "source_ids": [
+      "3:5,7"
+    ],
+    "translation_ids": [
+      "zh-block-035"
+    ],
+    "source": "where a is the inverse of the time constant of the filter and τe is a torque error given by assuming the following: Assumption 4. The external torque estimator might not be correctly initialized but it converges exponentially. where τe,0 is the unknown initial estimator error.",
+    "translation": [
+      "其中 $a$ 是滤波器时间常数的倒数，$\\tau_e$ 是力矩估计误差。**假设 4：** 外部力矩估计器的初始值可能不准确，但误差按指数衰减。$\\tau_{e,0}$ 表示未知的初始估计误差。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-07",
+    "type": "equation",
+    "section": "2.3 外部力矩感知",
+    "source_ids": [
+      "3:6"
+    ],
+    "translation_ids": [
+      "zh-eq-07"
+    ],
+    "source": "$$\\dot\\tau_e=-b\\tau_e,\\qquad\\tau_e(0)=\\tau_{e,0}.\\tag{7}$$",
+    "translation": [
+      "$$\\dot\\tau_e=-b\\tau_e,\\qquad\\tau_e(0)=\\tau_{e,0}.\\tag{7}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-037",
+    "type": "heading",
+    "section": "2.4 装置动力学",
+    "source_ids": [
+      "3:8"
+    ],
+    "translation_ids": [
+      "zh-block-037"
+    ],
+    "source": "### 2.4 Setup dynamics",
+    "translation": [
+      "### 2.4 装置动力学"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-038",
+    "type": "paragraph",
+    "section": "2.4 装置动力学",
+    "source_ids": [
+      "3:9,11"
+    ],
+    "translation_ids": [
+      "zh-block-038"
+    ],
+    "source": "The setup model describes the dynamics later used by the learning algorithm to accomplish the task at hand. For this purpose the model is enhanced with a disturbance d that affect the reaction torque (4) as in order to capture the residual dynamics. Also, the dependency of the dynamics on a parameter p is made explicit, resulting in a model of the form ̇x = f(x, u, p, d) and output map y = h(x, u, p, d). The setup model combines the manipulator dynamics (1), the beam dynamics (3), the reaction torque filtering dynamics (6)-(8).",
+    "translation": [
+      "装置模型描述学习算法用于完成搬运任务的动力学。为描述残余动力学，在式（4）的反作用力矩中引入扰动 $d$，并显式写出对参数 $p$ 的依赖，得到状态方程 $\\dot x=f(x,u,p,d)$ 和输出映射 $y=h(x,u,p,d)$。装置模型由式（1）的机械臂动力学、式（3）的柔性梁动力学以及式（6）至（8）的反作用力矩滤波动力学组成。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-08",
+    "type": "equation",
+    "section": "2.4 装置动力学",
+    "source_ids": [
+      "3:10"
+    ],
+    "translation_ids": [
+      "zh-eq-08"
+    ],
+    "source": "$$\\tau:=-c\\dot\\theta-k\\theta+d.\\tag{8}$$",
+    "translation": [
+      "$$\\tau:=-c\\dot\\theta-k\\theta+d.\\tag{8}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "eq-09",
+    "type": "equation",
+    "section": "2.4 装置动力学",
+    "source_ids": [
+      "3:12"
+    ],
+    "translation_ids": [
+      "zh-eq-09"
+    ],
+    "source": "$$\\dot x=[\\dot q^\\top\\ \\dot\\theta\\ u^\\top\\ f_p(\\cdot)\\ f_\\tau(\\cdot)\\ {-b\\tau_e}]^\\top.\\tag{9a}$$",
+    "translation": [
+      "$$\\dot x=[\\dot q^\\top\\ \\dot\\theta\\ u^\\top\\ f_p(\\cdot)\\ f_\\tau(\\cdot)\\ {-b\\tau_e}]^\\top.\\tag{9a}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "eq-10",
+    "type": "equation",
+    "section": "2.4 装置动力学",
+    "source_ids": [
+      "3:12"
+    ],
+    "translation_ids": [
+      "zh-eq-10"
+    ],
+    "source": "$$y=\\hat\\tau.\\tag{9b}$$",
+    "translation": [
+      "$$y=\\hat\\tau.\\tag{9b}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-042",
+    "type": "paragraph",
+    "section": "2.4 装置动力学",
+    "source_ids": [
+      "3:13"
+    ],
+    "translation_ids": [
+      "zh-block-042"
+    ],
+    "source": "where x =  qT θ ̇qT ̇θ ˆτ τe T ∈Rnx is the state of the system with dimension nx = 2 (ndof + 1) + 2, p = [k c m l a b τe,0]⊤is the vector of the parameters of the system and u is the control input as shown in (1). In the rest of this paper, we use discretized the setup dynamics xk+1 = F (xk, uk, p, d) – obtained from (9a) using a 4th-order Runge-Kutta integrator – and the output map yk = H(xk, uk, p, d) := h(·) obtained from (9b) .",
+    "translation": [
+      "系统状态为 $x=[q^\\top\\ \\theta\\ \\dot q^\\top\\ \\dot\\theta\\ \\hat\\tau\\ \\tau_e]^\\top\\in\\mathbb R^{n_x}$，其中 $n_x=2(n_{\\mathrm{dof}}+1)+2$。参数向量为 $p=[k\\ c\\ m\\ l\\ a\\ b\\ \\tau_{e,0}]^\\top$，$u$ 为式（1）的控制输入。下文采用四阶 Runge–Kutta 积分器将式（9a）离散为 $x_{k+1}=F(x_k,u_k,p,d)$，并用式（9b）得到 $y_k=H(x_k,u_k,p,d):=h(\\cdot)$。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-043",
+    "type": "heading",
+    "section": "3. 迭代学习控制",
+    "source_ids": [
+      "3:14"
+    ],
+    "translation_ids": [
+      "zh-block-043"
+    ],
+    "source": "## 3. ITERATIVE LEARNING CONTROL",
+    "translation": [
+      "## 3. 迭代学习控制"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-044",
+    "type": "paragraph",
+    "section": "3. 迭代学习控制",
+    "source_ids": [
+      "3:15"
+    ],
+    "translation_ids": [
+      "zh-block-044"
+    ],
+    "source": "This section introduces the overall structure of the proposed ILC algorithm for vibration free handling of a flexible object and subsequently details the two separate steps of the approach. We use the following notation: (·)i denotes a particular iteration i ∈Z+ of the ILC; (·)k denotes a particular time sample k ∈Z and ̄(·) indicates that the variable is pre-computed and/or given.",
+    "translation": [
+      "本节先介绍无振动搬运的 ILC 框架，再详述学习与控制两个步骤。上标 $i\\in\\mathbb Z_+$ 表示 ILC 的第 $i$ 次迭代，下标 $k\\in\\mathbb Z$ 表示时间采样点，上横线表示预先计算或给定的量。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-045",
+    "type": "heading",
+    "section": "3.1 算法流程",
+    "source_ids": [
+      "3:16"
+    ],
+    "translation_ids": [
+      "zh-block-045"
+    ],
+    "source": "### 3.1 Algorithm/outline of the approach",
+    "translation": [
+      "### 3.1 算法流程"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-046",
+    "type": "paragraph",
+    "section": "3.1 算法流程",
+    "source_ids": [
+      "3:17,18"
+    ],
+    "translation_ids": [
+      "zh-block-046"
+    ],
+    "source": "Algorithm 1. Vibration free flexible object handling ILC.\n\n1. Require prior parameters and disturbance p⁰, d⁰.\n2. Compute u¹ = ocp(p⁰, d⁰).\n3. Set i = 1. While i ≤ i_max, perform the following steps.\n4. Measure the system response ỹⁱ = system_response_measurement(uⁱ).\n5. Estimate pⁱ = parameter_estimation(ỹⁱ, uⁱ, pⁱ⁻¹).\n6. Estimate dⁱ = disturbance_estimation(ỹⁱ, uⁱ, pⁱ, dⁱ⁻¹).\n7. Compute uⁱ⁺¹ = ocp(pⁱ, dⁱ, uⁱ).\n8. Increment i by 1.",
+    "translation": [
+      "**算法 1. 柔性物体无振动搬运的 ILC**\n\n1. 给定先验参数 $p^0$ 和扰动 $d^0$，求解 OCP 得到首轮控制输入 $u^1$。\n2. 从 $i=1$ 开始，只要 $i\\le i_{\\max}$，就执行下列更新：\n    - 施加 $u^i$，测量系统响应 $\\tilde y^i$。\n    - 学习步骤：用 $\\tilde y^i,u^i,p^{i-1}$ 估计 $p^i$，再用 $\\tilde y^i,u^i,p^i,d^{i-1}$ 估计 $d^i$。\n    - 控制步骤：以 $p^i,d^i,u^i$ 为 OCP 的输入，求得下一轮控制 $u^{i+1}$。\n    - 将 $i$ 加 1。"
+    ],
+    "notes": "算法英文按原文步骤重排。"
+  },
+  {
+    "id": "block-047",
+    "type": "paragraph",
+    "section": "3.1 算法流程",
+    "source_ids": [
+      "3:19"
+    ],
+    "translation_ids": [
+      "zh-block-047"
+    ],
+    "source": "Algorithm 1 shows the general outline of proposed ILC. It start with generating the first control input u1 is based on the given priors p0 and d0. Next, the algorithm proceeds by iterating between: collecting the system response measurements ̃yi,ui, learning the parametric and residual dynamics pi, di and computing the next control action ui+1 for vibration free handling.",
+    "translation": [
+      "算法 1 从先验 $p^0,d^0$ 生成第一轮控制 $u^1$。随后交替采集系统响应与控制数据 $\\tilde y^i,u^i$，学习参数模型与残余动力学 $p^i,d^i$，再计算用于无振动搬运的下一轮控制 $u^{i+1}$。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-048",
+    "type": "heading",
+    "section": "3.2 学习步骤",
+    "source_ids": [
+      "3:20"
+    ],
+    "translation_ids": [
+      "zh-block-048"
+    ],
+    "source": "### 3.2 Learning step",
+    "translation": [
+      "### 3.2 学习步骤"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-049",
+    "type": "paragraph",
+    "section": "3.2 学习步骤",
+    "source_ids": [
+      "3:21"
+    ],
+    "translation_ids": [
+      "zh-block-049"
+    ],
+    "source": "Traditionally, ILC learns from the tracking error to update the next input. In the proposed approach, the learning is performed by explicitly correcting the model and learning the residual dynamics given the current experiment data ui, ̃yi.",
+    "translation": [
+      "传统 ILC 从跟踪误差学习，以更新下一次输入。本文则使用当前实验数据 $u^i,\\tilde y^i$，显式修正参数模型并学习残余动力学。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-050",
+    "type": "paragraph",
+    "section": "3.2 学习步骤",
+    "source_ids": [
+      "3:22"
+    ],
+    "translation_ids": [
+      "zh-block-050"
+    ],
+    "source": "In the first learning step, the model parameters pi are obtained by solving the following nonlinear least-square estimation problem:",
+    "translation": [
+      "首先求解以下非线性最小二乘估计问题，得到模型参数 $p^i$："
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-11",
+    "type": "equation",
+    "section": "3.2 学习步骤",
+    "source_ids": [
+      "3:23-31"
+    ],
+    "translation_ids": [
+      "zh-eq-11"
+    ],
+    "source": "$$\\begin{aligned}\n\\min_{x,\\theta_0,p}\\quad &\\sum_{k=0}^{N-1}\\left[\\|\\tilde y_k^i-y_k^i\\|_2^2+\\underbrace{\\|p\\|_{V_1}^2}_{r_{p,1}}+\\underbrace{\\|p-p^{i-1}\\|_{V_2}^2}_{r_{p,2}}\\right] && (10a)\\\\\n\\text{约束}\\quad &x_{k+1}=F(x_k,u_k^i,p),\\quad k=0,\\ldots,N-1 && (10b)\\\\\n&y_k=H(x_k,u_k^i,p),\\quad k=0,\\ldots,N-1 && (10c)\\\\\n&f_{p,\\mathrm{eq}}(\\bar q_0,\\theta_0,p)=0 && (10d)\\\\\n&x_0=[\\bar q_0^\\top\\ \\theta_0\\ 0^\\top\\ \\hat\\tau_0\\ \\tau_{e,0}]^\\top && (10e)\\\\\n&p\\in\\mathcal P. && (10f)\n\\end{aligned}$$",
+    "translation": [
+      "$$\\begin{aligned}\n\\min_{x,\\theta_0,p}\\quad &\\sum_{k=0}^{N-1}\\left[\\|\\tilde y_k^i-y_k^i\\|_2^2+\\underbrace{\\|p\\|_{V_1}^2}_{r_{p,1}}+\\underbrace{\\|p-p^{i-1}\\|_{V_2}^2}_{r_{p,2}}\\right] && (10a)\\\\\n\\text{约束}\\quad &x_{k+1}=F(x_k,u_k^i,p),\\quad k=0,\\ldots,N-1 && (10b)\\\\\n&y_k=H(x_k,u_k^i,p),\\quad k=0,\\ldots,N-1 && (10c)\\\\\n&f_{p,\\mathrm{eq}}(\\bar q_0,\\theta_0,p)=0 && (10d)\\\\\n&x_0=[\\bar q_0^\\top\\ \\theta_0\\ 0^\\top\\ \\hat\\tau_0\\ \\tau_{e,0}]^\\top && (10e)\\\\\n&p\\in\\mathcal P. && (10f)\n\\end{aligned}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-052",
+    "type": "paragraph",
+    "section": "3.2 学习步骤",
+    "source_ids": [
+      "3:31,32;4:0"
+    ],
+    "translation_ids": [
+      "zh-block-052"
+    ],
+    "source": "where P is a feasible sets for the parameters, fp,eq(q, θ, p) := fp(q, 0, θ, 0, p) and θ0 is the equilibrium position of the pendulum. The main objective is to minimize the prediction error of the parametric model, i.e. (10b) and (10c) refer to the setup model (9) where the disturbance d is ignored. In the objective (10a) two regularization terms are added: rp,1, known as Tikhonov or Ridge regression (Boyd and Vandenberghe, 2004, Chp. 6.3.2), improves the conditioning of the problem but introduces a bias; rp,2 regularizes the change in iteration domain to decrease the learning rate and hence to improve robustness against nonrepetitive components, such as noise.",
+    "translation": [
+      "$\\mathcal P$ 为参数的可行集，$f_{p,\\mathrm{eq}}(q,\\theta,p):=f_p(q,0,\\theta,0,p)$，$\\theta_0$ 是摆的平衡位置。主要目标是最小化参数模型的预测误差。式（10b）和（10c）使用了式（9）的装置模型，此处忽略扰动 $d$。式（10a）包含两个正则项：$r_{p,1}$ 是 Tikhonov 正则项，也称岭回归（Boyd 和 Vandenberghe，2004，第 6.3.2 节），它改善问题的条件性，但会引入偏差；$r_{p,2}$ 限制相邻迭代间的参数变化，从而降低学习速率，增强对噪声等非重复成分的鲁棒性。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-053",
+    "type": "paragraph",
+    "section": "3.2 学习步骤",
+    "source_ids": [
+      "4:1"
+    ],
+    "translation_ids": [
+      "zh-block-053"
+    ],
+    "source": "The second step in the learning procedure consists of capturing – as an equivalent disturbance di – the residual dynamics that cannot be described by the parametric model. This is achieved by the following estimation problem where the model parameters are now set to the estimate pi from the previous step:",
+    "translation": [
+      "学习过程的第二步将参数模型无法描述的残余动力学表示为等效扰动 $d^i$。此时将模型参数固定为上一步估计的 $p^i$，求解以下估计问题："
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-12",
+    "type": "equation",
+    "section": "3.2 学习步骤",
+    "source_ids": [
+      "4:2-15"
+    ],
+    "translation_ids": [
+      "zh-eq-12"
+    ],
+    "source": "$$\\begin{aligned}\n\\min_{x,d}\\quad &\\sum_{k=0}^{N-1}\\biggl[\\|\\tilde y_k^i-y_k^i\\|_2^2+\\underbrace{\\|d_k\\|_{w_1}^2}_{r_{d,1}}+ && (11a)\\\\\n&\\qquad\\underbrace{\\|d_k-d_k^{i-1}\\|_{w_2}^2}_{r_{d,2}}\\biggr]+\\sum_{k=0}^{N-2}\\underbrace{\\|d_{k+1}-d_k\\|_{w_3}^2}_{r_{d,3}} && (11b)\\\\\n\\text{约束}\\quad &x_{k+1}=F(x_k,u_k^i,p^i,d_k),\\quad k=0,\\ldots,N-1 && (11c)\\\\\n&y_k=H(x_k,u_k^i,p^i,d_k),\\quad k=0,\\ldots,N-1 && (11d)\\\\\n&x_0=[\\bar q_0^\\top\\ \\theta_0^i\\ 0^\\top\\ \\hat\\tau_0^i\\ \\tau_{e,0}^i]^\\top . && (11e)\n\\end{aligned}$$",
+    "translation": [
+      "$$\\begin{aligned}\n\\min_{x,d}\\quad &\\sum_{k=0}^{N-1}\\biggl[\\|\\tilde y_k^i-y_k^i\\|_2^2+\\underbrace{\\|d_k\\|_{w_1}^2}_{r_{d,1}}+ && (11a)\\\\\n&\\qquad\\underbrace{\\|d_k-d_k^{i-1}\\|_{w_2}^2}_{r_{d,2}}\\biggr]+\\sum_{k=0}^{N-2}\\underbrace{\\|d_{k+1}-d_k\\|_{w_3}^2}_{r_{d,3}} && (11b)\\\\\n\\text{约束}\\quad &x_{k+1}=F(x_k,u_k^i,p^i,d_k),\\quad k=0,\\ldots,N-1 && (11c)\\\\\n&y_k=H(x_k,u_k^i,p^i,d_k),\\quad k=0,\\ldots,N-1 && (11d)\\\\\n&x_0=[\\bar q_0^\\top\\ \\theta_0^i\\ 0^\\top\\ \\hat\\tau_0^i\\ \\tau_{e,0}^i]^\\top . && (11e)\n\\end{aligned}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-055",
+    "type": "paragraph",
+    "section": "3.2 学习步骤",
+    "source_ids": [
+      "4:16"
+    ],
+    "translation_ids": [
+      "zh-block-055"
+    ],
+    "source": "Similar to (10), regularization terms are added to the main objective that minimizes the prediction error. rd,1 penalizes the magnitude of the disturbance i.e. prevents dk from becoming too large. rd,2 increases robustness and regulates the learning rate. An additional regularization term rd,3 is added in(11b) to penalize the rate of change in time domain of the disturbance. This term imitates a low-pass filtering effect on the disturbance estimate and increases robustness w.r.t. measurements and process noise (Boyd and Vandenberghe, 2004, Ch. 6.3.2).",
+    "translation": [
+      "与式（10）类似，在最小化预测误差的主目标中加入正则项。$r_{d,1}$ 惩罚扰动幅值，避免 $d_k$ 过大。$r_{d,2}$ 调节学习速率并改善鲁棒性。式（11b）的 $r_{d,3}$ 惩罚扰动随时间的变化，相当于对扰动估计施加低通滤波效果，增强对测量噪声和过程噪声的鲁棒性（Boyd 和 Vandenberghe，2004，第 6.3.2 节）。这里按正文解释将式（11a）的扰动幅值项记为 $r_{d,1}$，原 PDF 该处印为 $r_{d,2}$。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-056",
+    "type": "heading",
+    "section": "3.3 控制步骤",
+    "source_ids": [
+      "4:17"
+    ],
+    "translation_ids": [
+      "zh-block-056"
+    ],
+    "source": "### 3.3 Control step",
+    "translation": [
+      "### 3.3 控制步骤"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-057",
+    "type": "paragraph",
+    "section": "3.3 控制步骤",
+    "source_ids": [
+      "4:18"
+    ],
+    "translation_ids": [
+      "zh-block-057"
+    ],
+    "source": "The vibration free flexible object handling task consists of a PTP motion between two resting pose of the flexible beam connected to the end-effector. Such task is defined by the initial rest pose of the setup, determined by ̄q0 and ̄θ0; and final rest pose ̄pb,f, ̄Rb,f, determined by ̄qf, with the corresponding equilibrium of the pendulum ̄θf. We compute the feedforward joint acceleration ui+1 by solving the OCP that follows while using the current learned model information",
+    "translation": [
+      "无振动搬运任务是让连接在末端的柔性梁在两个静止位姿之间进行 PTP 运动。初始静止位姿由 $\\bar q_0,\\bar\\theta_0$ 决定，末端的最终静止位姿 $\\bar p_{b,f},\\bar R_{b,f}$ 由 $\\bar q_f$ 决定，对应的摆平衡位置为 $\\bar\\theta_f$。利用当前已经学习到的 $p^i,d^i$，求解以下 OCP，计算下一轮前馈关节加速度 $u^{i+1}$："
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-13",
+    "type": "equation",
+    "section": "3.3 控制步骤",
+    "source_ids": [
+      "4:18-21"
+    ],
+    "translation_ids": [
+      "zh-eq-13"
+    ],
+    "source": "$$\\begin{aligned}\n\\min_{x,u}\\quad&\\phi_c(x,u,u^i)+\\phi_p(\\theta,\\dot\\theta,\\tau) && (12a)\\\\\n\\text{约束}\\quad&x_{k+1}=F(x_k,u_k^i,p^i,d_k^i),\\quad k=0,\\ldots,N_p-1 && (12b)\\\\\n&\\tau_k=-k\\theta_k-c\\dot\\theta_k+d_k^i && (12c)\\\\\n&x_0=[\\bar q_0^\\top\\ \\bar\\theta_0\\ 0^\\top]^\\top,\\quad u_0=0 && (12d)\\\\\n&p_b(q_{N_c})=\\bar p_{b,f},\\quad\\dot q_{N_c}=0 && (12e)\\\\\n&u_k=0,\\quad k=N_c-1,\\ldots,N_p-1 && (12f)\\\\\n&e_O(R_b(q_{N_c}),\\bar R_{b,f})=0_{3\\times1} && (12g)\\\\\n&x\\in\\mathcal X,\\quad u\\in\\mathcal U,\\quad\\dot u\\in\\mathcal J . && (12h)\n\\end{aligned}$$",
+    "translation": [
+      "$$\\begin{aligned}\n\\min_{x,u}\\quad&\\phi_c(x,u,u^i)+\\phi_p(\\theta,\\dot\\theta,\\tau) && (12a)\\\\\n\\text{约束}\\quad&x_{k+1}=F(x_k,u_k^i,p^i,d_k^i),\\quad k=0,\\ldots,N_p-1 && (12b)\\\\\n&\\tau_k=-k\\theta_k-c\\dot\\theta_k+d_k^i && (12c)\\\\\n&x_0=[\\bar q_0^\\top\\ \\bar\\theta_0\\ 0^\\top]^\\top,\\quad u_0=0 && (12d)\\\\\n&p_b(q_{N_c})=\\bar p_{b,f},\\quad\\dot q_{N_c}=0 && (12e)\\\\\n&u_k=0,\\quad k=N_c-1,\\ldots,N_p-1 && (12f)\\\\\n&e_O(R_b(q_{N_c}),\\bar R_{b,f})=0_{3\\times1} && (12g)\\\\\n&x\\in\\mathcal X,\\quad u\\in\\mathcal U,\\quad\\dot u\\in\\mathcal J . && (12h)\n\\end{aligned}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-059",
+    "type": "paragraph",
+    "section": "3.3 控制步骤",
+    "source_ids": [
+      "4:21,22"
+    ],
+    "translation_ids": [
+      "zh-block-059"
+    ],
+    "source": "where τk = τb,z,k + dk is the prediction of the pendulum reaction torque with the equivalent disturbance dk of the residual dynamics; eO(·) ∈R3 is a function for computing the orientation error between two frames (Sciavicco and Siciliano, 2001, Ch.3); X, U, and J are feasible sets for states, controls, and rate of change of controls. In the problem formulation (12), we consider a control horizon of N samples in which the motion is executed and for which a control horizon cost term in (12a) is designed to enforce a desirable motion of the robot manipulator:",
+    "translation": [
+      "$\\tau_k=\\tau_{b,z,k}+d_k$ 是加入等效扰动后的摆反作用力矩预测。$e_O(\\cdot)\\in\\mathbb R^3$ 用于计算两个坐标系的姿态误差（Sciavicco 和 Siciliano，2001，第 3 章）。$\\mathcal X,\\mathcal U,\\mathcal J$ 分别是状态、控制以及控制变化率的可行集。式（12b）的 $u_k^i$ 按原文保留。机械臂在控制时域内完成运动，式（12a）中的控制时域代价 $\\phi_c$ 用来约束机械臂运动："
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-14",
+    "type": "equation",
+    "section": "3.3 控制步骤",
+    "source_ids": [
+      "4:23-31"
+    ],
+    "translation_ids": [
+      "zh-eq-14"
+    ],
+    "source": "$$\\begin{aligned}\n\\phi_c(\\cdot)={}&\\sum_{k=0}^{N_c}\\|x_k-x_0\\|_Q^2+\\sum_{k=0}^{N_c-1}\\|u_k\\|_{R_1}^2\\\\\n&+\\sum_{k=0}^{N_c-2}\\|u_{k+1}-u_k\\|_{R_2}^2 .\n\\end{aligned}\\tag{13}$$",
+    "translation": [
+      "$$\\begin{aligned}\n\\phi_c(\\cdot)={}&\\sum_{k=0}^{N_c}\\|x_k-x_0\\|_Q^2+\\sum_{k=0}^{N_c-1}\\|u_k\\|_{R_1}^2\\\\\n&+\\sum_{k=0}^{N_c-2}\\|u_{k+1}-u_k\\|_{R_2}^2 .\n\\end{aligned}\\tag{13}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-061",
+    "type": "paragraph",
+    "section": "3.3 控制步骤",
+    "source_ids": [
+      "4:32"
+    ],
+    "translation_ids": [
+      "zh-block-061"
+    ],
+    "source": "where Q ∈Rnx×nx, R1 ∈Rndof×ndof, R2 ∈Rndof×ndof are the weights for penalizing deviation of states from the initial state (to avoid excessive movements of the robot), inputs, prior input and jerks, respectively. Additionally, we consider an extended prediction horizon from Nc to Np, in which the controls are set to zero (12f), that is used to penalize the residual vibration occurring after the motion by means of the prediction horizon cost in (12a):",
+    "translation": [
+      "权重为 $Q\\in\\mathbb R^{n_x\\times n_x}$、$R_1,R_2\\in\\mathbb R^{n_{\\mathrm{dof}}\\times n_{\\mathrm{dof}}}$。式（13）惩罚状态偏离初始值、输入幅值及相邻输入变化，以限制机械臂不必要的运动与急动度。作者还考虑从 $N_c$ 到 $N_p$ 的延长预测时域。在此时域内，按式（12f）将控制置零，用式（12a）中的预测时域代价惩罚运动结束后的残余振动："
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-15",
+    "type": "equation",
+    "section": "3.3 控制步骤",
+    "source_ids": [
+      "4:33-39"
+    ],
+    "translation_ids": [
+      "zh-eq-15"
+    ],
+    "source": "$$\\begin{aligned}\n\\phi_p(\\cdot)=\\sum_{k=N_c}^{N_p-1}\\gamma^k\\Big[\n&\\underbrace{\\rho_1\\|\\theta_k-\\bar\\theta_f\\|_1}_{o_1}+\n\\underbrace{\\rho_2\\|\\dot\\theta_k\\|_1}_{o_2}\\\\\n&+\\underbrace{\\rho_3\\|\\tau_k-\\bar\\tau_f\\|_1}_{o_3}\\Big].\n\\end{aligned}\\tag{14}$$",
+    "translation": [
+      "$$\\begin{aligned}\n\\phi_p(\\cdot)=\\sum_{k=N_c}^{N_p-1}\\gamma^k\\Big[\n&\\underbrace{\\rho_1\\|\\theta_k-\\bar\\theta_f\\|_1}_{o_1}+\n\\underbrace{\\rho_2\\|\\dot\\theta_k\\|_1}_{o_2}\\\\\n&+\\underbrace{\\rho_3\\|\\tau_k-\\bar\\tau_f\\|_1}_{o_3}\\Big].\n\\end{aligned}\\tag{14}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-063",
+    "type": "paragraph",
+    "section": "3.3 控制步骤",
+    "source_ids": [
+      "4:40"
+    ],
+    "translation_ids": [
+      "zh-block-063"
+    ],
+    "source": "The residual vibration are observed through θk, ̇θk and τk and hence all three are considered in (14), each with their own weight ρ1, ρ2 and ρ3 respectively. The objective terms o1 and o2 penalize the prediction of the residual vibration by the parametric model. The aim is to keep θk close to the equilibrium position ̄θf and ̇θk equal to zero during the time horizon following the robot motion. Additionally, the term o1 penalizes the residual vibration as predicted by the torque τk (12c) which includes the residual dynamics given by di k. To achieve vibration suppression τk should be equal to the equilibrium reaction torque given by ̄τf = −k θf + 1 Np−N PNp−1 k=N dk. Finally, note that all the terms in (14) employ the sparsity promoting l1-norm and are weighted by an exponentially increasing weight γ > 1. This is done with the purpose of promoting zero residual vibration as early as possible after finishing the robot motion, that is as close as possible after reaching time instance Nc. A similar strategy is adopted in (Verschueren et al., 2018) for a time-optimal model predictive control formulation.",
+    "translation": [
+      "通过 $\\theta_k,\\dot\\theta_k,\\tau_k$ 表征残余振动，式（14）分别用 $\\rho_1,\\rho_2,\\rho_3$ 对这三个量的偏差加权。$o_1$ 和 $o_2$ 惩罚参数模型所预测的残余振动，使运动结束后摆角趋近于平衡位置 $\\bar\\theta_f$ 并使摆角速度趋近于零。力矩项 $o_3$ 则惩罚由式（12c）预测的残余振动，该预测已纳入由 $d_k^i$ 描述的残余动力学。要实现抑振，$\\tau_k$ 应等于平衡反作用力矩，原文将其写作 $\\bar\\tau_f=-k\\theta_f+\\frac{1}{N_p-N}\\sum_{k=N}^{N_p-1}d_k$。式（14）的各项均使用促进稀疏性的 $\\ell_1$ 范数，并以 $\\gamma>1$ 进行指数加权，目的是让机械臂完成运动后尽早达到零残余振动，即尽量接近时刻 $N_c$。Verschueren 等（2018）的时间最优模型预测控制也采用了类似策略。此处按式（14）将力矩项标为 $o_3$，原文紧随公式的叙述将其写作 $o_1$。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-064",
+    "type": "heading",
+    "section": "3.4 数值实现",
+    "source_ids": [
+      "4:41"
+    ],
+    "translation_ids": [
+      "zh-block-064"
+    ],
+    "source": "### 3.4 Numerical implementation",
+    "translation": [
+      "### 3.4 数值实现"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-065",
+    "type": "paragraph",
+    "section": "3.4 数值实现",
+    "source_ids": [
+      "4:42,43"
+    ],
+    "translation_ids": [
+      "zh-block-065"
+    ],
+    "source": "In this work, we use CasADi (Andersson et al., 2019) to formulate the optimization problems (10), (11) and (12) as nonlinear programs (NLP) following the multipleshooting method. The NLPs are solved using the nonlinear optimization solver IPOPT (W ̈achter and Biegler, 2006) which implements an interior-point method. Moreover, we retrieve the computations of velocities and accelerations of the end-effector – i.e, first- and second-order kinematics required in (10), (11) and (12)– from the forward pass of the recursive Newton-Euler algorithm, which exploits the sparsity of the kinematic model unlike algorithmic differentiation. Such efficient functions for kinematics (and their derivatives) are generated by using Pinocchio (Carpentier et al., 2019). The code used in this work is publicly available on a GitHub repository 2 . 2 https://github.com/danieleR3/beam_handling_ilc",
+    "translation": [
+      "本文在 CasADi（Andersson 等，2019）中使用多重打靶法（multiple shooting），将式（10）、（11）和（12）表述为非线性规划，并使用实现内点法的 IPOPT（Wächter 和 Biegler，2006）求解。上述问题需要末端执行器的速度和加速度，即一阶与二阶运动学量。我们从递归牛顿–欧拉算法的前向递推中获得这些量。与算法微分相比，该做法能够利用运动学模型的稀疏性。这些高效的运动学及其导数计算函数通过 Pinocchio（Carpentier 等，2019）生成。代码见[作者的 GitHub 仓库](https://github.com/danieleR3/beam_handling_ilc)。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-066",
+    "type": "heading",
+    "section": "4. 实验",
+    "source_ids": [
+      "5:1"
+    ],
+    "translation_ids": [
+      "zh-block-066"
+    ],
+    "source": "## 4. EXPERIMENTS",
+    "translation": [
+      "## 4. 实验"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-067",
+    "type": "paragraph",
+    "section": "4. 实验",
+    "source_ids": [
+      "5:2"
+    ],
+    "translation_ids": [
+      "zh-block-067"
+    ],
+    "source": "In this section, we describe the experimental setup, the task and the ILC settings. Then, we present the experimental validation of the proposed approach and compare it with an existent solution.",
+    "translation": [
+      "本节介绍实验装置、搬运任务和 ILC 设置，随后验证所提方法并与现有方案比较。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-068",
+    "type": "heading",
+    "section": "4.1 装置描述",
+    "source_ids": [
+      "5:3"
+    ],
+    "translation_ids": [
+      "zh-block-068"
+    ],
+    "source": "### 4.1 Setup description",
+    "translation": [
+      "### 4.1 装置描述"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-069",
+    "type": "paragraph",
+    "section": "4.1 装置描述",
+    "source_ids": [
+      "5:4"
+    ],
+    "translation_ids": [
+      "zh-block-069"
+    ],
+    "source": "The setup used to validate our approach consists of a 7-dof Franka Emika Panda manipulator and a flexible beam with dimensions 60 × 6 × 0.1 cm rigidly attached to the arm’s end-effector. The beam is made of stainless steel 316L with ρ = 6.3 g/cm3, EI = 1.267 N · m2. The actual inputs to the setup are reference joint velocities ̇qr(t) retrieved by integrating the joint accelerations ui. The given outputs from the setup are joint positions q(t), velocities ̇q(t) and estimated filtered external torques ˆτext(t) at 1kHz as detailed in section 2.3.",
+    "translation": [
+      "实验装置包括一台 7 自由度 Franka Emika Panda 机械臂，以及一根刚性固定在末端执行器上的柔性梁。梁的尺寸为 $60\\times6\\times0.1\\,\\mathrm{cm}$，材料为 316L 不锈钢，原文给出的密度为 $\\rho=6.3\\,\\mathrm{g/cm^3}$，抗弯刚度为 $EI=1.267\\,\\mathrm{N\\,m^2}$。装置的实际输入是对关节加速度 $u^i$ 积分所得的参考关节速度 $\\dot q_r(t)$。装置以 1 kHz 输出关节位置 $q(t)$、关节速度 $\\dot q(t)$ 和第 2.3 节所述的经滤波外部力矩估计 $\\hat\\tau_{\\mathrm{ext}}(t)$。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-070",
+    "type": "heading",
+    "section": "4.2 任务定义与 ILC 设置",
+    "source_ids": [
+      "5:5"
+    ],
+    "translation_ids": [
+      "zh-block-070"
+    ],
+    "source": "### 4.2 Task definitions and ILC settings",
+    "translation": [
+      "### 4.2 任务定义与 ILC 设置"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-071",
+    "type": "paragraph",
+    "section": "4.2 任务定义与 ILC 设置",
+    "source_ids": [
+      "5:6-11"
+    ],
+    "translation_ids": [
+      "zh-block-071"
+    ],
+    "source": "To demonstrate the functioning and the effectiveness of the proposed ILC we consider the following beam handling task: starting from q0 = [−π 2 , −π 6 , 0, −2π 3 , 0, π 2 , π 4 ]⊤move the end-effector by [0.20 0 −0.20]⊤m relative to {0} within 0.48 s. The ILC algorithm is initialized with p0 obtained analytically from the beam material properties, as detailed in (Sakawa et al., 1985), and d0 = 0. The estimation problems (10) and (11) consider a horizon of N = 240 samples with integration interval of 6·10−3 s. Likewise, the control and prediction horizons in (12) consist respectively of Nc = 48, Np = 144 samples with integration interval of 10−2 s.",
+    "translation": [
+      "为展示 ILC 的运行和效果，设置以下搬运任务：从 $q_0=[-\\pi/2,-\\pi/6,0,-2\\pi/3,0,\\pi/2,\\pi/4]^\\top$ 出发，在 0.48 s 内让末端执行器相对于基坐标系 $\\{0\\}$ 平移 $[0.20\\ 0\\ {-0.20}]^\\top\\,\\mathrm m$。ILC 的初始参数 $p^0$ 根据梁的材料特性解析获得，具体方法见 Sakawa 等（1985），初始扰动为 $d^0=0$。式（10）、（11）的估计时域包含 $N=240$ 个采样点，积分步长为 $6\\times10^{-3}\\,\\mathrm s$。式（12）的控制时域与预测时域分别包含 $N_c=48$ 和 $N_p=144$ 个采样点，积分步长为 $10^{-2}\\,\\mathrm s$。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-072",
+    "type": "paragraph",
+    "section": "4.2 任务定义与 ILC 设置",
+    "source_ids": [
+      "5:12"
+    ],
+    "translation_ids": [
+      "zh-block-072"
+    ],
+    "source": "The proposed ILC approach is compared with the baseline approach, described in (Mamedov et al., 2022), that represent a special case of the OCP (12) where only the parametric model is considered. The model parameters used in baseline were determined by means of a datadriven method that rely on several ad hoc experiments.",
+    "translation": [
+      "将所提 ILC 方法与 Mamedov 等（2022）的基线比较。该基线可视为式（12）只考虑参数模型时的特例。基线的模型参数通过数据驱动方法估计，需额外开展若干专门实验。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-073",
+    "type": "paragraph",
+    "section": "4.2 任务定义与 ILC 设置",
+    "source_ids": [
+      "5:13"
+    ],
+    "translation_ids": [
+      "zh-block-073"
+    ],
+    "source": "To quantify the performance of the experiments we define as metric the normalized integral of the absolute value of the zero mean residual vibrations (vibrations that persist after the end of the motion)",
+    "translation": [
+      "为量化实验性能，本文用零均值残余振动绝对值的归一化积分作为指标。残余振动指机械臂停止运动后仍持续的振动。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "eq-16",
+    "type": "equation",
+    "section": "4.2 任务定义与 ILC 设置",
+    "source_ids": [
+      "5:14-18"
+    ],
+    "translation_ids": [
+      "zh-eq-16"
+    ],
+    "source": "$$V=\\frac{1}{N_r}\\sum_{k=N}^{N+N_r}\\left|\\hat\\tau-\\bar{\\hat\\tau}\\right|.\\tag{15}$$",
+    "translation": [
+      "$$V=\\frac{1}{N_r}\\sum_{k=N}^{N+N_r}\\left|\\hat\\tau-\\bar{\\hat\\tau}\\right|.\\tag{15}$$"
+    ],
+    "notes": "PDF 的数学符号按版面转录成 LaTeX，原式号保留。"
+  },
+  {
+    "id": "block-075",
+    "type": "paragraph",
+    "section": "4.2 任务定义与 ILC 设置",
+    "source_ids": [
+      "5:19"
+    ],
+    "translation_ids": [
+      "zh-block-075"
+    ],
+    "source": "where ̄ˆτ is the average value of ˆτ and Nr are samples of a sufficiently long time horizon such that it contains several of its periods in case of significant vibrations. In this paper, we consider a time window of 5 s in addition to the task motion time.",
+    "translation": [
+      "其中 $\\bar{\\hat\\tau}$ 是 $\\hat\\tau$ 的平均值，$N_r$ 是足够长的一段时间内的采样点数。若存在明显振动，该时段应覆盖多个振动周期。本文采用运动结束后额外 5 s 的时间窗。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-076",
+    "type": "heading",
+    "section": "4.3 验证",
+    "source_ids": [
+      "5:20"
+    ],
+    "translation_ids": [
+      "zh-block-076"
+    ],
+    "source": "### 4.3 Validation",
+    "translation": [
+      "### 4.3 验证"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "fig-02-caption",
+    "type": "caption",
+    "section": "4.3 验证",
+    "source_ids": [
+      "5:0"
+    ],
+    "translation_ids": [
+      "zh-fig-02-caption"
+    ],
+    "source": "Fig. 2. Top: error norm along the ILC iterations between the predicted, from (12), and the measured output. Bottom: comparison of the measured and prediction output for ilc and ilc-p at the 10-th iteration.",
+    "translation": [
+      "![图 2：预测输出与测量输出](assets/figures/fig-02.png)\n\n**图 2.** 上：各轮 ILC 迭代中，式（12）预测输出与测量输出之间的误差范数。下：ILC 与 ILC-P 在第 10 次迭代的测量输出和预测输出。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "fig-03-caption",
+    "type": "caption",
+    "section": "4.3 验证",
+    "source_ids": [
+      "5:13"
+    ],
+    "translation_ids": [
+      "zh-fig-03-caption"
+    ],
+    "source": "Fig. 3. Top: comparison of the vibration performance metric along the ILC iteration. Bottom: comparison of the residual vibrations induced in the measurements ˆτ for the first and last iteration of ilc and ilc-p and for the baseline.",
+    "translation": [
+      "![图 3：残余振动指标及力矩测量](assets/figures/fig-03.png)\n\n**图 3.** 上：随 ILC 迭代变化的振动性能指标。下：ILC 和 ILC-P 各自第一轮与最后一轮，以及基线方案的测量力矩 $\\hat\\tau$ 中的残余振动。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-079",
+    "type": "paragraph",
+    "section": "4.3 验证",
+    "source_ids": [
+      "5:21"
+    ],
+    "translation_ids": [
+      "zh-block-079"
+    ],
+    "source": "The proposed ILC algorithm combines a parametric model and a disturbance that represents the residual dynamics. To understand its functioning, we perform Algorithm 1 (ilc) and compare it to the case where the parameter estimation does not include the residual dynamics (ilcp), i.e., di = 0. Figure 2 shows that by combining the parametric and the disturbance models, the ilc more accurately predicts the output with respect to ilc-p, especially the residual vibrations. This result motivates the need to learn the residual dynamics and leverage it via the extended prediction horizon cost (14). Figure 3 compares the performance of both ilc, ilc-p and the baseline. The top figures shows the evolution of the residual vibrations as a function of the ILC iterations. ilc achieves nearly zero residual after a short time interval, especially compared to the first experiment that exploits the analytical model. Despite of that, ilc-p still achieve a considerable reduction of the vibration w.r.t the initial experiment and obtains a comparable vibration suppression to baseline. Note that ilc and ilc-p learn the model parameter by exploiting the execution of the task, while baseline requires adhoc experiments prior to the task. A visual demonstration of the experiments can be found at https://youtu.be/ c8vi91NDlkg.",
+    "translation": [
+      "所提 ILC 由参数模型和代表残余动力学的扰动组成。为了解其作用，我们实施算法 1（ILC），并与只学习参数、不估计残余动力学的设置（ILC-P，即 $d^i=0$）比较。图 2 显示，结合参数模型与扰动模型的 ILC 能更准确地预测输出，尤其是残余振动。这说明有必要学习残余动力学，并通过式（14）的延长预测时域代价加以利用。图 3 比较 ILC、ILC-P 与基线。上图展示残余振动随 ILC 迭代的变化。相较于采用解析模型的首轮实验，ILC 在短时间内便将残余振动降至接近零。ILC-P 相比初始实验也显著降低了振动，抑振效果与基线相当。ILC 和 ILC-P 都利用任务执行过程中的数据学习模型参数，而基线需要在执行任务前进行专门实验。[查看实验演示](https://youtu.be/c8vi91NDlkg)。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-080",
+    "type": "heading",
+    "section": "5. 结论",
+    "source_ids": [
+      "6:0"
+    ],
+    "translation_ids": [
+      "zh-block-080"
+    ],
+    "source": "## 5. CONCLUSION",
+    "translation": [
+      "## 5. 结论"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-081",
+    "type": "paragraph",
+    "section": "5. 结论",
+    "source_ids": [
+      "6:1"
+    ],
+    "translation_ids": [
+      "zh-block-081"
+    ],
+    "source": "This paper proposes an ILC algorithm for vibration free flexible object handling with a robot manipulator. Assuming that the beam handling is repetitive, this paper extends the work by Mamedov et al. (2022). We present a measurement model for the external torque induced by the flexible object that accounts for the estimation error introduced by the manipulator software. The model enables learning of a parametric model and residual dynamics without relying on any exteroceptive sensors. Unlike other ILC approaches, the proposed algorithm introduces a PTP optimal control strategy that accounts for residual vibration, nonlinear kinematics and physical limits of the manipulator. The approach is experimentally validated and shows a threefold improvement compared with the available state-of-the-art method. This result is mainly due to estimating and exploiting the residual dynamics. This work can provide a solution for learning PTP motion primitives useful for executing more challenging and industrially relevant handling tasks.",
+    "translation": [
+      "本文提出一种 ILC 算法，使机械臂能够无振动地搬运柔性物体。在梁搬运任务可重复执行的假设下，本研究延续了 Mamedov 等（2022）的工作。我们建立了柔性物体诱发外部力矩的测量模型，并考虑机械臂软件造成的估计误差，使系统无需借助外部感知传感器即可学习参数模型与残余动力学。该算法引入 PTP 最优控制策略，同时处理残余振动、非线性运动学及机械臂的物理限制。实验得到验证，与已有先进方法相比，残余振动约降至三分之一，主要得益于对残余动力学的估计和利用。这项研究可为学习 PTP 运动原语提供一种方案，用于执行更具挑战性、也更符合工业需求的搬运任务。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "block-082",
+    "type": "reference-note",
+    "section": "5. 结论",
+    "source_ids": [
+      "6:3,4"
+    ],
+    "translation_ids": [
+      "zh-block-082"
+    ],
+    "source": "## References\n\nAndersson, J.A.E., Gillis, J., Horn, G., Rawlings, J.B., and Diehl, M. (2019). CasADi – A software framework for nonlinear optimization and optimal control. Mathematical Programming Computation, 11(1), 1–36. doi: 10.1007/s12532-018-0139-4.\n\nArimoto, S., Kawamura, S., and Miyazaki, F. (1984). Bettering operation of Robots by learning. of Robotic Systems, 1(2), 123–140. 4620010203.\n\nBoyd, S. and Vandenberghe, L. (2004). Convex Optimization. Cambridge University Press.\n\nBristow, D.A., Tharayil, M., and Alleyne, A.G. (2006). Survey Of Iterative Learning Control: A Learning-Based Method for High-Performance Tracking Control. IEEE Control Systems, 26(3), 96–114. doi:10.1109/MCS.2006. 1636313.\n\nCarpentier, J., Saurel, G., Buondonno, G., Mirabel, J., Lamiraux, F., Stasse, O., and Mansard, N. (2019). The pinocchio c++ library – a fast and flexible implementation of rigid body dynamics algorithms and their analytical derivatives. In IEEE International Symposium on System Integrations (SII).\n\nFreeman, C.T. (2011). Constrained Point-to-Point Iterative Learning Control. IFAC Proceedings Volumes, 44(1), 3611–3616. doi:10.3182/20110828-6-IT-1002.00231.\n\nKapsalas, C.N., Sakellariou, J.S., Koustoumpardis, P.N., and Aspragathos, N.A. (2018). An ARX-based method for the vibration control of flexible beams manipulated by industrial robots. Robotics and Computer-Integrated Manufacturing, 52, 76–91. doi:10.1016/j.rcim.2017.11. 001.\n\nKo ̧c, O., Maeda, G., and Peters, J. (2019). Optimizing the Execution of Dynamic Robot Movements with Learning Control. IEEE Transactions on Robotics, 35(4), 909– 924. doi:10.1109/TRO.2019.2906558.\n\nMamedov, S., Astudillo, A., Ronzani, D., Decr ́e, W., No ̈el, J.P., and Swevers, J. (2022). strategy for handling a flexible beam with a robot manipulator. arXiv preprint arXiv:2210.00578.\n\nMamedov, S. and Mikhel, S. (2020). Practical aspects of model-based collision detection. Frontiers in Robotics and AI, 7, 571574.\n\nPetrea, R.A.B., Bertoni, M., and Oboe, R. (2021). On the interaction force sensing accuracy of franka emika panda robot. In IECON 2021–47th Annual Conference of the IEEE Industrial Electronics Society, 1–6. IEEE.\n\nSaadat, M. and Nan, P. (2002). Industrial applications of automatic manipulation of flexible materials. Industrial Robot, 29(5), 434–442. doi:10.1108/01439910210440255.\n\nSakawa, Y., Matsuno, F., and Fukushima, S. (1985). Modeling and feedback control of a flexible arm. Journal of Robotic Systems, 2(4), 453–472. doi:10.1002/rob. 4620020409.\n\nSciavicco, L. and Siciliano, B. (2001). Modelling and control of robot manipulators. Springer Science & Business Media.\n\nSinger, N.C. and Seering, W.P. (1990). Preshaping Command Inputs to Reduce System Vibration. Journal of Dynamic Systems, Measurement, and Control, 112(1), 76–82. doi:10.1115/1.2894142.\n\nSon, T.D., Ahn, H.S., and Moore, K.L. (2013). Iterative learning control in optimal tracking problems with specified data points. Automatica, 49(5), 1465–1472. doi: 10.1016/J.AUTOMATICA.2013.02.008.\n\nSteinhauser, A. and Swevers, J. (2017). Iterative Learning of Feasible Time-optimal Trajectories for Robot Manipulators. IFAC-PapersOnLine, 50(1), 12095–12100. doi: 10.1016/j.ifacol.2017.08.2123.\n\nVan De Wijdeven, J. and Bosgra, O. (2008). Residual vibration suppression using Hankel iterative learning control. International Journal of Robust and Nonlinear Control, 18(10), 1034–1051. doi:10.1002/rnc.1228.\n\nVerschueren, R., Ferreau, H.J., Zanarini, A., Mercangoz, M., and Diehl, M. (2018). A stabilizing nonlinear model predictive control scheme for time-optimal point-topoint motions. 2017 IEEE 56th Annual Conference on Decision and Control, CDC 2017, 2018-January, 2525– 2530. doi:10.1109/CDC.2017.8264024.\n\nVolckaert, M., Diehl, M., and Swevers, J. (2013). Generalization of norm optimal ILC for nonlinear systems with constraints. Mechanical Systems and Signal Processing, 39(1-2), 280–296. doi:10.1016/j.ymssp.2013.03.009.\n\nW ̈achter, A. and Biegler, L.T. (2006). On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming. Mathematical programming, 106(1), 25–57.\n\nWang, C., Zheng, M., Wang, Z., Peng, C., and Tomizuka, M. (2018). Robust iterative learning control for vibration suppression of industrial robot manipulators. Journal of Dynamic Systems, Measurement and Control, Transactions of the ASME, 140(1). doi:10.1115/1. 4037265.\n\nZhou, T., Goldenberg, A.A., and Zu, J.W. (2002). Modal force based input shaper for vibration suppression of flexible payloads. Proceedings - IEEE International Conference on Robotics and Automation, 3(May), 2430– 2435. doi:10.1109/robot.2002.1013596.",
+    "translation": [
+      "## 参考文献\n\nAndersson, J.A.E., Gillis, J., Horn, G., Rawlings, J.B., and Diehl, M. (2019). CasADi – A software framework for nonlinear optimization and optimal control. Mathematical Programming Computation, 11(1), 1–36. doi: 10.1007/s12532-018-0139-4.\n\nArimoto, S., Kawamura, S., and Miyazaki, F. (1984). Bettering operation of Robots by learning. of Robotic Systems, 1(2), 123–140. 4620010203.\n\nBoyd, S. and Vandenberghe, L. (2004). Convex Optimization. Cambridge University Press.\n\nBristow, D.A., Tharayil, M., and Alleyne, A.G. (2006). Survey Of Iterative Learning Control: A Learning-Based Method for High-Performance Tracking Control. IEEE Control Systems, 26(3), 96–114. doi:10.1109/MCS.2006. 1636313.\n\nCarpentier, J., Saurel, G., Buondonno, G., Mirabel, J., Lamiraux, F., Stasse, O., and Mansard, N. (2019). The pinocchio c++ library – a fast and flexible implementation of rigid body dynamics algorithms and their analytical derivatives. In IEEE International Symposium on System Integrations (SII).\n\nFreeman, C.T. (2011). Constrained Point-to-Point Iterative Learning Control. IFAC Proceedings Volumes, 44(1), 3611–3616. doi:10.3182/20110828-6-IT-1002.00231.\n\nKapsalas, C.N., Sakellariou, J.S., Koustoumpardis, P.N., and Aspragathos, N.A. (2018). An ARX-based method for the vibration control of flexible beams manipulated by industrial robots. Robotics and Computer-Integrated Manufacturing, 52, 76–91. doi:10.1016/j.rcim.2017.11. 001.\n\nKo ̧c, O., Maeda, G., and Peters, J. (2019). Optimizing the Execution of Dynamic Robot Movements with Learning Control. IEEE Transactions on Robotics, 35(4), 909– 924. doi:10.1109/TRO.2019.2906558.\n\nMamedov, S., Astudillo, A., Ronzani, D., Decr ́e, W., No ̈el, J.P., and Swevers, J. (2022). strategy for handling a flexible beam with a robot manipulator. arXiv preprint arXiv:2210.00578.\n\nMamedov, S. and Mikhel, S. (2020). Practical aspects of model-based collision detection. Frontiers in Robotics and AI, 7, 571574.\n\nPetrea, R.A.B., Bertoni, M., and Oboe, R. (2021). On the interaction force sensing accuracy of franka emika panda robot. In IECON 2021–47th Annual Conference of the IEEE Industrial Electronics Society, 1–6. IEEE.\n\nSaadat, M. and Nan, P. (2002). Industrial applications of automatic manipulation of flexible materials. Industrial Robot, 29(5), 434–442. doi:10.1108/01439910210440255.\n\nSakawa, Y., Matsuno, F., and Fukushima, S. (1985). Modeling and feedback control of a flexible arm. Journal of Robotic Systems, 2(4), 453–472. doi:10.1002/rob. 4620020409.\n\nSciavicco, L. and Siciliano, B. (2001). Modelling and control of robot manipulators. Springer Science & Business Media.\n\nSinger, N.C. and Seering, W.P. (1990). Preshaping Command Inputs to Reduce System Vibration. Journal of Dynamic Systems, Measurement, and Control, 112(1), 76–82. doi:10.1115/1.2894142.\n\nSon, T.D., Ahn, H.S., and Moore, K.L. (2013). Iterative learning control in optimal tracking problems with specified data points. Automatica, 49(5), 1465–1472. doi: 10.1016/J.AUTOMATICA.2013.02.008.\n\nSteinhauser, A. and Swevers, J. (2017). Iterative Learning of Feasible Time-optimal Trajectories for Robot Manipulators. IFAC-PapersOnLine, 50(1), 12095–12100. doi: 10.1016/j.ifacol.2017.08.2123.\n\nVan De Wijdeven, J. and Bosgra, O. (2008). Residual vibration suppression using Hankel iterative learning control. International Journal of Robust and Nonlinear Control, 18(10), 1034–1051. doi:10.1002/rnc.1228.\n\nVerschueren, R., Ferreau, H.J., Zanarini, A., Mercangoz, M., and Diehl, M. (2018). A stabilizing nonlinear model predictive control scheme for time-optimal point-topoint motions. 2017 IEEE 56th Annual Conference on Decision and Control, CDC 2017, 2018-January, 2525– 2530. doi:10.1109/CDC.2017.8264024.\n\nVolckaert, M., Diehl, M., and Swevers, J. (2013). Generalization of norm optimal ILC for nonlinear systems with constraints. Mechanical Systems and Signal Processing, 39(1-2), 280–296. doi:10.1016/j.ymssp.2013.03.009.\n\nW ̈achter, A. and Biegler, L.T. (2006). On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming. Mathematical programming, 106(1), 25–57.\n\nWang, C., Zheng, M., Wang, Z., Peng, C., and Tomizuka, M. (2018). Robust iterative learning control for vibration suppression of industrial robot manipulators. Journal of Dynamic Systems, Measurement and Control, Transactions of the ASME, 140(1). doi:10.1115/1. 4037265.\n\nZhou, T., Goldenberg, A.A., and Zu, J.W. (2002). Modal force based input shaper for vibration suppression of flexible payloads. Proceedings - IEEE International Conference on Robotics and Automation, 3(May), 2430– 2435. doi:10.1109/robot.2002.1013596."
+    ],
+    "notes": ""
+  }
+]
