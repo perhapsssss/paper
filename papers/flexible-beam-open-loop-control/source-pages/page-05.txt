@@ -1,0 +1,123 @@
+V. EXPERIMENTS
+In this section, we present the experimental validation
+of the proposed approach. First, we address the parameter
+estimation; then, for three different tasks, we compare the
+performance of several vibration suppression controllers.
+A. Setup description
+Fig. 1 shows the setup used to validate our approach. It
+consists of a 7-dof Franka Emika Panda manipulator and a
+ﬂexible beam with dimensions 60×6×1 mm rigidly attached
+to the arm’s end-effector. The beam is made of stainless
+steel 316L with ρ = 0.6296 kg/m, EI = 1.26667 N · m2.
+Inputs of the setup are reference joint velocities ˙qr(t), while
+outputs are joint positions q(t) and velocities ˙q(t) as well
+as estimated ﬁltered external torques ˆτext(t). The external
+wrench ˆF = [ ˆFx ˆFy ˆFz ˆτx ˆτy ˆτz]⊤is estimated from ﬁltered
+torque estimates provided by the robot’s software, and the
+manipulator Jacobian Jb as Jb(q)⊤ˆτext = ˆF .
+B. Parameter estimation
+We estimated the pendulum parameters using ofﬂine data-
+driven and analytical methods for comparison For the data-
+driven method, experiments consisted of three 1-dimensional
+trajectories of 0.15 m, 0.25 m, 0.35 m amplitude starting
+from three different orientations of the {b} frame — O1,
+O2, and O3 as in Fig. 3 — and moving along Z0, X0, and
+−X0 axes, respectively.
+For each experiment, reference trajectories
+˙qr(t) were
+designed using aOCP; this way, we could design a fast step-
+like continuous trajectory to excite the beam dynamics and,
+at the same time, respect all the limits of the robot. We
+performed each motion six times to analyze the repeatability
+and reduce measurement noise by averaging. The outputs
+q(t), ˙q(t), and ˆτext(t) were logged at a frequency of 1 kHz
+during the motion execution and 10 seconds afterward to
+record residual vibrations. Data processing of the collected
+data consisted of averaging ˆτext(t) over all experiments and
+computing the external wrench ˆF (t).
+Fig. 4 shows estimated periods of the damped oscillations
+and log decrements for each experiment using the data-driven
+method described in Section III. Periods of damped oscil-
+lations for different orientations are distinctively different
+and constant. It demonstrates that the orientation affects the
+natural frequency and that considering only the ﬁrst natural
+frequency is sufﬁcient for handling beams with a robot arm.
+Unlike T, δ does not clearly depend on the orientation of
+the beam, indicating that the linear viscous damping model
+cannot accurately describe the actual damping of the beam.
+Nonlinear damping models might yield better results but
+require a more complicated parameter estimation procedure.
+For each experiment, we averaged the estimated ωn and
+selected the lowest ζ, as in practice, it is safer to un-
+derestimate the damping rather than overestimate. Table I
+shows the estimated beam parameters from data and material
+properties. The relative errors in ˆωn between analytical and
+data-driven methods for each orientation are 0.7 %, 1.73 %,
+and 1.27 %, respectively. Although the error is small, the
+TABLE I
+ESTIMATED PARAMETERS OF THE BEAM AND PENDULUM MODEL
+method
+orientation
+ˆωn, [rad/s]
+ˆζ, [%]
+ˆl, [m]
+data-driven
+O1
+18.57
+0.7
+-
+data-driven
+O2
+17.61
+0.7
+0.42
+data-driven
+O3
+19.19
+0.7
+0.28
+analytical
+O1
+18.44
+-
+-
+analytical
+O2
+17.92
+-
+0.52
+analytical
+O3
+18.95
+-
+0.52
+Fig. 4.
+Estimated periods of damped oscillations and log decrement for
+each experiment as a function of the number of peaks n. Filled circles •
+correspond to O1, ×-s to O2, and stars ⋆to O3; colorwise blue - 0.15m,
+orange - 0.25m, and green - 0.35m.
+difference in the equivalent pendulum length l is rather large:
+0.52 m for the analytical model against an average 0.35 m
+for the data-driven model. The difference in ˆl between O2
+and O3 might be due to additional nonlinearities that the
+pendulum model cannot explain or estimation errors of the
+external torque observer.
+C. Vibrations suppression
+To validate the proposed approach, we conducted several
+experiments on our setup, starting from an elementary 1-
+dimensional task to a complex 3-dimensional task:
+T1 starting from q0 = qO3, as in Fig. 3, move the end-
+effector by −0.20 m along the X0−axis;
+T2 starting from q0 = qO1, as in Fig. 3, move the end-
+effector by [0.20 0 −0.20]⊤m relative to {0};
+T3 starting from q0 = qO2, as in Fig. 3, move the end-
+effector by [0.20 0 −0.20]⊤m relative to {0} and
+orient {b} alike O1 but rotated by 90 deg around Z0.
+For each task, we compare several feedforward controllers:
+OCP (11) with three different travel times, tf1 < tf2 < tf3;
+aOCP with travel time tf1; the zero-vibration (ZV) IS [4]
+with travel time tf3.
+Note that IS does not address trajectory planning; thus,
+we feed it with the trajectory designed by the aOCP with
+the shortest feasible travel time. Such optimal input gives IS
+an advantage in terms of travel time compared with simpler

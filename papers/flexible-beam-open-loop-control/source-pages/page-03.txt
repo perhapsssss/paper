@@ -1,0 +1,154 @@
+pendulum dynamics
+¨θ = −2ζωn ˙θ −ω2
+nθ + 1
+l i⊤dRz(θ)
+dθ
+⊤
+R⊤
+b (g −¨pb)
+−i⊤dRz(θ)
+dθ
+⊤
+R⊤
+b S( ˙ωb)RbRz(θ)i
+(6)
++ i⊤dRz(θ)
+dθ
+⊤
+R⊤
+b S(ωb)⊤S(ωb)RbRz(θ)i,
+where ωn =
+p
+k/(ml2), ζ = c/(2mωn) are the natural
+undamped frequency and the damping ratio of the pendulum,
+respectively, ωb
+∈R3 and
+˙ωb
+∈R3 are the angular
+velocity and acceleration of the frame {b} with respect to
+{0} expressed in {0} respectively and S(·) ∈R3×3 is a
+skew-symmetric matrix.
+C. Pendulum dynamics analysis
+Consider three different orientations of the {b} frame:
+(O1) gravity acts laterally on the beam, (O2) gravity com-
+presses the beam, and (O3) gravity extends the beam (see
+Fig. 3).
+For each case, the dynamics of the pendulum alone in the
+absence of the external excitation caused by a robot arm is:
+(O1) :
+¨θ = −2ζωn ˙θ −ω2
+nθ + gz cos(θ)/l
+(7)
+(O2) :
+¨θ = −2ζωn ˙θ −ω2
+nθ −gz sin(θ)/l
+(8)
+(O3) :
+¨θ = −2ζωn ˙θ −ω2
+nθ + gz sin(θ)/l
+(9)
+where gz = −9.81 is the third component of the gravity
+vector g. Eigenvalue analysis of the linearized models (7),
+(8) and (9) around ¯θ = 0 shows that compared to (O1),
+for which ωn,O1 = ωn, in (O2), gravity reduces the natural
+frequency ωn,O2 =
+p
+ω2n + gz/l. In contrast, in (O3), gravity
+increases the natural frequency ωn,O3 =
+p
+ω2n −gz/l. The
+demonstrated property of (6) corresponds to the real beam
+dynamics as reported in [17] and experimentally shown in
+Section V. Thus, (6) can be used for designing complex tra-
+jectories that involve changes in the position and orientation.
+D. Setup dynamics
+The setup dynamics combines arm and beam dynamics
+and is used later in the paper to develop the vibration
+suppression scheme. Let x =
+h
+q⊤θ ˙q⊤˙θ
+i⊤
+∈Rnx where
+nx = 2(ndof + 1) denote the state of the system; then, the
+system dynamics can be expressed as:
+˙x = f(x, u) =
+
+˙q⊤
+˙θ
+u⊤
+¨θ
+⊤
+(10)
+where ¨θ corresponds to the pendulum dynamics in (6).
+III. PARAMETER ESTIMATION
+In this section, we discuss two methods to estimate the
+parameters of a beam: a data-driven method and an analytical
+method in case experiments for parameter estimation are too
+costly or impossible to conduct.
+Fig. 3.
+Orientations O1, O2, O3 of the frame {b} and the corresponding
+joint positions qO1, qO2, qO3 used throughout the paper
+A. Data-driven method
+Explicit estimation of model parameters using system
+identiﬁcation techniques requires reliable measurement of
+both system’s inputs and outputs. Inputs of (6) — accel-
+erations and velocities of frame {b} — have to be calculated
+from joint acceleration estimates, which are noisy. The output
+is the component of the external wrench at the end-effector.
+For beam handling without the use of exteroceptive sensors,
+the output has to be estimated based on the joint torque
+sensor and the dynamic model of the robot. From our
+experience such estimate is not accurate enough for system
+identiﬁcation. Thus, we employ a simple method that does
+not require reliable measurements or estimates of both inputs
+and outputs.
+The applied data-driven approach originates from the the-
+ory of mechanical vibrations; namely, the damping ratio and
+the natural frequency of an underdamped second-order linear
+system can be estimated from the position and amplitude of n
+peaks of its impulse response [18]. The parameter estimation
+procedure consists of:
+1) estimating the periods of damped oscillations and log-
+decrement
+T = 1
+n
+n
+X
+k=1
+tk −t0
+k
+, δ = 1
+n
+n
+X
+k=1
+1
+k log
+ ˆτ b
+z(t0)
+ˆτ bz(tk)
+
+,
+where tk is the location of the k-th peak and ˆτ b
+z(tk) is
+its amplitude;
+2) estimating the damping ratio and the natural frequency
+ˆζ =
+δ
+√
+4π2 + δ2 , ˆωn =
+√
+4π2 + δ2
+T
+.
+Ideally, the positions and amplitudes of two peaks are
+sufﬁcient for estimating ωn and ζ. However, we average over
+several peaks to mitigate measurement/estimation errors.
+Experiment design plays an essential role in parameter
+estimation. In our problem setting, there are two options for
+optimal excitation: applying an impulse to the beam while
+the arm is standing still or performing a step excitation in the
+operational space. Unfortunately, many robots do not accept
+discontinuous trajectories; therefore, step-like trajectories
+with continuous ﬁrst and second derivatives are the best
+option to excite the beam dynamics.

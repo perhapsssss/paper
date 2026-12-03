@@ -1,0 +1,122 @@
+input constraints; for example, a feasible trajectory in the
+joint space after being shaped in the operational space
+might become infeasible. In contrast, optimal control can
+explicitly consider state and input constraints. In [11], the
+authors used direct time-optimal control for the sloshing-free
+transport of liquids with a robot arm. They formulated the
+optimal control problem (OCP) in the operational space, with
+the decision variables being the end-effector translational
+accelerations. Indirect optimal control [12], [7] and model
+predictive control (MPC) [13], [14], [15] have also been
+used for vibration suppression. MPC solves an underlying
+OCP at every sampling instant and is naturally more robust
+to model errors. However, it comes at a high computation
+cost and complexity since MPC requires online/real-time
+measurements and computation. To reduce the computational
+burden, researchers often drastically reduce the horizon of the
+MPC or linearize the nonlinear dynamics [15], [13] rendering
+MPC conservative.
+We approach vibration suppression from a direct optimal
+control point of view similar to [11]. However, instead of
+formulating an OCP in the operational space, we do it in the
+joint space where constraints can be handled more naturally,
+and arm dynamics can be fully exploited. In terms of control
+strategy, we opt for an open-loop formulation instead of
+feedback control, as feedback control requires real-time esti-
+mation of the beam vibrations, which are challenging to ob-
+tain without exteroceptive sensors. Because of the underlying
+optimization problem, our approach can be computationally
+slow compared with solutions that leverage IS. To address
+it, we propose an efﬁcient numerical implementation that
+substantially reduces computation time compared with a
+naive implementation.
+To brieﬂy summarize, our contributions are:
+• a model that is simple yet effectively captures the
+complex dynamics of the system;
+• an OCP for handling the beam that drastically reduces
+residual vibrations and allows to trade-off vibrations
+suppression and task execution time;
+• experimental validation of the proposed method and
+comparison with IS.
+This paper is organized as follows: Section II addresses
+the modeling of the robot arm and the beam, Section III
+introduces two methods for estimating the parameters of the
+beam model. In Section IV, we discuss the proposed control
+method; in Section V, we present experimental results,
+followed by a discussion. Section VI concludes the paper
+and provides directions for future research.
+II. MODELING
+In this section, we develop a model of the setup and
+discuss underlying assumptions.
+A. Arm dynamics
+For a robot arm with ndof degrees of freedom (dof), let
+q ∈Rndof be the vector of joint positions and assume that:
+Assumption 1: The internal joint controller can accurately
+track the joint reference trajectories.
+Fig. 2.
+Schematic representation of approximating a beam attached to
+the end-effector of a robot arm with a simple pendulum of length l and a
+lumped mass m attached to the end-effector by means of a passive revolute
+joint with stiffness k and damping c
+Then, a double integrator model accurately describes the
+arm’s dynamics:
+¨q = u,
+(1)
+where ¨q ∈Rndof is the vector of joint accelerations, and u ∈
+Rndof is the vector of inputs (reference joint accelerations).
+B. Beam dynamics
+For modeling the beam dynamics, we make another critical
+and simplifying assumption:
+Assumption 2: The beam can be approximated by a sim-
+ple pendulum connected to the end-effector of an arm
+through passive revolute joint with stiffness k and damping
+c, as shown in Fig. 2.
+By making such assumption, we consider only the ﬁrst
+natural frequency of a beam and only the lateral vibrations.
+To derive the pendulum dynamics using the Lagrange
+formulation [16, Ch. 7], let p0
+m ∈R3 denote the position
+of the pendulum mass m in the robot’s base frame
+p0
+m = p0
+b + lR0
+bRz(θ)i,
+(2)
+where p0
+b is the position of the origin of the frame {b}
+in the base frame {0}, R0
+b ∈SO(3) is the transformation
+from frame {b} to the base frame {0}, Rz(θ) ∈SO(3) is a
+rotation matrix around Zb axis, θ is the angular position of
+the pendulum and i = [1 0 0]⊤is a unit vector. From now
+on, we drop superscript 0 for convenience. Differentiating
+(2) yields the velocity of the pendulum mass
+˙pm = ˙pb + l ˙θRb
+dRz(θ)
+dθ
+i + l ˙RbRz(θ)i.
+(3)
+Given the expressions for the position and velocity of the
+pendulum mass we formulate the kinetic K, potential P,
+and dissipation D functions necessary to derive the dynamic
+equation:
+K = 1
+2 ˙p⊤
+m ˙pm, P = 1
+2kθ2 −mg⊤pm, D = 1
+2c ˙θ2,
+(4)
+where g = [0 0 −9.81]⊤m/s2 is the gravity acceleration
+vector. Using the Lagrange equations
+d
+dt
+∂L
+∂˙θ
+
+−∂L
+∂θ = −∂D
+∂˙θ
+,
+(5)
+with L = K −P being the Lagrangian, and properties of
+the rotation matrices, we obtain the ﬁnal expression for the

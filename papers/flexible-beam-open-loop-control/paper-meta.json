@@ -1,0 +1,25 @@
+{
+  "slug": "flexible-beam-open-loop-control",
+  "title": "机械臂搬运柔性梁的最优开环策略",
+  "title_original": "An optimal open-loop strategy for handling a flexible beam with a robot manipulator",
+  "authors": [
+    "Shamil Mamedov",
+    "Alejandro Astudillo",
+    "Daniele Ronzani",
+    "Wilm Decré",
+    "Jean-Philippe Noël",
+    "Jan Swevers"
+  ],
+  "year": 2022,
+  "url": "https://arxiv.org/abs/2210.00578v1",
+  "doi": "10.48550/arXiv.2210.00578",
+  "tags": [
+    "开环控制",
+    "最优控制",
+    "柔性梁",
+    "振动抑制"
+  ],
+  "key": "2210.00578v1",
+  "pages": 7,
+  "license": ""
+}

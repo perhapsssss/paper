@@ -249,12 +249,12 @@
     "id": "flexible-beam-open-loop-control",
     "venue": "arXiv:2210.00578v1",
     "abstract": "用等效摆描述柔性梁，通过考虑机械臂约束的最优开环轨迹减小残余振动。",
-    "reader": "https://arxiv.org/abs/2210.00578v1",
-    "project": "",
-    "pdf": "https://arxiv.org/pdf/2210.00578v1",
-    "cover": "",
-    "status": "官方原文",
-    "external": true
+    "reader": "papers/flexible-beam-open-loop-control/translation-reading.html",
+    "project": "papers/flexible-beam-open-loop-control",
+    "pdf": "papers/flexible-beam-open-loop-control/original.pdf",
+    "cover": "papers/flexible-beam-open-loop-control/assets/figures/fig-01-1.png",
+    "status": "中文译读",
+    "external": false
   },
   {
     "title": "基于物理信息神经网络的柔性单连杆机器人抑振输入整形",

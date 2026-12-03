@@ -1,0 +1,130 @@
+B. Analytical method
+We apply the method developed in [5] and [19], where the
+spring-damper element is located at the pendulum mass. In
+this work, however, we locate the spring-damper element in
+the joint instead. Consider the Euler-Bernoulli beam equation
+with clamped-free boundary conditions. Let the deﬂection
+w(t, xb) be represented by only the ﬁrst – the most dominant
+– separable harmonic mode: w(xb, t) = φ(xb)ξ(t), where xb
+is a spatial coordinate along Xb (see Fig. 2), φ(xb) is the
+ﬁrst space-dependent mode shape function, and ξ(t) is the
+ﬁrst time-dependent harmonic mode.
+Based on the equivalence of kinetic and potential energies
+of the simple pendulum model and the Euler-Bernoulli
+beam equation, we obtain the following expressions for the
+pendulum mass and the spring constant
+ma = ρ
+l2
+Z l
+0
+φ2(x)dx, ka = EI
+Z l
+0
+∂φ(x)
+∂x
+2
+dx,
+where ρ is the uniform mass per unit length and EI is the
+uniform ﬂexural rigidity. The analytical method is limited;
+it does not give any estimate of the damping ration ζ.
+Therefore, engineers have to take the value for ζ from
+catalogs or use their expert knowledge.
+IV. OPTIMAL BEAM HANDLING
+We approach the beam handling by formulating it as an
+open-loop OCP. There are two reasons for such a choice. The
+ﬁrst reason is constraint handling: to perform fast motions,
+the arm has to operate at its physical limits; thus, to avoid
+violating velocity and acceleration limits, we explicitly con-
+sider those constraints in the OCP formulation. The second
+reason is predictive control of vibrations (in open-loop): the
+arm needs to damp oscillations at the end, not during the
+whole motion, as it leads to overly conservative motions.
+A. Optimal control problem formulation
+Given an initial rest position of the setup q0 and θ0,
+the optimal controller has to drive the robot to a ﬁnal rest
+pose pb,tf , Rb,tf , and the corresponding equilibrium of the
+pendulum θtf in a given time tf while minimizing a cost
+function and respecting constraints. Mathematically, the OCP
+can be formulated as follows:
+min
+x, u
+Z tf
+0
+(||x −x0||Wx + ||u||Wu + ρ|| ˙u||2) dt
+(11a)
+s.t.
+˙x = f(x, u),
+(11b)
+x(0) = [q⊤
+0 θ0 0⊤]⊤, u(0) = 0,
+(11c)
+pb (q(tf)) = pb,tf , ˙q(tf) = 0, u(tf) = 0,
+(11d)
+θ(tf) = θtf , ˙θ(tf) = 0,
+(11e)
+eO
+Rb (q(tf)) , Rb,tf
+
+= 03×1,
+(11f)
+x ∈X, u ∈U, ˙u ∈J ,
+(11g)
+where Wx ∈Rnx×nx, Wu ∈Rndof×ndof, and ρ are the
+weights for penalizing deviation of states from the initial
+state, inputs, and jerks, respectively; eO(·) ∈R3 is a
+function for computing the orientation error between two
+frames [16, Ch.3]; X, U, and J are feasible sets for states,
+controls, and rate of change of controls. In the problem
+formulation, we constrain controls to zero at time 0 and
+tf to avoid discontinuous accelerations and inﬁnite jerks at
+those points. Later in the paper, we use a variation of (11)
+as a baseline controller for beam handling and to generate
+excitation trajectories for the beam parameter estimation. For
+consistency, we deﬁne it here as:
+Deﬁnition 1: Arm OCP (aOCP) is an OCP similar to (11)
+where the beam dynamics is neglected: (11b) is replaced by
+the arm’s dynamics (1), consequently (11e) is eliminated,
+and the dimension of Wx is adjusted accordingly.
+B. Implementation and efﬁcient solution of the OCP
+In this work, we use CasADi [20] to formulate aOCP
+and OCP (11) as nonlinear programs (NLP) following the
+multiple-shooting method with N
+∈Z>0 discretization
+points. We discretize (11b) using a 4th-order Runge-Kutta
+integrator. Derivatives of the control inputs are computed by
+using the forward Euler scheme ( ˙ukts = uk+1 −uk). The
+equilibrium positions of the spring θ0 and θtf are computed
+from (6) for a given rest conﬁguration.
+The NLPs are solved using the nonlinear optimization
+solver IPOPT [21], which implements an interior-point
+method and requires, among others, the evaluation of the
+Hessian of the Lagrangian of the NLPs, the evaluation of the
+constraints and their Jacobian, and the solution of a linear
+system involving the Karush-Kuhn-Tucker conditions of the
+NLPs, which are computationally expensive steps. Such high
+computational burden can be reduced by
+• using an efﬁcient linear solver in IPOPT,
+• replacing the exact Hessian of the Lagrangian with the
+L-BFGS Hessian approximation [22],
+• parallelizing the evaluation of the discretized dynamics,
+allowed by the use of independent variables (xk, uk)
+per discretization point,
+• using efﬁcient formulations of the robot kinematics and
+their derivatives,
+• using just-in-time compilation of the functions in the
+NLPs.
+The aforementioned techniques are used in this work to re-
+duce the total solution time of OCP (11). Speciﬁcally, we use
+MA57 [23] as linear solver and instruct the parallelization
+of the evaluation of (11b) and their derivatives by using
+OpenMP via CasADi’s map construct as in [24]. Moreover,
+we retrieve the computations of velocities and accelerations
+of the end-effector –i.e, ﬁrst- and second-order kinematics
+required in the solution of aOCP and OCP (11)– from the
+the forward pass of the recursive Newton-Euler algorithm,
+which exploits the sparsity of the kinematic model [25]
+unlike algorithmic differentiation. Such efﬁcient functions
+for kinematics (and their derivatives) are generated by using
+Pinocchio [26]. The code used in this work is publicly
+available on a GitHub repository1.
+1https://github.com/shamilmamedov/beam_handling

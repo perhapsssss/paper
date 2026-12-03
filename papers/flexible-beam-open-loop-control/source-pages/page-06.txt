@@ -1,0 +1,134 @@
+Fig. 5.
+External torque estimate ˆτ b
+z for tasks T1, T2 and T3 from left to right. Solid blue line with large oscillations correspond to a aOCP; solid blue
+line corresponds to ZV IS. Orange dashed line corresponds to the OCP (11) with the fastest travel time, green dashed-dotted line to the OCP (11) with
+medium travel time, and, ﬁnally, red dotted line corresponds to the OCP (11) with the longest travel time.
+TABLE II
+TRAJECTORY EXECUTION TIME AND PERFORMANCE OF USED PLANNERS
+planner
+tf [s]
+V/VaOCP × 100% [%]
+T1
+T2
+T3
+T1
+T2
+T3
+aOCP
+tf1
+0.44
+0.46
+0.81
+100
+100
+100
+OCP (11)
+tf1
+0.44
+0.46
+0.81
+3.47
+8.81
+9.63
+OCP (11)
+tf2
+0.50
+0.55
+0.90
+3.63
+3.51
+9.12
+OCP (11)
+tf3
+0.56
+0.62
+0.99
+2.80
+2.64
+9.62
+ZV IS
+tf3
+0.56
+0.62
+0.99
+4.47
+2.92
+21.57
+point-to-point planners (e.g., polynomial or trapezoidal tra-
+jectory planners) commonly used with IS. For T1 and T2,
+the initial and ﬁnal orientations of {b} coincide, and the
+natural frequency of the linearized pendulum dynamics does
+not change along the task (as assumed by ZV IS), making
+the comparison between OCP and ZV IS reasonably fair.
+For T3, ZV IS applied to the operational space trajectory
+yields infeasible trajectories in the joint space after inverse
+kinematics, unlike T1 and T2; therefore, for T3, we applied
+ZV IS to the joint space trajectory.
+As a performance metric we use the normalized integral
+of the absolute value of the zero mean residual vibrations
+(vibrations that persist after the end of the motion)
+V =
+Z tf +tr
+tf
+ˆτ b
+z(t) −¯ˆτ b
+z(t)
+ dt,
+(12)
+where ¯ˆτ b
+z is the average value of ˆτ b
+z and tr is a sufﬁciently
+long time window such that it contains several of its periods
+in case of signiﬁcant vibrations. In this paper, tr = 5 s.
+Fig. 5 and Table II show the performance in terms of resid-
+ual vibrations of different feedforward controllers for all the
+tasks. For T1 and T3, the proposed approach always yields
+better performance than ZV IS. For T2, OCP outperforms
+the ZV IS in the case of tf3 but as travel time shortens the
+performance of OCP decreases falling behind ZV IS.
+Vibration suppression performance of OCP worsens: (i)
+with the shortening of the travel time, as for T2; (ii) with
+the growing complexity of the task, as for T3. There are
+two main reasons for that. First, shorter travel time or
+greater task complexity require higher accelerations. For
+such fast trajectories, the internal velocity controller can-
+not accurately track the reference rendering Assumption 1
+incorrect. Second, OCP becomes more sensitive to model
+parameter inaccuracies. The ﬁrst step toward further reducing
+residual vibrations should be extending the arm model with
+the velocity loop model.
+Overall, the proposed approach drastically reduces vibra-
+tions while being as fast as the fastest feasible aOCP – which
+ignores the beam dynamics – or slightly slower. Moreover,
+OCP delivers better performance than the well-known ZV
+IS except for few cases while being much faster (at least
+18%); and allows to trade-off performance and travel time.
+For some applications, small residual vibrations might not be
+critical – e.g., for beam insertion tasks, where the margin in
+the dimension of the slot, permits some residual vibrations
+– while faster task execution time might bring additional
+economic beneﬁts.
+VI. CONCLUSION
+This paper proposes a model-based open-loop method for
+handling ﬂexible beams with a robot arm without extero-
+ceptive sensors. We approximated the beam with a pen-
+dulum and experimentally showed that such approximation
+is sufﬁcient for describing the dynamics of the beam. For
+trajectory planning and vibration suppression, we formulated
+an OCP in the joint space that takes the constraints of the
+robot into account. The paper also discusses an efﬁcient
+implementation of the OCP to reduce computational time.
+Experiments show that the proposed approach outperforms
+IS in terms of vibration suppression and task execution
+time for many tasks, and also allows to trade off vibration
+suppression and task execution time.
+Our approach can be extended to include the parameter
+uncertainty bounds leading to robust feedforward control; for
+repetitive tasks, iterative learning techniques can be used to
+further improve performance over iterations. The proposed
+problem formulation can also be transformed from feedfor-
+ward to feedback leading to MPC. In this case, the major
+challenge will be the estimation of the pendulum model’s
+state variables. In an online setting, parameter estimation
+and control can be combined and solved together using ideas
+from dual control literature.

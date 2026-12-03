@@ -1,0 +1,69 @@
+[
+  {
+    "figure": 1,
+    "caption_id": "caption-007",
+    "paths": [
+      "assets/figures/fig-01-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2210.00578v1/figures/cover_photo2.png"
+    ],
+    "source_element": "S1.F1",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 1. Franka Panda 机械臂搬运柔性梁的频闪照片。",
+    "missing": []
+  },
+  {
+    "figure": 2,
+    "caption_id": "caption-022",
+    "paths": [
+      "assets/figures/fig-02-1.png"
+    ],
+    "source_urls": [],
+    "source_element": "S2.F2",
+    "method": "figure cropped from supplied PDF",
+    "source_page": 2,
+    "caption_zh": "图2:通过被动转动的关节与僵硬<math alttext=\"k\" display=\"inline\" intent=\":literal\"><semantics><mi>k</mi><annotation encoding=\"application/x-tex\">k</annotation></semantics></math>和大坝<math alttext=\"c\" display=\"inline\" intent=\":literal\"><semantics><mi>c</mi><annotation encoding=\"application/x-tex\">c</annotation></semantics></math>来示意图表示近似于长度简单的圆柱形机械臂末端执行器的束<math alttext=\"l\" display=\"inline\" intent=\":literal\"><semantics><mi>l</mi><annotation encoding=\"application/x-tex\">l</annotation></semantics></math>和末端执行器的整块<math alttext=\"m\" display=\"inline\" intent=\":literal\"><semantics><mi>m</mi><annotation encoding=\"application/x-tex\">m</annotation></semantics></math>",
+    "missing": []
+  },
+  {
+    "figure": 3,
+    "caption_id": "caption-068",
+    "paths": [
+      "assets/figures/fig-03-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2210.00578v1/eigen_analysis.png"
+    ],
+    "source_element": "S3.F3",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图3:整个文件所用的框架<math alttext=\"\\{b\\}\" display=\"inline\" intent=\":literal\"><semantics><mrow><mo stretchy=\"false\">{</mo><mi>b</mi><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">\\{b\\}</annotation></semantics></math>的方向<math alttext=\"\\mathcal{O}_{1},\\ \\mathcal{O}_{2},\\ \\mathcal{O}_{3}\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>𝒪</mi><mn>1</mn></msub><mo rspace=\"0.667em\">,</mo><msub><mi>𝒪</mi><mn>2</mn></msub><mo rspace=\"0.667em\">,</mo><msub><mi>𝒪</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">\\mathcal{O}_{1},\\ \\mathcal{O}_{2},\\ \\mathcal{O}_{3}</annotation></semantics></math>和相应的共同立场<math alttext=\"\\bm{q}_{\\mathcal{O}_{1}},\\ \\bm{q}_{\\mathcal{O}_{2}},\\ \\bm{q}_{\\mathcal{O}_{3}}\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>𝒒</mi><msub><mi>𝒪</mi><mn>1</mn></msub></msub><mo rspace=\"0.667em\">,</mo><msub><mi>𝒒</mi><msub><mi>𝒪</mi><mn>2</mn></msub></msub><mo rspace=\"0.667em\">,</mo><msub><mi>𝒒</mi><msub><mi>𝒪</mi><mn>3</mn></msub></msub></mrow><annotation encoding=\"application/x-tex\">\\bm{q}_{\\mathcal{O}_{1}},\\ \\bm{q}_{\\mathcal{O}_{2}},\\ \\bm{q}_{\\mathcal{O}_{3}}</annotation></semantics></math>",
+    "missing": []
+  },
+  {
+    "figure": 4,
+    "caption_id": "caption-105",
+    "paths": [
+      "assets/figures/fig-04-1.png"
+    ],
+    "source_urls": [],
+    "source_element": "S5.F4",
+    "method": "figure cropped from supplied PDF",
+    "source_page": 5,
+    "caption_zh": "图4:作为峰值数<math alttext=\"n\" display=\"inline\" intent=\":literal\"><semantics><mi>n</mi><annotation encoding=\"application/x-tex\">n</annotation></semantics></math>的一个函数，每次试验的坝体振荡的估计期和日志减少期。 填充圆<math alttext=\"\\bullet\" display=\"inline\" intent=\":literal\"><semantics><mo>∙</mo><annotation encoding=\"application/x-tex\">\\bullet</annotation></semantics></math>对应<math alttext=\"\\mathcal{O}_{1}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>𝒪</mi><mn>1</mn></msub><annotation encoding=\"application/x-tex\">\\mathcal{O}_{1}</annotation></semantics></math>,<math alttext=\"\\times\" display=\"inline\" intent=\":literal\"><semantics><mo>×</mo><annotation encoding=\"application/x-tex\">\\times</annotation></semantics></math>-s至<math alttext=\"\\mathcal{O}_{2}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>𝒪</mi><mn>2</mn></msub><annotation encoding=\"application/x-tex\">\\mathcal{O}_{2}</annotation></semantics></math>,恒星<math alttext=\"\\star\" display=\"inline\" intent=\":literal\"><semantics><mo>⋆</mo><annotation encoding=\"application/x-tex\">\\star</annotation></semantics></math>至<math alttext=\"\\mathcal{O}_{3}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>𝒪</mi><mn>3</mn></msub><annotation encoding=\"application/x-tex\">\\mathcal{O}_{3}</annotation></semantics></math>;有色蓝色−0.15m,橙色−0.25m,绿色−0.35m.",
+    "missing": []
+  },
+  {
+    "figure": 5,
+    "caption_id": "caption-106",
+    "paths": [
+      "assets/figures/fig-05-1.png"
+    ],
+    "source_urls": [],
+    "source_element": "S5.F5",
+    "method": "figure cropped from supplied PDF",
+    "source_page": 6,
+    "caption_zh": "图5:任务T1,T2和T3从左到右的外部扭矩估计值<math alttext=\"\\hat{\\tau}_{z}^{b}\" display=\"inline\" intent=\":literal\"><semantics><msubsup><mover accent=\"true\"><mi>τ</mi><mo>^</mo></mover><mi>z</mi><mi>b</mi></msubsup><annotation encoding=\"application/x-tex\">\\hat{\\tau}_{z}^{b}</annotation></semantics></math>. 具有大振荡的固蓝线对应aOCP;固蓝线对应ZV IS. 橙色破折线对应旅行时间最快的OCP(11),绿色破折线对应旅行时间中等的OCP(11),最后红色破折线对应旅行时间最长的OCP(11).",
+    "missing": []
+  }
+]
