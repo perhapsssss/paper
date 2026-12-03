@@ -1,0 +1,54 @@
+Actuators 2025, 14, 14
+12 of 20
+absolute value of the vibrations at the top of the flexible link after the cart returns to
+the origin.
+Rmax =
+max
+t∈(tend,T),x∈l |w(x, t)|,
+(31)
+where tend denotes the time at which the cart returns to the origin, and T = 10 s is the
+final time considered for the evaluation. The second index is the total residual vibration,
+calculated as the sum of the absolute values of the vibrations along the entire beam after
+the cart returns to the origin.
+Rtotal =
+Z T
+tend
+Z l
+0 |w(x, t)|dxdt.
+(32)
+The PINN design in the experiment employs a network with five hidden layers, each
+containing 50 neurons, and an output layer with a single neuron. The hyperbolic tangent
+(tanh) activation function is used in the hidden layers. Network parameters are updated
+using the two-phase training scheme, following the proposed update rule, with an initial
+learning rate of η0 = 10−3.
+5.1. Input Shaping on Single Mode
+In the first part of the simulation, only the first vibration mode is considered for the
+input-shaping design. A comparison is conducted between the conventional ZV and ZVD
+methods and the proposed PINN method.
+In the design of the proposed PINN method, the modal loss function with the first
+mode, Lmodal1, is constructed as shown in Equation (22) using the network output. A
+specific number of discrete spatiotemporal points, (xj, tk), are sampled for its estimation.
+The x-sampling points are equidistant, with Z = 100 points distributed over the range
+x ∈[0, 1.9] m. The t-sampling points are randomly selected, with NT = 20 points within
+the interval t ∈[7, 10] s, to capture the characteristics of the first mode when the cart
+returns to the origin. The input-shaping impulses for the first mode, using the conventional
+ZV and ZVD shapers (involving two and three pulses, respectively), are calculated using
+Equations (12) and (13). The solutions of different input-shaping methods are illustrated
+in Figure 4, where the impulses, the shaped acceleration, a(t), and the corresponding
+displacement of the cart for the ZV shaper, ZVD shaper, and proposed PINN method are
+presented, respectively. The spatiotemporal vibration results, w(x, t), for different motions
+are shown in Figure 5. For a better comparison, the tip vibrations of the flexible robotic arm
+over time for different motions are plotted on the same graph.
+Compared to the unshaped motion, all three input shapers demonstrate the ability
+to suppress vibrations to some extent. The overall performance is evaluated using the
+maximum residual vibration index, Rmax, and the total residual vibration index, Rtotal,
+with their values presented in Table 1. Although all the shapers demonstrated vibration
+reduction effects, the proposed PINN shaper achieved the best performance in both indices.
+It is worth noting that if we calculate the modal loss function of the first mode for
+all the shapers, as shown in Table 2, their values are approximately equal. This indicates
+that all the shapers designed based on the first mode of vibration are equally effective in
+reducing this mode. However, while the conventional ZV and ZVD methods focus on
+the first mode and neglect other modes, the proposed PINN method is prone to finding
+an overall vibration suppression result with minimal first-mode vibration. Thus, in the
+overall performance evaluation, the proposed PINN method outperforms the conventional
+methods, even when all of them are based on the first mode.

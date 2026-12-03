@@ -1,0 +1,99 @@
+arXiv:2506.14405v1  [cs.RO]  17 Jun 2025
+Data Driven Approach to Input Shaping for
+Vibration Suppression in a Flexible Robot Arm
+Jarkko Kotaniemi1, Janne Saukkoriipi1, Shuai Li1, Markku Suomalainen1
+Abstract—This paper presents a simple and effective method
+for setting parameters for an input shaper to suppress the
+residual vibrations in flexible robot arms using a data-driven
+approach. The parameters are adaptively tuned in the workspace
+of the robot by interpolating previously measured data of the
+robot’s residual vibrations. Input shaping is a simple and robust
+technique to generate vibration-reduced shaped commands by
+a convolution of an impulse sequence with the desired input
+command. The generated impulses create waves in the material
+countering the natural vibrations of the system. The method
+is demonstrated with a flexible 3D-printed robot arm with
+multiple different materials, achieving a significant reduction in
+the residual vibrations.
+Index Terms—input shaping, soft robot control, vibration
+suppression
+I. INTRODUCTION
+Undesired residual vibrations occur after performing mo-
+tions and have multiple negative effects on robots: they de-
+crease accuracy, lower lifespan, and compromise the structural
+integrity [1]. In soft robots the vibration amplitude is even
+higher than in traditional robots and can even lead to system
+instability [2], meaning that in most applications, vibration
+damping or suppression is needed. By eliminating these vibra-
+tions on the control side, the structure of a robot system (soft
+or rigid) can be made more lightweight and flexible, without
+losing the accuracy of the system.
+The benefits of building a more lightweight robot improve
+as the size of the robot increases. Building a rigid robot at
+larger scales means having to add a lot of structural support,
+which makes the robot comparatively heavier than a smaller
+robot with similar rigidity. Adding a heavier load, especially
+on longer manipulators, also brings out the flexibility of
+even a very rigid robot; as the load gets heavier, the robot
+will naturally flex more. Robots made intentionally soft are
+especially susceptible to vibrations due to their intended lack
+of rigidity [3]. Whereas soft robots are especially useful for
+applications that require a gentle or careful operation, such
+as many physical human-robot interaction use cases or others
+where human users must be near the robot, the control of
+softer robots also becomes more complex, and is an area of
+increasing interest [4].
+Part of the work has been carried out within the framework of the
+EUROfusion Consortium, funded by the European Union via the Euratom
+Research and Training Programme (Grant Agreement No 101052200 —
+EUROfusion).
+1J. Kotaniemi, J. Saukkoriipi, S. Li and M. Suomalainen are with
+the VTT Technical Research Centre of Finland Ltd, Oulu, Finland.
+jarkko.kotaniemi@vtt.fi
+Traditionally, the design philosophy for robot arms empha-
+sizes rigidity to ensure the precision and accuracy required
+for robotic operations. However, this approach often results in
+increased weight and higher costs. Input shaping enables the
+creation of less rigid and lighter structures that still maintain
+the necessary accuracy and precision. Besides the advantage
+of reduced costs, in some applications where heavy robots are
+undesirable, such as collaborative robots (cobots) or robots
+aboard mobile platforms and drones, the flexible structure
+enhances safety for human operators within the workspace
+while still achieving the required task accuracy.
+Input shaping works by manipulating the original motion
+command signal [5], effectively splitting it into multiple sub-
+signals and introducing specific time delays between them,
+based on the half-period of the unwanted frequency. By doing
+so, these delayed components destructively interfere with the
+vibrations at the structure’s natural frequency, reducing or
+eliminating them. The added delays incur a short motion time
+penalty with a reduction of more than 95% of the amplitude
+in the vibrations [5] and an increase in the stability of the
+structure. Multiple input shapers with different delays can also
+be chained together to affect different frequencies at the same
+time [6].
+It is important to note that the proposed input shaping
+method is purely feed-forward, even if external sensors are
+required to find the natural frequency of the robot manipulator.
+This choice simplifies the hardware needed for continuous
+operation of the robot, as external sensors provide an extra
+point of failure. In the remainder of this paper, we consider
+comparisons mainly to methods that are in nature feed-
+forward, and the sensors presented are only meant for the
+parameter tuning phase. Moreover, input shaping only requires
+the ”model” of the system in the weakest sense, namely,
+the natural frequency of the system is sufficient; thus, heavy
+modeling work can be avoided.
+This paper demonstrates that a 3D-printed soft robot ma-
+nipulator system can be augmented with a simple data-driven
+adaptive parameter-tuning input shaper to achieve significant
+vibration reduction. It is possible to avoid the inherent uncer-
+tainty in attempting to model the physical response of the robot
+and instead focus on the ground truth determined by sensors
+measuring the motion of the robot. This is especially useful
+in the use of 3D-printed robots where the behavior can be
+dependent on the settings used in the printer and the different
+properties of materials made by unrelated manufacturers. The
+parameters can be computed in a few key positions and then
+interpolated between them [7]. By measuring the acceleration

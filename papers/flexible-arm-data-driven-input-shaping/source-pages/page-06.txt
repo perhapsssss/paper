@@ -1,0 +1,106 @@
+Fig. 10: The change in frequency response with and without the
+input shaper. The robot arm performs a motion, where both joints go
+from 0◦to 45◦(position A).
+Fig. 11: Amplitude measurement with the laser tracker of the robot
+arm’s tip over time, with and without the input shaper. The robot arm
+performs a motion, where both joints go from 0◦to 45◦(position
+A).
+VI. CONCLUSION
+This paper presents a data-driven solution for input shaper
+parametrization for the purposes of vibration suppression with
+adaptive tuning. It is a robust and effective solution for the
+usage in unconventional flexible robot arms. It is demonstrated
+on a flexible 3D-printed robot arm with multiple different
+materials.
+For future work, the same procedure is extended to further
+joints and more dimensions. A more complete method of
+analyzing the acceleration data in three dimensions is nec-
+essary for future work of adding more degrees of freedom
+and moving and rotating the tip of the robot in all the spatial
+dimensions. As the modes of vibration are also going to be in
+different directions, it is important to correlate the effects of
+different joints’ movements to the vibrations caused by that
+movement. Measuring all the possible ways a robot arm with
+six degrees of freedom can vibrate and coming up with a
+way to cancel all of them will be in the future. Methods
+of updating the performance of the input shapers during
+operation and attempting to extrapolate the parameters outside
+the measured areas will be considered. Based on the related
+work, some iterative learning methods already exist, which
+could be integrated into this system.
+This current work is used in small-size robot arms, but the
+same method should work even in very large systems. The
+research will focus on controlling manipulators carrying multi-
+ton objects, where the inherent size and weight make even
+robust systems flexible.
+REFERENCES
+[1] Ameer Hamza Khan and Shuai Li.
+Sliding mode control with pid
+sliding surface for active vibration damping of pneumatically actuated
+soft robots. IEEE Access, 8:88793–88800, 2020.
+[2] Bruno Siciliano and Oussama Khatib, editors. Springer Handbook of
+Robotics. Springer, Berlin, Heidelberg, 2008.
+[3] Thomas George Thuruthel, Mariangela Manti, Egidio Falotico, Matteo
+Cianchetti, and Cecilia Laschi. Induced vibrations of soft robotic manip-
+ulators for controller design and stiffness estimation. In 2018 7th IEEE
+International Conference on Biomedical Robotics and Biomechatronics
+(Biorob), pages 550–555, 2018.
+[4] Chang Tai Kiang, Andrew Spowage, and Chan Kuan Yoong. Review of
+control and sensor system of flexible manipulator. Journal of Intelligent
+& Robotic Systems, 77:187–213, 2015.
+[5] N. C. Singer and W. P. Seering. Preshaping Command Inputs to Reduce
+System Vibration.
+Journal of Dynamic Systems, Measurement, and
+Control, 112(1):76–82, 03 1990.
+[6] Chul-Goo Kang and Brian Byunghyun Kang. Multi-mode input shapers
+for eliminating residual vibrations. JMST Advances, pages 1–10, 2024.
+[7] Toni Cvitanic, Vinh Nguyen, and Shreyes N. Melkote. Pose optimization
+in robotic machining using static and dynamic stiffness models. Robotics
+and Computer-Integrated Manufacturing, 66:101992, 2020.
+[8] Otto JM Smith.
+Posicast control of damped oscillatory systems.
+Proceedings of the IRE, 45(9):1249–1255, 1957.
+[9] D Economou, C Lee, Constantinos Mavroidis, and Ioannis Antoniadis.
+Robust vibration suppression in flexible payloads carried by robot ma-
+nipulators using digital filtering of joint trajectories. In Intl. Symposium
+on Robotics and Automation, volume 244, page 249, 2000.
+[10] William Singhose and Joshua Vaughan. Reducing vibration by digital
+filtering and input shaping.
+IEEE Transactions on Control Systems
+Technology, 19(6):1410–1420, 2010.
+[11] Kazuaki Ito and Makoto Iwasaki.
+State feedback-based vibration
+suppression for multi-axis industrial robot with posture change.
+In
+IECON 2016-42nd Annual Conference of the IEEE Industrial Electron-
+ics Society, pages 5119–5124. IEEE, 2016.
+[12] Bin Huang, Yahui Gan, Fang Fang, Bo Zhou, and Xianzhong Dai. Re-
+search on vibration suppression for industrial robots based on dynamic
+feedforward control. In 2024 43rd Chinese Control Conference (CCC),
+pages 4398–4403. IEEE, 2024.
+[13] MA Ahmad, RMT Raja Ismail, MS Ramli, NM Abd Ghani, and
+N Hambali.
+Investigations of feed-forward techniques for anti-sway
+control of 3-d gantry crane system.
+In 2009 IEEE Symposium on
+Industrial Electronics & Applications, volume 1, pages 265–270. IEEE,
+2009.
+[14] Thomas Solatges, S´ebastien Rubrecht, Mathieu Rognant, and Philippe
+Bidaud. Adaptive input shaper design for flexible robot manipulators.
+In 2017 IEEE/RSJ International Conference on Intelligent Robots and
+Systems (IROS), pages 444–449, 2017.
+[15] Dan Kielsholm Thomsen, Rune Søe-Knudsen, Ole Balling, and Xuping
+Zhang. Vibration control of industrial robot arms by multi-mode time-
+varying input shaping. Mechanism and Machine Theory, 155:104072,
+2021.
+[16] Juyi Park, Pyung-Hun Chang, Hyung-Soon Park, and Eunjeong Lee. De-
+sign of learning input shaping technique for residual vibration suppres-
+sion in an industrial robot. IEEE/ASME Transactions on Mechatronics,
+11(1):55–65, 2006.
+[17] Mehmet Mert ˙Ilman, S¸ahin Yavuz, and Pelin Yildirim Taser. Generalized
+input preshaping vibration control approach for multi-link flexible ma-
+nipulators using machine intelligence. Mechatronics, 82:102735, 2022.
+[18] Michael Newman, Kaiyue Lu, and Matt Khoshdarregi. Suppression of
+robot vibrations using input shaping and learning-based structural mod-
+els. Journal of Intelligent Material Systems and Structures, 32(9):1001–
+1012, 2021.

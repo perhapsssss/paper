@@ -1,0 +1,67 @@
+Academic Editors: Guanyu Lai,
+Weijun Yang, Hanzhen Xiao and Fang
+Wang
+Received: 9 December 2024
+Revised: 1 January 2025
+Accepted: 2 January 2025
+Published: 5 January 2025
+Citation:
+Li, T.; Xiao, T.
+Physics-Informed Neural
+Network-Based Input Shaping for
+Vibration Suppression of Flexible
+Single-Link Robots. Actuators 2025, 14,
+14. https://doi.org/10.3390/
+act14010014
+Copyright: © 2025 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+Attribution (CC BY) license
+(https://creativecommons.org/
+licenses/by/4.0/).
+Article
+Physics-Informed Neural Network-Based Input Shaping for
+Vibration Suppression of Flexible Single-Link Robots
+Tingfeng Li
+and Tengfei Xiao *
+School of Intelligent Systems Engineering, Sun Yat-sen University, Shenzhen 518107, China;
+litf5@mail2.sysu.edu.cn
+* Correspondence: xiaotf3@mail.sysu.edu.cn
+Abstract: The vibration suppression of flexible robotic arms is challenging due to their
+nonlinear spatiotemporal dynamics. This paper presents a novel physics-informed neu-
+ral network (PINN)-based input-shaping method for the vibration suppression problem.
+Through a two-phase training process of a neural network based on a loss function that
+follows both the physical model constraints and the vibration modal conditions, we iden-
+tify optimal input-shaping parameters to minimize residual vibration. With the use of
+powerful computational resources to handle multimode information about the vibration,
+the PINN-based approach outperforms traditional input-shaping methods in terms of com-
+putational efficiency and performance. Extensive simulations are carried out to validate the
+effectiveness of the method and highlight its potential for complex control tasks in flexible
+robotic systems.
+Keywords: physics-informed neural network (PINN); input shaping; flexible robotic arms;
+vibration suppression; modal analysis
+1. Introduction
+The application of robotic arms is becoming more prevalent as a consequence of
+technological advancements and the increasing demands of industrial production [1].
+Nevertheless, conventional rigid robotic arms encounter considerable difficulties when
+attempting to perform intricate operations in complex environments due to the inherent
+rigidity of their physical structure. These difficulties include restricted flexibility and
+adaptability, which can result in suboptimal performance or even failure in tasks that
+require high precision and adaptability. Flexible robotic arms have been proposed as a
+solution, offering increased adaptability to various complex environments while ensuring
+operational accuracy [2]. They can deform themselves to navigate around obstacles and
+conform to different shapes, making them suitable for applications where conventional rigid
+arms would struggle. These devices are utilized in areas such as flexible spacecraft [3,4],
+minimally invasive surgery [5,6], and automated manufacturing processes where precision
+and flexibility are paramount [7]. Despite their advantages, the nonlinear spatiotemporal
+dynamics of flexible robotic arms introduce significant control challenges, particularly
+for objectives such as point-to-point motion regulation, endpoint trajectory planning and
+tracking, and vibration suppression [8]. These challenges necessitate the development of
+advanced motion-planning and control strategies to fully harness the potential of flexible
+robotic arms.
+Among these challenges, vibration suppression for flexible robotic arms has been
+extensively studied using various motion-planning and control strategies [8,9]. These
+Actuators 2025, 14, 14
+https://doi.org/10.3390/act14010014

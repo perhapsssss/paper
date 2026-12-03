@@ -1,0 +1,156 @@
+[
+  {
+    "figure": 1,
+    "caption_id": "caption-016",
+    "paths": [
+      "assets/figures/fig-01-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g001-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f001",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 1. 系统模型。",
+    "missing": []
+  },
+  {
+    "figure": 2,
+    "caption_id": "caption-020",
+    "paths": [
+      "assets/figures/fig-02-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g002-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f002",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 2. 所提 PINN 输入整形方法的框架。",
+    "missing": []
+  },
+  {
+    "figure": 3,
+    "caption_id": "caption-068",
+    "paths": [
+      "assets/figures/fig-03-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g003-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f003",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图3 振型:(a)<math display=\"inline\"><semantics>\n  <mrow>\n    <msub>\n      <mi>W</mi>\n      <mn>1</mn>\n    </msub>\n    <mrow>\n      <mo>(</mo>\n      <mi>x</mi>\n      <mo>)</mo>\n    </mrow>\n  </mrow>\n</semantics></math>,(b)<math display=\"inline\"><semantics>\n  <mrow>\n    <msub>\n      <mi>W</mi>\n      <mn>2</mn>\n    </msub>\n    <mrow>\n      <mo>(</mo>\n      <mi>x</mi>\n      <mo>)</mo>\n    </mrow>\n  </mrow>\n</semantics></math>,(c)<math display=\"inline\"><semantics>\n  <mrow>\n    <msub>\n      <mi>W</mi>\n      <mn>3</mn>\n    </msub>\n    <mrow>\n      <mo>(</mo>\n      <mi>x</mi>\n      <mo>)</mo>\n    </mrow>\n  </mrow>\n</semantics></math>,(d)<math display=\"inline\"><semantics>\n  <mrow>\n    <msub>\n      <mi>W</mi>\n      <mn>4</mn>\n    </msub>\n    <mrow>\n      <mo>(</mo>\n      <mi>x</mi>\n      <mo>)</mo>\n    </mrow>\n  </mrow>\n</semantics></math>。",
+    "missing": []
+  },
+  {
+    "figure": 4,
+    "caption_id": "caption-119",
+    "paths": [
+      "assets/figures/fig-04-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g004-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f004",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 4. （a）输入整形器的脉冲。（b）小车规划加速度。（c）小车规划轨迹。三组子图均按 ZV、ZVD、PINN 从左至右排列。",
+    "missing": []
+  },
+  {
+    "figure": 5,
+    "caption_id": "caption-120",
+    "paths": [
+      "assets/figures/fig-05-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g005-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f005",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图5 对不同运动的偏移比较。 (a) Spatiotemporal偏移函数，<math display=\"inline\"><semantics>\n  <mrow>\n    <mi>w</mi>\n    <mo>(</mo>\n    <mi>x</mi>\n    <mo>,</mo>\n    <mi>t</mi>\n    <mo>)</mo>\n  </mrow>\n</semantics></math> : (左)无输入整形器，(中左)ZV, (中右)ZVD, (右)PINN. (b) 梁尖端的偏移: (左)无输入整形器，(中左)ZV, (中右)ZVD, (右)PINN.",
+    "missing": []
+  },
+  {
+    "figure": 6,
+    "caption_id": "caption-127",
+    "paths": [
+      "assets/figures/fig-06-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g006-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f006",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图6 采用基于PINN的输入整形器，用于1,2,5和9种模式的小车推力(a),加速度(b)和轨迹(c). 每个子图对应不同的模式配置，如标签。 (a) 输入整形器的Impuls: (左) 1模式，(中-左) 2模式，(中-右) 5模式，(右) 9模式。 (b) 计划车的加速度: (左) 1模式，(中-左) 2模式，(中-右) 5模式，(右) 9模式。 (c) 计划车的轨迹: (左) 1模式，(中-左) 2模式，(中-右) 5模式，(右) 9模式。",
+    "missing": []
+  },
+  {
+    "figure": 7,
+    "caption_id": "caption-129",
+    "paths": [
+      "assets/figures/fig-07-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g007-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f007",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图7 PINN 解决方案对 1, 2, 5 和 9 个模式的偏移 。 (a) Spatiotempor 偏移函数，<math display=\"inline\"><semantics>\n  <mrow>\n    <mi>w</mi>\n    <mo>(</mo>\n    <mi>x</mi>\n    <mo>,</mo>\n    <mi>t</mi>\n    <mo>)</mo>\n  </mrow>\n</semantics></math> : (左) 1 模式，(中-左) 2 模式，(中-右) 5 模式，(右) 9 模式 : (b) 光线尖端的偏移 : (左) 1 模式，(中-左) 2 模式，(中-右) 5 模式，(右) 9 模式 。",
+    "missing": []
+  },
+  {
+    "figure": 8,
+    "caption_id": "caption-131",
+    "paths": [
+      "assets/figures/fig-08-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g008-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f008",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 8. 不同模态数量下的最大残余振动。",
+    "missing": []
+  },
+  {
+    "figure": 9,
+    "caption_id": "caption-132",
+    "paths": [
+      "assets/figures/fig-09-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g009-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f009",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 9. 不同模态数量下的总残余振动。",
+    "missing": []
+  },
+  {
+    "figure": 10,
+    "caption_id": "caption-137",
+    "paths": [
+      "assets/figures/fig-10-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g010-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f010",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图10 feed-forward控制器，<math display=\"inline\"><semantics>\n  <mrow>\n    <msub>\n      <mi>F</mi>\n      <mi>c</mi>\n    </msub>\n    <mrow>\n      <mo>(</mo>\n      <mi>t</mi>\n      <mo>)</mo>\n    </mrow>\n  </mrow>\n</semantics></math> (中文(简体) ).",
+    "missing": []
+  },
+  {
+    "figure": 11,
+    "caption_id": "caption-139",
+    "paths": [
+      "assets/figures/fig-11-1.jpg"
+    ],
+    "source_urls": [
+      "https://mdpi-res.com/actuators/actuators-14-00014/article_deploy/html/images/actuators-14-00014-g011-550.jpg"
+    ],
+    "source_element": "actuators-14-00014-f011",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图11 与模式10的向导控制器的向导响应 (a) Spatiotemporal偏转函数，<math display=\"inline\"><semantics>\n  <mrow>\n    <mi>w</mi>\n    <mo>(</mo>\n    <mi>x</mi>\n    <mo>,</mo>\n    <mi>t</mi>\n    <mo>)</mo>\n  </mrow>\n</semantics></math>; (b) 尖端偏转。",
+    "missing": []
+  }
+]

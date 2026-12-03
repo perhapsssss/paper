@@ -1,0 +1,71 @@
+Actuators 2025, 14, 14
+10 of 20
+In the coarse-tuning phase, we focus on determining the network parameters for the
+flexible system represented by PDEs. During this phase, only the physical model
+constraints are considered.
+θ∗′
+w = arg min
+θw
+LPINN
+(24)
+In this phase, the impulse command, u, is given and fixed. Starting from the randomly
+initialized network parameters, θ0
+w, we employ gradient-based optimization to find
+an optimal set of values, θ∗′
+w , that minimize the system model loss function, LPINN.
+During each iteration k, the parameters are updated as follows:
+θk+1
+w
+= θk
+w −η(k)∇θwLPINN(θk
+w),
+(25)
+To enhance training efficiency and convergence, a StepLR learning rate scheduler is
+employed. This scheduler decays the learning rate by a factor of γ every s epochs,
+following the rule
+η(k) = η0 · γ⌊k
+s ⌋,
+(26)
+where η0 is the initial learning rate and s denotes the number of epochs after which
+the learning rate is decayed by a factor of γ.
+These learned network parameters are crucial for effectively addressing the dynamics of
+the PDEs and serve as a foundation for subsequent vibration suppression optimization.
+2.
+Fine-Tuning Phase: Learning Optimal Impulse Command
+In the second phase, we utilize the established network structure, wNN, with the
+learned network parameters θ∗′
+w and enhance it by introducing input-shaping com-
+mands, u = [A, τ], as trainable parameters within the neural network. This phase
+involves minimizing a composite loss function, L, which consists of both the system
+model residuals and additional vibration modal residuals.
+(θ∗
+w, u∗) = arg min
+θw,u
+L
+(27)
+The weights, λ, in the compound loss function, L, are adjusted to prioritize the vibra-
+tion suppression performance. The exact values of these weights are chosen based
+on observations from initial training runs, aiming to minimize residual vibrations as
+effectively as possible while maintaining model accuracy (i.e., ensuring the model
+constraints are satisfied). In this fine-tuning phase, the network parameters, θw, are
+initialized to the optimal values, θ∗′
+w , obtained in the first phase, and the impulse
+command, u, is initialized to the values used in the first phase. They are updated
+simultaneously according to the following rule:
+θk+1
+w
+= θk
+w −η(k)∇θwL(θk
+w, uk),
+uk+1 = uk −η(k)∇uL(θk
+w, uk)
+(28)
+The learning rate, η(k), decays according to the same rule as described in Equation (26).
+Ultimately, the training yields an optimized control solution, u∗, and a correspond-
+ing improved system response, wNN, with network parameters θ∗
+w, thus achieving
+an effective balance between accurately modeling system dynamics and mitigating
+undesirable vibrations.
+4. Feed-Forward Control
+The proposed PINN solver provides a planned motion a(t), which can be used as a
+reference trajectory for the controller. It also offers an estimated state to facilitate control design.

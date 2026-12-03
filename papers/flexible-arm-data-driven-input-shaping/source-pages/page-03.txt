@@ -1,0 +1,80 @@
+IV. INPUT SHAPING
+A. Control Scheme
+Input shaping is a technique for suppressing vibrations in
+lightly damped systems. We follow the work of [5]. In the
+context of the flexible structure designed here, let the motor
+input signal be denoted by u(t), and the system response
+by y(t). The response y(t) consists of two components: the
+desired robot movement y1(t) and the undesired vibration
+y2(t), so that
+y(t) = y1(t) + y2(t)
+(1)
+If the input signal is delayed by a time T0, the output will
+also be delayed by the same amount. Specifically, with input
+u(t −T0), the corresponding output is
+y(t −T0) = y1(t −T0) + y2(t −T0),
+(2)
+demonstrating the system’s time-invariant properties. Impor-
+tantly, for vibrations, if we choose T0 = T
+2 , where T is the
+vibration period, the vibration component y2(t−T/2) will be
+in exact counter-phase with y2(t), due to the symmetric nature
+of the oscillations. Considering the damping effect, which
+reduces the amplitude of y2(t) over time, we can express this
+as
+−k0 · y2(t −T/2) = y2(t),
+(3)
+where k0 is the damping factor representing the reduction in
+vibration magnitude over a time interval of T/2. In weakly
+damped systems, this reduction is typically small, so k0 is
+approximately equal to 1. Thus, we can conclude that
+k0 · y(t −T/2) + y(t)
+=
+k0 · (y1(t −T/2) + y2(t −T/2)) + (y1(t) + y2(t))
+=
+k0 · y1(t −T/2) + y1(t) + (k0 · y2(t −T/2) + y2(t))
+=
+k0 · y1(t −T/2) + y1(t).
+(4)
+Given that the system is linear near the operational point of
+the flexible structure, k0 ·y(t−T/2)+y(t) corresponds to the
+response to the input signal
+k0 · u(t −T/2) + u(t).
+(5)
+If the desired robot movement y1(t) is significantly slower
+than the vibration, we can reasonably assume that y1(t −
+T/2) ≈y1(t). This leads to the result that the input k0 ·
+u(t −T/2) + u(t) produces a response of (k0 + 1) · y1(t).
+To achieve a pure, vibration-free response, we can apply the
+following shaped input v(t):
+v(t) =
+k0
+1 + k0
+· u(t −T/2) +
+1
+1 + k0
+· u(t).
+(6)
+This input shaping can be easily implemented using the
+block diagram shown in Figure. 2.
+When the input shaper has been parameterized to reduce
+the frequency at 1.7 Hz by setting the delay as the half period
+of the corresponding frequency, the frequency response of
+an input shaper is as shown in Figure 3. There is a clear
+suppression at that specific frequency.
+Fig. 2: The implementation block diagram of the input shaper with
+k1 =
+k0
+1+k0 , k2 =
+1
+1+k0 and time delay for the half time of the
+vibration period.
+Fig. 3: A Bode diagram shows there to be a clear suppression at 1.7
+Hz.
+The input shaper also reduces the frequencies at the other
+harmonics of the first frequency (Figure 4), but as the purpose
+of the input shaper in this use case is to only lower vibrations
+and not amplify any, the other harmonics do not cause any
+issue.
+Fig. 4: A Bode diagram of a wide range of frequencies showing the
+harmonics of the input shaper’s frequency response.

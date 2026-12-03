@@ -1,0 +1,26 @@
+Actuators 2025, 14, 14
+14 of 20
+(a)
+(b)
+Figure 5. Comparison of deflections for different motions. (a) Spatiotemporal deflection function,
+w(x, t): (left) no input shaper, (middle left) ZV, (middle right) ZVD, and (right) PINN. (b) Deflection
+at the tip of the beam: (left) no input shaper, (middle left) ZV, (middle right) ZVD, and (right) PINN.
+Table 2. Modal loss, Lmodal, of the first mode for ZV, ZVD, and PINN solutions.
+Solution Type
+Modal Loss of the First Mode
+ZV
+23.671
+ZVD
+23.374
+PINN Solution (First Mode)
+23.672
+5.2. Input Shaping on Multiple Modes
+The overall performance of the proposed PINN method can be further enhanced by
+incorporating additional vibration modes into the loss function. We tested the method with
+multiple modes, ranging from Nmodal = 1 to Nmodal = 10, across a total of 10 sessions. The
+number of impulses was 3, 5, 7, . . . , 21, respectively, for sessions with Nmodal = 1, 2, 3, . . . , 10.
+For the modal loss function of multiple modes, the weight, γi, was set to 1, meaning no
+additional weight factor was applied. For each specific mode i, the modal loss function,
+Lmodali, was sampled in the same manner as in the single-mode case. The trained impulses
+in the sessions with Nmodal = 1, 2, 5, 9, along with the corresponding shaped accelerations
+and displacements of the cart, are shown in Figure 6.

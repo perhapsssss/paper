@@ -172,5 +172,114 @@
     "pdf": "papers/flexible-object-handling-ilc/original.pdf",
     "cover": "papers/flexible-object-handling-ilc/assets/figures/fig-01.png",
     "status": "已完成"
+  },
+  {
+    "title": "用深度强化学习规划柔性机械臂运动并以偏微分方程控制",
+    "title_original": "Deep Reinforcement Learning-Based Motion Planning and PDE Control for Flexible Manipulators",
+    "authors": [
+      "Amir Hossein Barjini",
+      "Seyed Adel Alizadeh Kolagar",
+      "Sadeq Yaqubi",
+      "Jouni Mattila"
+    ],
+    "year": 2025,
+    "doi": "10.48550/arXiv.2506.08639",
+    "tags": [
+      "深度强化学习",
+      "偏微分方程",
+      "柔性机械臂",
+      "振动抑制"
+    ],
+    "id": "flexible-manipulator-drl-pde",
+    "venue": "arXiv:2506.08639v1",
+    "abstract": "用软演员–评论家算法规划低振动轨迹，再由非线性 PDE 控制器执行跟踪。",
+    "reader": "papers/flexible-manipulator-drl-pde/translation-reading.html",
+    "project": "papers/flexible-manipulator-drl-pde",
+    "pdf": "papers/flexible-manipulator-drl-pde/original.pdf",
+    "cover": "papers/flexible-manipulator-drl-pde/assets/figures/fig-01-1.png",
+    "status": "中文译读",
+    "external": false
+  },
+  {
+    "title": "柔性机械臂抑振的数据驱动输入整形",
+    "title_original": "Data Driven Approach to Input Shaping for Vibration Suppression in a Flexible Robot Arm",
+    "authors": [
+      "Jarkko Kotaniemi",
+      "Janne Saukkoriipi",
+      "Shuai Li",
+      "Markku Suomalainen"
+    ],
+    "year": 2025,
+    "doi": "10.48550/arXiv.2506.14405",
+    "tags": [
+      "数据驱动",
+      "输入整形",
+      "柔性机械臂",
+      "振动抑制"
+    ],
+    "id": "flexible-arm-data-driven-input-shaping",
+    "venue": "arXiv:2506.14405v1",
+    "abstract": "沿关节姿态插值振动模态频率，为 3D 打印柔性机械臂设置输入整形参数。",
+    "reader": "papers/flexible-arm-data-driven-input-shaping/translation-reading.html",
+    "project": "papers/flexible-arm-data-driven-input-shaping",
+    "pdf": "papers/flexible-arm-data-driven-input-shaping/original.pdf",
+    "cover": "papers/flexible-arm-data-driven-input-shaping/assets/figures/fig-01-1.png",
+    "status": "中文译读",
+    "external": false
+  },
+  {
+    "title": "机械臂搬运柔性梁的最优开环策略",
+    "title_original": "An optimal open-loop strategy for handling a flexible beam with a robot manipulator",
+    "authors": [
+      "Shamil Mamedov",
+      "Alejandro Astudillo",
+      "Daniele Ronzani",
+      "Wilm Decré",
+      "Jean-Philippe Noël",
+      "Jan Swevers"
+    ],
+    "year": 2022,
+    "doi": "10.48550/arXiv.2210.00578",
+    "tags": [
+      "开环控制",
+      "最优控制",
+      "柔性梁",
+      "振动抑制"
+    ],
+    "id": "flexible-beam-open-loop-control",
+    "venue": "arXiv:2210.00578v1",
+    "abstract": "用等效摆描述柔性梁，通过考虑机械臂约束的最优开环轨迹减小残余振动。",
+    "reader": "https://arxiv.org/abs/2210.00578v1",
+    "project": "",
+    "pdf": "https://arxiv.org/pdf/2210.00578v1",
+    "cover": "",
+    "status": "官方原文",
+    "external": true
+  },
+  {
+    "title": "基于物理信息神经网络的柔性单连杆机器人抑振输入整形",
+    "title_original": "Physics-Informed Neural Network-Based Input Shaping for Vibration Suppression of Flexible Single-Link Robots",
+    "authors": [
+      "Tingfeng Li",
+      "Tengfei Xiao"
+    ],
+    "year": 2025,
+    "doi": "10.3390/act14010014",
+    "tags": [
+      "物理信息神经网络",
+      "输入整形",
+      "柔性机械臂",
+      "模态分析",
+      "振动抑制"
+    ],
+    "id": "flexible-single-link-pinn-input-shaping",
+    "venue": "Actuators 14(1), 14",
+    "abstract": "以物理方程与模态损失共同训练网络，求解单模态及多模态抑振的整形脉冲。",
+    "reader": "papers/flexible-single-link-pinn-input-shaping/translation-reading.html",
+    "project": "papers/flexible-single-link-pinn-input-shaping",
+    "pdf": "papers/flexible-single-link-pinn-input-shaping/original.pdf",
+    "cover": "papers/flexible-single-link-pinn-input-shaping/assets/figures/fig-01-1.jpg",
+    "status": "中文译读",
+    "external": false
   }
 ]

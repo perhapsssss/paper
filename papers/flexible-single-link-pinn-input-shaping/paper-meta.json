@@ -1,0 +1,22 @@
+{
+  "slug": "flexible-single-link-pinn-input-shaping",
+  "title": "基于物理信息神经网络的柔性单连杆机器人抑振输入整形",
+  "title_original": "Physics-Informed Neural Network-Based Input Shaping for Vibration Suppression of Flexible Single-Link Robots",
+  "authors": [
+    "Tingfeng Li",
+    "Tengfei Xiao"
+  ],
+  "year": 2025,
+  "url": "https://www.mdpi.com/2076-0825/14/1/14",
+  "doi": "10.3390/act14010014",
+  "tags": [
+    "物理信息神经网络",
+    "输入整形",
+    "柔性机械臂",
+    "模态分析",
+    "振动抑制"
+  ],
+  "key": "actuators-14-00014-v2",
+  "pages": 20,
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}

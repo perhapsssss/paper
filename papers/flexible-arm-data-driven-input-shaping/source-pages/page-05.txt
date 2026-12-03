@@ -1,0 +1,67 @@
+frequency mode of vibration is the robot arm vibrating from
+the base and the second mode is the last link, which is made
+from a different material, vibrating from the last joint.
+Fig. 6: Two modes of vibration from the frequency spectrum. The
+first mode is 1.9 Hz and the second is 3.8 Hz. The position of the
+first joint is at 45◦and the second at 60◦.
+Measuring the frequencies of the two modes of vibration
+over a range of both joints’ positions, from 0 degrees to
+90 degrees with two other points in between for a total
+of 16 points, results in a map of frequencies for the two
+modes of vibration (figures 8 and 9). As the robot arm is
+in different positions, the center of mass and the shape of
+the arm changes, which results in different frequencies of the
+modes of vibration. The frequency map can then be used to
+interpolate the frequencies in between the measured positions.
+In the maps, there are three positions marked. These refer to
+the end position of a motion where the frequency is measured.
+The joint values at position A are 45◦and 45◦, at position B
+they are 15◦and 15◦, finally at position C they are 75◦and
+60◦. The positions are visualized in Figure 7.
+(a)
+(b)
+(c)
+Fig. 7: Reference images of the named poses of the robot arm;
+a) position A joint values are 45◦and 45◦; b) position B joint
+values are 15◦and 15◦; c) position C joint values are 75◦and
+60◦.
+As there are two distinct modes of vibration, it follows that
+reducing both is necessary. By chaining two input shapers
+together, where the output of the first is fed as input into the
+second, both frequency peaks can be targeted. The trade-off
+in using multiple input shapers in this way is that the delay
+of the signal keeps increasing.
+Fig. 8: The frequency of the first mode of vibrations versus the joint
+positions. Positions A, B, and C are marked on the map with pose
+references.
+Fig. 9: The frequency of the second mode of vibrations versus the
+joint positions. Joint 2 values are reversed compared to Figure 8 for
+visualization purposes. Positions A, B, and C are marked on the map
+with pose references.
+The input shaper reduces the amplitude of the vibrations in
+the chosen frequencies and the corresponding reduction of the
+peaks is shown in the frequency spectrum as seen in Figure
+10. There are still some residual vibrations left mostly in the
+higher frequency mode, but the reduction is still significant.
+Experiments show that the reduction can be up to 97% as seen
+in Table I.
+The amplitude of the vibrations measured by the laser
+tracker at position A is seen in Figure 11 with a comparison
+of the measurements using an input shaper and not using one.
+TABLE I: The reduction in the amplitude of vibration.
+Position
+Amplitude without IS
+Amplitude with IS
+Reduction
+A
+304 mm
+29.8 mm
+90.2%
+B
+387 mm
+11.1 mm
+97.1%
+C
+218 mm
+36.4 mm
+83.3%

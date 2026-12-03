@@ -1,0 +1,92 @@
+B. Parameter tuning
+For vibrational dampening, the parameters of the input
+shaper, T0 and k0, are chosen to match the natural vibrational
+frequencies and the damping factor of the system. A data-
+driven approach of measuring the frequency response of the
+system at a few key positions can be used to compute the
+parameters from the measurements. With the information
+gathered from a few positions within the workspace, the rest
+can be interpolated. The most important parameters to discover
+are the frequencies of the different modes of vibrations. The
+acceleration measurements of the vibrations after the actuated
+motion are fed through a discrete Fourier transform to get
+the frequency spectrum of the accelerations. The frequencies
+change gradually as the robot arm moves and its center of
+mass moves with it.
+A proposed sequence for choosing the parameters of the
+input shaper is as follows:
+1) Choose key positions within the expected areas of the
+robot’s operation.
+2) Gather acceleration data after moving to the chosen
+positions to measure the residual vibrations.
+3) Run a Fourier transformation to the measurements to get
+a frequency spectrum.
+4) Extract the peak frequencies from the spectrum as seen
+in Figure 6. The current method requires manual effort
+to extract the peaks, but an automated way is easily
+achievable.
+5) Correlate the frequencies to the positions to create a
+mapping as seen in Figure 8.
+6) Interpolate the frequencies to update the parameters of
+the input shapers when moving to a position within the
+map. The end position of the motion is used during the
+interpolation.
+The two main parameters of an input shaper are the time
+delay T0 mentioned in Equation 2, and the damping factor k0
+mentioned in Equation 3. T0 is also referred as T/2. By choos-
+ing these parameters correctly, in theory, the vibrations will be
+canceled entirely. In practice, finding the exact value is very
+difficult, as the system response is dependent on many outside
+factors, such as delays in the control system. Getting the values
+of the parameters close enough will still cause a great, but not
+total reduction, in vibrations. Using linear interpolation, the
+parameters can be computed at a reasonable accuracy even
+when the motion is going in a position between the previously
+chosen key positions. Extrapolating the parameters should also
+be possible as the mapping in Figures 8 and 9 show the change
+to seem at least locally linearizable.
+The chosen parameters are put into Equation 6, which is also
+shown as a block diagram in Figure 2. In a weakly damped
+system such as the one presented, k0 can be assumed to be
+1. T/2 is the half period of the natural frequency. The input
+signal of the motion is fed through the equation, and the output
+of that is sent to the servos. The resulting motion suppresses
+the residual vibrations. The input signal can be a velocity
+command or a position command. The actual speed of the
+motion does not matter. Any time a new motion is to be done,
+step 6 of the previous sequence is performed again.
+V. IMPLEMENTATION AND RESULTS
+Measurements for finding the natural frequency are done
+using a simple and cheap MPU6050 Inertial Measurement Unit
+(IMU) to measure the acceleration of the tip of the robot arm
+(Figure 5). The IMU does not need to be perfectly accurate
+as the measurements are transformed into the frequency do-
+main, where the change in acceleration is important rather
+than the absolute value. To simplify measurements to ignore
+gravity, we positioned the robot arm and the IMU so that the
+measurements of the acceleration are done in the horizontal
+plane. This is to isolate the acceleration measurements to a
+specific axis of the IMU and so eliminate the contamination
+of unrelated vibrations in the measurements. An NDI Vega
+XT laser tracker was used to measure the position of the tip
+for verification of the technique. The measurements are done
+during and after the motion to show the residual vibrations.
+Fig. 5: The experimental setup. The orange box at the tip of the
+robot arm is the IMU, and at the top right of the image is the laser
+tracker. Underneath the IMU is a laser reflector, which is followed
+by the tracker.
+The experimental setup is as follows: the robot arm is set
+to receive joint position commands for two different joints.
+First, the joint positions are sent to both joints without any
+modification as a step signal. The natural frequencies are
+calculated from the residual (motion after command ends)
+acceleration data in different positions and a map is created of
+the frequencies related to the positions where it was measured.
+Second, a position is chosen and the frequencies are inter-
+polated from the frequency response map. This frequency is
+used as a parameter for the input shaper and the joint position
+step signal is fed through the input shaper. The vibrations are
+observed in this scenario and compared to a situation in the
+same position without the input shaper.
+Based on the experiments, there are two clearly distinct
+modes of vibration of the structure (Figure 6). The lowest

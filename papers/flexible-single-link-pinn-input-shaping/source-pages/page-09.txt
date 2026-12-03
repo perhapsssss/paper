@@ -1,0 +1,61 @@
+Actuators 2025, 14, 14
+9 of 20
+the dominant dynamics of the system. Thus, we can truncate the expansion of the state,
+w(x, t), into its first few modes.
+w(x, t) =
+Nmodal
+∑
+i=1
+Wi(x)qi(t)
+(20)
+where Nmodal is the number of modes chosen to be sufficient for the approximation. The
+main information about the system dynamics is now encapsulated in the qi(t) of the first
+few modes. The projection coefficient, qi(t), is the projection of the response, w(x, t), onto
+the modal shape function, Wi(x), which can be approximately calculated using a sufficiently
+large number of discrete points of the estimated state, ˆw(x, t).
+ˆqi(t) =
+Z
+∑
+j=1
+ˆw(xj, t) · Wi(xj).
+(21)
+We discretize the spatial coordinate x into discrete positions xj with an equally spaced
+partition in the above equation, where Z denotes the number of discrete points.
+Now, we can design the loss function, Lvs, based on the dominant vibration modal
+information, ˆqi(t). In order to achieve maximal vibration suppression, we require that the
+modal coefficient, ˆqi(t), be as close to zero as possible. If only one mode is considered, the
+loss function can be designed as follows:
+Lmodali =
+NT
+∑
+k=1
+ˆqi(tk)2,
+(22)
+where we sample the modal coefficient error at discrete times, with NT representing the
+number of sample times. The loss function can easily be extended to consider more modes
+through a weighted sum of different modal losses.
+Lmodal =
+Nmodal
+∑
+i=1
+γiLmodali,
+(23)
+where γi is the scalar weight of the i-th mode.
+This extension allows us to directly solve for the input-shaping command in a mul-
+timode scenario if we use it as a functional of the deflection state, w(x, t), to evaluate the
+vibration level of the system, where Lvs = Lmodal. As it represents the dominant vibration
+modal information about the flexible dynamics, it can guide the network training toward a
+dominant coefficient space where the flexible dynamics can be accurately approximated
+and the motion can be appropriately determined.
+In this multimode scenario with Nmodal modes, the number of impulses in the input-
+shaping command, u = [A, τ], can be selected as 2Nmodal + 1 [14].
+3.4. Two-Phase Training
+In the proposed PINN solver, there are two classes of trainable parameters: the
+network parameters, θw, and the impulse command, u. The network parameters, θw, are
+primarily trained to satisfy the governing PDE constraints, while the impulse command, u,
+is designed for vibration suppression. It is difficult for them to be trained simultaneously
+for a composition with two targets. For effective training, we propose a two-phase strategy
+to decompose the parameter learning process into a coarse-tuning phase and a fine-tuning
+phase for the composite target.
+1.
+Coarse-Tuning Phase: Network Parameter Selection

@@ -1,0 +1,23 @@
+{
+  "slug": "flexible-manipulator-drl-pde",
+  "title": "用深度强化学习规划柔性机械臂运动并以偏微分方程控制",
+  "title_original": "Deep Reinforcement Learning-Based Motion Planning and PDE Control for Flexible Manipulators",
+  "authors": [
+    "Amir Hossein Barjini",
+    "Seyed Adel Alizadeh Kolagar",
+    "Sadeq Yaqubi",
+    "Jouni Mattila"
+  ],
+  "year": 2025,
+  "url": "https://arxiv.org/abs/2506.08639v1",
+  "doi": "10.48550/arXiv.2506.08639",
+  "tags": [
+    "深度强化学习",
+    "偏微分方程",
+    "柔性机械臂",
+    "振动抑制"
+  ],
+  "key": "2506.08639v1",
+  "pages": 9,
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}

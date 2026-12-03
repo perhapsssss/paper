@@ -1,0 +1,21 @@
+Actuators 2025, 14, 14
+18 of 20
+Figure 10. Feed-forward controller, Fc(t).
+(a)
+(b)
+Figure 11. Deflection response with the feed-forward controller for Mode 10. (a) Spatiotemporal
+deflection function, w(x, t); (b) deflection at the tip.
+6. Conclusions
+In this study, we applied a physics-informed neural network (PINN) to solve for the
+optimal impulses in the input shaper, achieving effective vibration suppression in a flexible
+single-link beam. By constructing the loss function based on the physical constraints of the
+system and the modal information of the vibration deflection, the neural network was able
+to search for the optimal impulse sequence, which was then convolved with the pre-set
+accelerator to produce planned motion for the cart. With the powerful computational
+resources of the neural network and the flexibility to extend the loss function to account
+for multiple modes in our proposed method, the PINN-based input-shaping approach
+demonstrates significant vibration suppression. In our simulation experiments of the flex-
+ible single-link robot system with a complex motion tasks, the proposed PINN method
+outperformed the conventional ZV and ZVD methods in both single-mode and multimode
+scenarios. We also discussed the potential of utilizing the proposed PINN-based input
+shaper as a motion planner and state estimator for control design. The efficiency and appli-

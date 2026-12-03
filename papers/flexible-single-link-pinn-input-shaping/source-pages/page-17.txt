@@ -1,0 +1,59 @@
+Actuators 2025, 14, 14
+17 of 20
+Figure 9. Total residual vibration for different numbers of modes.
+Overall, these results confirm the superior performance of the PINN-based input-
+shaping technique in reducing residual vibrations both at the tip and along the entire
+link. While the conventional ZV and ZVD designs are limited to using a single mode,
+the proposed PINN method can readily incorporate multiple modes to achieve substan-
+tial vibration suppression. This demonstrates the flexibility and efficiency of the PINN
+framework in addressing input-shaping problems for practical applications.
+Table 3. Maximum and total residual vibration for different numbers of modes.
+Mode Number
+Max Residual Vibration
+(m)
+Total Residual Vibration
+(m2 · s)
+1
+0.0027
+17.9913
+2
+0.0024
+13.1539
+3
+0.0021
+12.2409
+4
+0.0019
+11.2738
+5
+0.0017
+10.5147
+6
+0.0016
+10.1308
+7
+0.0012
+7.9086
+8
+0.0008
+3.9130
+9
+0.0008
+4.8193
+10
+0.0008
+4.4773
+5.3. Feed-Forward Controller Design
+The PINN results can be directly applied to the feed-forward controller design given in
+Equation (29). We used the optimal results of the PINN method with Nmodal = 10 for the
+control algorithm in this experiment. The acceleration, a(t), shaped by the trained impulses
+was used as the reference motion. The partial derivatives of the vibration, w′′′
+c (t) and ˙w′′′
+c (t),
+were calculated from the network output, wNN. Figure 10 illustrates the calculated Fc(t),
+which shows the evolution of the control force applied to the cart.
+The resulting vibration of the flexible system is shown in Figure 11. It is observed that
+both the spatiotemporal vibration and the tip vibration are significantly suppressed after
+the cart completes its movement and returns to the origin. The PINN-based input shaper
+can be used alongside other controllers, taking on the role of a reference trajectory planner
+and state estimator, which will be addressed in future work.

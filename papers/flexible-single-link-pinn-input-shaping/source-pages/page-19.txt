@@ -1,0 +1,72 @@
+Actuators 2025, 14, 14
+19 of 20
+cability of the proposed method make it a promising approach for vibration suppression in
+flexible systems with complex operational tasks.
+Author Contributions: Writing—original draft, T.L.; writing—review and editing, T.X. All authors
+have read and agreed to the published version of the manuscript.
+Funding: This research was partially funded by the National Natural Science Foundation of China
+(No: 61703444) and the Science and Technology Planning Project of Guangdong Province, China
+(No: 2021B1212040017).
+Data Availability Statement: The original contributions presented in this study are included in this
+article; further inquiries can be directed to the corresponding author.
+Conflicts of Interest: The authors declare no conflicts of interest.
+References
+1.
+Patidar, V.; Tiwari, R. Survey of robotic arm and parameters. In Proceedings of the 2016 International Conference on Computer
+Communication and Informatics (ICCCI), Coimbatore, India, 7–9 January 2016; IEEE: Piscataway, NJ, USA, 2016; pp. 1–6.
+2.
+Kanoh, H.; Tzafestas, S.; Lee, H.G.; Kalat, J. Modelling and control of flexible robot arms. In Proceedings of the 1986 25th IEEE
+Conference on Decision and Control, Athens, Greece, 10–12 December 1986; IEEE: Piscataway, NJ, USA, 1986; pp. 1866–1870.
+3.
+Turner, J.D.; Chun, H.M. Optimal distributed control of a flexible spacecraft during a large-angle maneuver. J. Guid. Control Dyn.
+1984, 7, 257–264. [CrossRef]
+4.
+Churr, H.M.; Turner, J.D.; Juang, J.N. Disturbance-accommodating tracking maneuvers of flexible spacecraft. J. Astronaut. Sci.
+1985, 33, 197–216.
+5.
+Kim, J.; de Mathelin, M.; Ikuta, K.; Kwon, D.S. Advancement of flexible robot technologies for endoluminal surgeries. Proc. IEEE
+2022, 110, 909–931. [CrossRef]
+6.
+Omisore, O.M.; Han, S.; Xiong, J.; Li, H.; Li, Z.; Wang, L. A review on flexible robotic systems for minimally invasive surgery.
+IEEE Trans. Syst. Man Cybern. Syst. 2020, 52, 631–644. [CrossRef]
+7.
+Müller, P.A.; Liu, S. Vibration control of a flexible single-link robot: A backstepping controller for distributed parameter systems.
+In Proceedings of the IECON 2014-40th Annual Conference of the IEEE Industrial Electronics Society, Dallas, TX, USA, 29
+October–1 November 2014; IEEE: Piscataway, NJ, USA, 2014; pp. 2890–2896.
+8.
+Benosman, M.; Le Vey, G. Control of flexible manipulators: A survey. Robotica 2004, 22, 533–545. [CrossRef]
+9.
+Kiang, C.T.; Spowage, A.; Yoong, C.K. Review of control and sensor system of flexible manipulator. J. Intell. Robot. Syst. 2015,
+77, 187–213. [CrossRef]
+10.
+Garcia-Perez, O.; Silva-Navarro, G.; Peza-Solis, J. Flexible-link robots with combined trajectory tracking and vibration control.
+Appl. Math. Model. 2019, 70, 285–298. [CrossRef]
+11.
+Ghasemi, A.H. Slewing and vibration control of a single-link flexible manipulator using filtered feedback linearization. J. Intell.
+Mater. Syst. Struct. 2017, 28, 2887–2895. [CrossRef]
+12.
+Sun, C.; Gao, H.; He, W.; Yu, Y. Fuzzy neural network control of a flexible robotic manipulator using assumed mode method.
+IEEE Trans. Neural Netw. Learn. Syst. 2018, 29, 5214–5227. [CrossRef] [PubMed]
+13.
+Ouyang, Y.; He, W.; Li, X.; Liu, J.K.; Li, G. Vibration Control Based on Reinforcement Learning for a Single-link Flexible Robotic
+Manipulator. IFAC-PapersOnLine 2017, 50, 3476–3481. [CrossRef]
+14.
+Hyde, J.M.; Seering, W.P. Using Input Command Pre-Shaping to Suppress Multiple Mode Vibration; MIT Space Engineering Research
+Center: Cambridge, MA, USA, 1990.
+15.
+Singhose, W.E.; Seering, W.P.; Singer, N.C. Shaping inputs to reduce vibration: A vector diagram approach. In Proceedings of the
+IEEE International Conference on Robotics and Automation, Cincinnati, OH, USA, 13–18 May 1990; IEEE: Piscataway, NJ, USA,
+1990; pp. 922–927.
+16.
+ur Rehman, S.F.; Mohamed, Z.; Husain, A.R.; Jaafar, H.I.; Shaheed, M.H.; Abbasi, M.A. Input shaping with an adaptive scheme
+for swing control of an underactuated tower crane under payload hoisting and mass variations. Mech. Syst. Signal Process. 2022,
+175, 109106. [CrossRef]
+17.
+Maghsoudi, M.J.; Mohamed, Z.; Husain, A.; Tokhi, M. An optimal performance control scheme for a 3D crane. Mech. Syst. Signal
+Process. 2016, 66, 756–768. [CrossRef]
+18.
+Maghsoudi, M.J.; Mohamed, Z.; Sudin, S.; Buyamin, S.; Jaafar, H.; Ahmad, S. An improved input shaping design for an efficient
+sway control of a nonlinear 3D overhead crane with friction. Mech. Syst. Signal Process. 2017, 92, 364–378. [CrossRef]
+19.
+Masoud, Z.N.; Alhazza, K.A. Frequency-modulation input shaping control of double-pendulum overhead cranes. J. Dyn. Syst.
+Meas. Control 2014, 136, 021005. [CrossRef]

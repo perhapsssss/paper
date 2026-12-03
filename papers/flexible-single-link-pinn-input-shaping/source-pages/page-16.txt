@@ -1,0 +1,14 @@
+Actuators 2025, 14, 14
+16 of 20
+to these computational challenges, we did not perform a direct comparison between the
+traditional methods and the proposed PINN-based input shaper under multimode condi-
+tions. However, these challenges with traditional methods highlight the advantage of the
+proposed PINN approach, which remains both effective and computationally feasible in
+multimode scenarios.
+(a)
+(b)
+Figure 7. Deflections of PINN solutions for 1, 2, 5, and 9 modes. (a) Spatiotemporal deflection
+function, w(x, t): (left) 1 mode, (middle-left) 2 modes, (middle-right) 5 modes, and (right) 9 modes.
+(b) Deflection at the tip of the beam: (left) 1 mode, (middle-left) 2 modes, (middle-right) 5 modes,
+and (right) 9 modes.
+Figure 8. Maximum residual vibration for different numbers of modes.

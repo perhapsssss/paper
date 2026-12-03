@@ -1,0 +1,134 @@
+5
+Proof:
+˙V = Kpe˙e+ Im ˙e¨e+ αIm(˙e2 + e¨e)
+= (˙e+ αe)Im ¨e+ Kpe˙e+ αIm ˙e2
+= (˙e+ αe)[EIω′′(0,t)−1
+2mgLcosθ + Mgω(L)sinθ
++ τ(t)−Im ¨θd]+ Kpe˙e+ αIm ˙e2,
+(23)
+now, by substituting the control law (17) into equation (23),
+we have:
+˙V = −αKpe2 −Kd ˙e2 −Kdαe˙e+ αIm ˙e2
+= −αKpe2 −(Kd −αIm)˙e2 −Kdαe˙e.
+(24)
+As αIm < Kd, we can deﬁne the following three positive
+variables λ1, λ2, and λ3:
+αKp = λ1
+1
+2Kp
+
+,
+(25)
+Kd −αIm = λ2
+1
+2Im
+
+,
+(26)
+αKd = λ3(αIm).
+(27)
+Consequently, we can write equation (24) as follows:
+˙V = −λ1
+1
+2Kpe2
+
+−λ2
+1
+2Im ˙e2
+
+−λ3(αIme˙e).
+(28)
+Now, let’s deﬁne λ as it satisﬁes the following condition:
+λ < min{λ1,λ2,λ3},
+(29)
+Thus, by selecting the parameter λ that satisﬁes the condi-
+tion (29), we conclude that:
+˙V < −λ
+1
+2Kpe2 + 1
+2Im ˙e2 + αIme˙e
+
+= −λV.
+(30)
+Theorem 1: The control law (17) ensures that the system
+tracks the desired angle (θd) and guarantees the exponential
+stability of the closed-loop system.
+Proof:
+As shown in Lemma 1 and Lemma 2, V ≥0 and ˙V < −λV,
+therefore, from (30), we have:
+dV
+V < −λdt,
+(31)
+By integrating this inequality over [0,t], we can obtain:
+V(t) < e−λtV(0),
+(32)
+Therefore, according to the Lyapunov stability theorem, the
+closed-loop system will be exponentially stable, and as t →∞,
+the system will track the desired angular position, leading to
+e →0.
+B. Deep Reinforcement Learning for Motion Planning
+As explained previously, both the controller and the mo-
+tion planner play a crucial role in vibration suppression of
+ﬂexible manipulators. We propose a DRL agent that generates
+motion plans for a ﬂexible robotic manipulator to minimize
+vibrations while achieving the target angle. The SAC algo-
+rithm, a model-free DRL approach, has demonstrated high
+effectiveness in motion planning tasks [24]. Unlike standard
+RL, which aims to maximize the expected cumulative reward
+∑t E(st,at)∼ρπ[r(st,at)], the SAC algorithm optimizes a more
+general objective that incorporates entropy regularization. This
+objective encourages exploration by promoting stochastic poli-
+cies, formulated as:
+J(π) = ∑
+t
+E(st,at)∼ρπ[r(st,at)+ βH(π(·|st))],
+(33)
+where H(π(·|st)) represents the entropy of the policy, and β is
+a temperature parameter that controls the trade-off between re-
+ward maximization and policy stochasticity. In this algorithm,
+we use a soft state value function Vψ(st), two soft Q-functions
+Qθi(st,at), and a policy πφ(at|st), all implemented as neural
+networks with parameters ψ, θi, and φ, respectively[25].
+Building on established research, the state and action spaces,
+as well as the reward function, were carefully adapted to
+capture the unique characteristics of our problem, enabling
+stable learning and consistent convergence.
+In this context, the state, st, is deﬁned as follows:
+st =
+
+eT(t),θ(t), ˙θ(t),τ(t),ω(L,t), ˙ω(L,t)
+
+,
+(34)
+where eT(t) = θT(t)−θ(t) represents the difference between
+the target joint angle θT and the current joint angle θ, and τ
+is the input torque. ˙θ and ˙ω denote the time derivatives of θ
+and ω, respectively, in time step t.
+Joint velocities were used as the action space, at, as they are
+well-suited for motion planning tasks and have demonstrated
+superior reliability in sim-to-real transfer scenarios [28]. The
+continuous action vector is deﬁned as:
+at ∼πφ(at|st),
+(35)
+where at ∈[−1,1] represents normalized joint velocity com-
+mands. These actions are then scaled by the maximum al-
+lowable joint velocity, ˙θmax, to produce the ﬁnal desired joint
+velocities:
+˙θd = ˙θmax ·at,
+(36)
+resulting in a ﬁnal velocity range of [−˙θmax, ˙θmax]. The value
+of ˙θmax is manually speciﬁed according to the physical char-
+acteristics and limitations of the manipulator.
+The desired
+angle θd(t) is then obtained by integrating the desired angular
+velocity:
+θd =
+Z t
+0
+˙θddt.
+(37)
+The reward function is deﬁned in Eq. (38) and consists of
+ﬁve terms, each designed to address speciﬁc challenges posed
+by the ﬂexible-link manipulator.
+Rt = We|eT(t)|+W˙θ| ˙θ(t)|+W ˙ω| ˙ω(L,t)|+ Rreach + R failure.
+(38)

@@ -1,0 +1,94 @@
+Actuators 2025, 14, 14
+3 of 20
+a loss function that incorporates both physical model knowledge and vibration modal
+information. The key benefits of the proposed method are as follows:
+1.
+Network learning for input shaping: The proposed method leverages efficient neural
+network techniques and its powerful computational resources to search for optimal
+input shapers for vibration suppression, with results that outperform conventional
+methods in complex motion scenarios.
+2.
+Multimode vibration suppression: The proposed method enhances the effectiveness of
+vibration suppression by utilizing a larger number of modes, while its computational
+burden remains manageable as the number of modes increases.
+3.
+Direct feed-forward control design: The optimal impulse sequence and network output
+can be used directly in feed-forward control algorithms, eliminating the need to solve
+the system.
+The remainder of this paper is organized as follows: In Section 2, we describe the
+distributed parameter system model of the flexible single-link robot and discuss its motion-
+planning problem. In Section 3, we detail the proposed PINN-based input command-
+shaping method. Section 4 outlines how the proposed PINN solutions are applied to design
+feed-forward control algorithms. Section 5 provides experimental validation, where we
+test and evaluate the effectiveness of the proposed method through extensive simulations.
+Finally, we conclude with a summary of our findings in Section 6.
+2. Problem Formulation
+In this paper, we consider a flexible link clamped to a rigid cart moving along the x0-
+axis of the inertial reference coordinate system CS0, which is the same model as in [7]. The
+aim is to drive the cart from point to point while suppressing the vibration of the flexible
+link as much as possible. The schematic diagram in Figure 1 represents the flexible system
+considered in this paper. In particular, the following idealizations and simplifications are
+considered. First, the flexible link is assumed to be uniform and symmetric, with a constant
+mass density ρ, a uniform cross-sectional area A, and a constant flexural rigidity EI. Second,
+since the cross-sectional area, A, of the flexible link is small relative to its length, l, we only
+consider the deflection of the link, w(x, t), along the x1-axis of the body coordinate system,
+CS1. The origin of the body coordinate system, CS1, is the attachment point between the
+flexible link and the cart, and the x1-axis of CS1 is the neutral axis of the undeflected beam.
+Third, the tip load fixed at the outermost end of the link is simplified as a point with mass
+mt and a moment of inertia Jt. The tip load undergoes vibration along with the link, with a
+displacement wt(t) and corresponding angle w′
+t(t). The model of the flexible system can be
+described by the following PDEs:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+¨w(x, t) + β EI
+ρA ˙w
+′′′′(x, t) + EI
+ρAw
+′′′′(x, t) = a(t)
+¨wt(t) −β EI
+mt
+˙w
+′′′
+t (t) −EI
+mt
+w
+′′′
+t (t) = a(t)
+¨w′
+t(t) + β EI
+Jt
+˙w
+′′
+t (t) + EI
+Jt
+w
+′′
+t (t) = 0
+(1)
+with the following boundary conditions:
+
+
+
+wc(t) = 0
+w′
+c(t) = 0
+(2)
+where β is the damping factor and a(t) is the acceleration of the cart. In this formulation,
+we define ˙(·) = ∂
+∂t as the derivative with respect to time t and (·)′ =
+∂
+∂x as the derivative

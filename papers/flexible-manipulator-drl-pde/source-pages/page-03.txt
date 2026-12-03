@@ -1,0 +1,120 @@
+3
+uncertain environments.
+In recent years, DRL has been widely explored for motion
+planning in rigid-body manipulators, with approaches ranging
+from end-to-end frameworks that directly output joint torques
+[26] to methods that combine DRL with low-level controllers
+[27], [28]. However, to the best of our knowledge, the applica-
+tion of DRL to motion planning for ﬂexible-link manipulators
+remains largely unexplored.
+B. Contributions
+The main contributions of this paper can be summarized
+as follows: 1) Development of a nonlinear PDE controller
+for ﬂexible manipulators that ensures closed-loop stability via
+Lyapunov theory, enabling precise trajectory tracking using
+only a single input torque at the base. 2) Introduction of a
+DRL motion planner for ﬂexible manipulators, leveraging the
+SAC algorithm to generate optimal trajectories that actively
+suppress endpoint vibrations. 3) Validation of the proposed
+synergistic model-based PDE and model-free DRL approach,
+effectively handling underactuation without endpoint actuation
+unlike traditional boundary control methods. 4) Validation of
+the proposed motion planning and control framework through
+simulations and real-world experiments on a hydraulically
+actuated ﬂexible robotic manipulator, demonstrating superior
+performance compared to conventional control and motion
+planning methods.
+This paper is organized as follows: Section II presents the
+mathematical modeling of the ﬂexible manipulator, including
+the governing PDEs. In Section III, the proposed nonlinear
+PDE controller is introduced, followed by the development of
+the DRL motion planner. Section IV evaluates the proposed
+method through numerical simulations. Section V provides
+experimental validations on a real ﬂexible robotic manipulator
+to verify the proposed method’s effectiveness. Both the PDE
+controller and DRL motion planner are tested under real-world
+conditions. Finally, Section VI summarizes the key ﬁndings
+and explores future research directions.
+II. PROBLEM FORMULATION
+In this chapter, we derive the PDE model for the ﬂexible
+robotic manipulator. This model forms the foundation for
+both the model-based controller and the design of the motion
+planner for the system. Consequently, the accuracy of the
+model plays a crucial role in the reliability of the experimental
+results. The manipulator, a single-link system, operates in the
+vertical plane, where the system and payload’s weight make
+gravity an inﬂuential factor. A schematic representation of the
+ﬂexible manipulator is shown in Fig. 1.
+Fig. 1. Schematic View of the Flexible Manipulator.
+The system is modeled as an inﬁnite-dimensional system us-
+ing Euler–Bernoulli beam theory, where XOY and xOy denote
+the inertial and rotating coordinate systems, respectively. The
+variables M, θ, ω, and τ represent the mass of the payload, the
+angular position of the ﬂexible link, the elastic deviation along
+the link, and the input torque, respectively. Assuming small
+deformations, the arc position of each segment of the ﬂexible
+link is expressed as y(x,t) = xθ(t)+ ω(x,t). Throughout this
+paper, a dot denotes a time derivative ( ˙
+[−] = ∂[−]
+∂t ), while a
+prime represents a spatial derivative ( [−]′ = ∂[−]
+∂x
+).
+To derive the equations of motion, the kinetic energy (T),
+potential energy (U), and virtual work done by external torque
+(W), can be expressed as:
+T = 1
+2Im ˙θ 2(t)+ 1
+2ρA
+Z L
+0 ˙y2(x,t)dx+ 1
+2M ˙y2(L,t),
+(1)
+U =1
+2mgLsinθ(t)+ Mg(Lsinθ(t)+ ω(L,t)cosθ(t))
++1
+2EI
+Z L
+0 [ω′′(x,t)]2dx
+=1
+2mgLsinθ(t)+ MgLsinθ(t)
++Mg(y(L,t)−Lθ(t))cosθ(t)+ 1
+2EI
+Z L
+0 [y′′(x,t)]2dx,
+(2)
+W = τ(t)θ(t),
+(3)
+where Im, ρ, A, m, L, and EI denote the moment of inertia,
+density, cross-sectional area, mass, length, and bending stiff-
+ness of the ﬂexible link, respectively.
+Now, applying the extended Hamilton’s principle, as
+R t2
+t1 (δT −δU +δW)dt = 0, the governing equations of motion
+and the corresponding boundary conditions are derived as
+follows:
+Im ¨θ(t)−EIω′′(0,t)+ 1
+2mgLcosθ(t)−Mgω(L,t)sinθ(t) = τ(t),
+(4)
+ρAx ¨θ(t)+ ρA ¨ω(x,t)+ EIω′′′′(x,t) = 0,
+(5)
+ML ¨θ(t)+ M ¨ω(L,t)−EIω′′′(L,t)+ Mgcosθ(t) = 0,
+(6)
+ω(0,t) = ω′(0,t) = ω′′(L,t) = 0.
+(7)
+Equations (4) and (5) represent the governing equations
+of motion, while equations (6) and (7) deﬁne the boundary
+conditions.
+It can be observed that due to the gravity term Mgcosθ,
+the boundary condition (6) is non-homogeneous. Therefore, to
+obtain an accurate semi-analytical solution, a model transfor-
+mation is required. To accomplish this, we ﬁrst substitute (5)
+into (6) at x = L, resulting in the following modiﬁed boundary
+condition:
+ω′′′′(L,t)+ pω′′′(L,t) = f,
+(8)
+where p = ρA
+M and f = ρAg
+EI cosθ . To homogenize the boundary
+conditions (7) and (8), we apply the following transformation,
+which maps ω(x,t) to z(x,t), as follows [14]:

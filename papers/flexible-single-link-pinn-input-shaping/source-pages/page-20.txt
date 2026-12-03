@@ -1,0 +1,52 @@
+Actuators 2025, 14, 14
+20 of 20
+20.
+Thomsen, D.K.; Søe-Knudsen, R.; Balling, O.; Zhang, X. Vibration control of industrial robot arms by multi-mode time-varying
+input shaping. Mech. Mach. Theory 2021, 155, 104072. [CrossRef]
+21.
+Mishra, A.; Yau, H.T.; Kuo, P.H.; Wang, C.C. Achieving sustainability by identifying the influences of cutting parameters on the
+carbon emissions of a milling process. Int. J. Adv. Manuf. Technol. 2024, 135, 5409–5427. [CrossRef]
+22.
+Peng, T.J.; Kuo, P.H.; Huang, W.C.; Wang, C.C. Nonlinear Dynamic Analysis and Forecasting of Symmetric Aerostatic Cavities
+Bearing Systems. Int. J. Bifurc. Chaos 2024, 34, 2430008. [CrossRef]
+23.
+Abdulrahman, S.M.; Asaad, R.R.; Ahmad, H.B.; Hani, A.A.; Zeebaree, S.R.; Sallow, A.B. Machine Learning in Nonlinear Material
+Physics. J. Soft Comput. Data Min. 2024, 5, 122–131. [CrossRef]
+24.
+Hu, C.; Wu, Z. Model predictive control of switched nonlinear systems using online machine learning. Chem. Eng. Res. Des. 2024,
+209, 221–236. [CrossRef]
+25.
+Raissi, M.; Perdikaris, P.; Karniadakis, G.E. Physics-informed neural networks: A deep learning framework for solving forward
+and inverse problems involving nonlinear partial differential equations. J. Comput. Phys. 2019, 378, 686–707. [CrossRef]
+26.
+Pang, G.; Lu, L.; Karniadakis, G.E. fPINNs: Fractional physics-informed neural networks.
+SIAM J. Sci. Comput. 2019,
+41, A2603–A2626. [CrossRef]
+27.
+Li, Z.; Kovachki, N.; Azizzadenesheli, K.; Liu, B.; Bhattacharya, K.; Stuart, A.; Anandkumar, A. Fourier neural operator for
+parametric partial differential equations. arXiv 2020, arXiv:2010.08895.
+28.
+Chen, Y.; Koohy, S. Gpt-pinn: Generative pre-trained physics-informed neural networks toward non-intrusive meta-learning of
+parametric pdes. Finite Elem. Anal. Des. 2024, 228, 104047. [CrossRef]
+29.
+Wang, Y.; Zhong, L. NAS-PINN: Neural architecture search-guided physics-informed neural network for solving PDEs. J. Comput.
+Phys. 2024, 496, 112603. [CrossRef]
+30.
+Bai, J.; Rabczuk, T.; Gupta, A.; Alzubaidi, L.; Gu, Y. A physics-informed neural network technique based on a modified loss
+function for computational 2D and 3D solid mechanics. Comput. Mech. 2023, 71, 543–562. [CrossRef]
+31.
+Luo, D.; Cai, Z.; Jiang, D.; Peng, H. Research on Parameter Identification Method for Robotic Manipulators Joint Friction Model
+Based on PINN. In Proceedings of the 2024 IEEE International Conference on Advanced Intelligent Mechatronics (AIM), Boston,
+MA, USA, 15–18 July 2024; IEEE: Piscataway, NJ, USA, 2024; pp. 948–953.
+32.
+Yang, X.; Du, Y.; Li, L.; Zhou, Z.; Zhang, X. Physics-Informed Neural Network for Model Prediction and Dynamics Parameter
+Identification of Collaborative Robot Joints. IEEE Robot. Autom. Lett. 2023, 8, 8462–8469. [CrossRef]
+33.
+Li, W.; Lee, K.M. Physics informed neural network for parameter identification and boundary force estimation of compliant and
+biomechanical systems. Int. J. Intell. Robot. Appl. 2021, 5, 313–325. [CrossRef]
+34.
+Nicodemus, J.; Kneifl, J.; Fehr, J.; Unger, B. Physics-informed neural networks-based model predictive control for multi-link
+manipulators. IFAC-PapersOnLine 2022, 55, 331–336. [CrossRef]
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual
+author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to
+people or property resulting from any ideas, methods, instructions or products referred to in the content.

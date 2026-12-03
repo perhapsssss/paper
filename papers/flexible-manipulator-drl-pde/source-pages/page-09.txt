@@ -1,0 +1,149 @@
+9
+VI. CONCLUSION
+This paper presented a novel hybrid control approach for
+ﬂexible robotic manipulators, integrating a nonlinear PDE
+controller with a DRL motion planner. The primary objective
+was to achieve precise trajectory tracking while suppressing
+endpoint vibrations, which is an inherent challenge in ﬂexible
+manipulators.
+Numerical simulations demonstrated that the proposed PDE
+controller outperforms the PID controller in terms of tracking
+accuracy and stability; however, it was insufﬁcient in miti-
+gating vibrations due to the system’s underactuated nature. To
+address this limitation, a DRL motion planner was introduced,
+leveraging the SAC algorithm with domain randomization, to
+generate an optimized trajectory that minimizes vibrations.
+Experimental validations conﬁrmed the effectiveness of
+the proposed approach, that it successfully reduced vibration
+amplitudes to within 3mm (raising) and 6mm (lowering)—a
+substantial improvement for a heavy duty ﬂexible manipulator.
+While the proposed method signiﬁcantly enhanced perfor-
+mance, future research may explore:
+• Enhancing the DRL agent to adapt to varying payloads
+and dynamic uncertainties.
+• Extending the DRL framework to optimize not only
+vibration suppression but also energy efﬁciency and exe-
+cution speed.
+• Implementing the approach on multi-link ﬂexible manip-
+ulators to validate its scalability in more complex robotic
+systems.
+• Investigating ﬁne-tuning of the DRL motion planner
+directly on the real system, following initial training in
+simulation, to further improve real-world adaptability and
+address unmodeled dynamics.
+REFERENCES
+[1] E. A. Alandoli and T. S. Lee, “A critical review of control techniques
+for ﬂexible and rigid link manipulators,” Robotica, vol. 38, no. 12, pp.
+2239–2265, 2020.
+[2] J. Chen, Q. Ding, W. Yan, K. Yan, J. Chen, J. Y.-K. Chan, and S. S.
+Cheng, “A variable length, variable stiffness ﬂexible instrument for
+transoral robotic surgery,” IEEE Robotics and Automation Letters, vol. 7,
+no. 2, pp. 3835–3842, 2022.
+[3] Y. Hu, W. Li, L. Zhang, and G.-Z. Yang, “Designing, prototyping, and
+testing a ﬂexible suturing robot for transanal endoscopic microsurgery,”
+IEEE Robotics and Automation Letters, vol. 4, no. 2, pp. 1669–1675,
+2019.
+[4] M. Sayahkarajy, Z. Mohamed, and A. A. Mohd Faudzi, “Review of
+modelling and control of ﬂexible-link manipulators,” Proceedings of the
+Institution of Mechanical Engineers, Part I: Journal of Systems and
+Control Engineering, vol. 230, no. 8, pp. 861–873, 2016.
+[5] M. Iskandar, C. van Ommeren, X. Wu, A. Albu-Sch¨affer, and A. Diet-
+rich, “Model predictive control applied to different time-scale dynamics
+of ﬂexible joint robots,” IEEE Robotics and Automation Letters, vol. 8,
+no. 2, pp. 672–679, 2022.
+[6] L. Tang, M. Gouttefarde, H. Sun, L. Yin, and C. Zhou, “Dynamic
+modelling and vibration suppression of a single-link ﬂexible manipulator
+with two cables,” Mechanism and Machine Theory, vol. 162, p. 104347,
+2021.
+[7] K. Li, H. Wang, X. Liang, and Y. Miao, “Visual servoing of ﬂexible-link
+manipulators by considering vibration suppression without deformation
+measurements,” IEEE Transactions on Cybernetics, vol. 52, no. 11, pp.
+12 454–12 463, 2021.
+[8] Z. Jing, Y. Ma, X. Wu, X. He, and Y. Sun, “Backstepping control for
+vibration suppression of 2-d euler–bernoulli beam based on nonlinear
+saturation compensator,” IEEE Transactions on Systems, Man, and
+Cybernetics: Systems, vol. 53, no. 5, pp. 2562–2571, 2022.
+[9] W. He and S. S. Ge, “Vibration control of a ﬂexible beam with output
+constraint,” IEEE Transactions on Industrial Electronics, vol. 62, no. 8,
+pp. 5023–5030, 2015.
+[10] Z. Zhao, X. He, and C. K. Ahn, “Boundary disturbance observer-
+based control of a vibrating single-link ﬂexible manipulator,” IEEE
+Transactions on Systems, Man, and Cybernetics: Systems, vol. 51, no. 4,
+pp. 2382–2390, 2019.
+[11] T. Jiang, J. Liu, and W. He, “Boundary control for a ﬂexible manipulator
+based on inﬁnite dimensional disturbance observer,” Journal of sound
+and Vibration, vol. 348, pp. 1–14, 2015.
+[12] A. H. Barjini, S. Yaqubi, S. M. Tahamipour-Z, and J. Mattila, “Deep
+learning-based deﬂection correction and end-point control of heavy-duty
+vertical single-link ﬂexible manipulators,” in 2024 IEEE International
+Conference on Robotics and Biomimetics (ROBIO).
+IEEE, 2024, pp.
+905–912.
+[13] J. K. Viswanadhapalli, V. K. Elumalai, S. Shivram, S. Shah, and
+D. Mahajan, “Deep reinforcement learning with reward shaping for
+tracking control and vibration suppression of ﬂexible link manipulator,”
+Applied Soft Computing, vol. 152, p. 110756, 2024.
+[14] S. Yaqubi, S. M. Tahamipour-Z, and J. Mattila, “Semi-analytical de-
+sign of pde endpoint controller for ﬂexible manipulator with non-
+homogenous boundary conditions,” IEEE Transactions on Automation
+Science and Engineering, 2023.
+[15] H. Sayyaadi and M. Hejrati, “Boundary force control of two one-link
+ﬂexible manipulator to accomplish safe grasping task,” in 29th Annu.
+Int. Conf. Iran. Assoc. Mech. Eng. 8th Int. Conf. Therm. Power Plants
+Ind., 2021.
+[16] H. Gao, W. He, C. Zhou, and C. Sun, “Neural network control of a two-
+link ﬂexible robotic manipulator using assumed mode method,” IEEE
+Transactions on Industrial Informatics, vol. 15, no. 2, pp. 755–765,
+2018.
+[17] W. He, H. Gao, C. Zhou, C. Yang, and Z. Li, “Reinforcement learning
+control of a ﬂexible two-link manipulator: An experimental investiga-
+tion,” IEEE Transactions on Systems, Man, and Cybernetics: Systems,
+vol. 51, no. 12, pp. 7326–7336, 2020.
+[18] A. H. Barjini, M. Khoshnazar, and H. Moradi, “Design of a sliding
+mode controller for suppressing coupled axial & torsional vibrations in
+horizontal drill strings using extended kalman ﬁlter,” Journal of Sound
+and Vibration, vol. 586, p. 118477, 2024.
+[19] M. G. Tamizi, M. Yaghoubi, and H. Najjaran, “A review of recent
+trend in motion planning of industrial robots,” International Journal of
+Intelligent Robotics and Applications, vol. 7, no. 2, pp. 253–274, 2023.
+[20] O. Kroemer, S. Niekum, and G. Konidaris, “A review of robot learning
+for manipulation: Challenges, representations, and algorithms,” Journal
+of machine learning research, vol. 22, no. 30, pp. 1–82, 2021.
+[21] R. S. Sutton, A. G. Barto et al., Reinforcement learning: An introduction.
+MIT press Cambridge, 1998, vol. 1, no. 1.
+[22] A.
+del
+Real
+Torres,
+D.
+S.
+Andreiana,
+´A.
+Ojeda
+Rold´an,
+A. Hern´andez Bustos, and L. E. Acevedo Galicia, “A review of
+deep reinforcement learning approaches for smart manufacturing in
+industry 4.0 and 5.0 framework,” Applied Sciences, vol. 12, no. 23, p.
+12377, 2022.
+[23] S. Gu, E. Holly, T. Lillicrap, and S. Levine, “Deep reinforcement
+learning for robotic manipulation with asynchronous off-policy updates,”
+in 2017 IEEE international conference on robotics and automation
+(ICRA).
+IEEE, 2017, pp. 3389–3396.
+[24] E. Prianto, J.-H. Park, J.-H. Bae, and J.-S. Kim, “Deep reinforcement
+learning-based path planning for multi-arm manipulators with periodi-
+cally moving obstacles,” Applied Sciences, vol. 11, no. 6, p. 2587, 2021.
+[25] T. Haarnoja, Zhou et al., “Soft actor-critic: Off-policy maximum entropy
+deep reinforcement learning with a stochastic actor,” pp. 1861–1870,
+2018.
+[26] S. Levine, C. Finn, T. Darrell, and P. Abbeel, “End-to-end training
+of deep visuomotor policies,” Journal of Machine Learning Research,
+vol. 17, no. 39, pp. 1–40, 2016.
+[27] M. H. Shahna, S. A. A. Kolagar, and J. Mattila, “Integrating deeprl
+with robust low-level control in robotic manipulators for non-repetitive
+reaching tasks,” in 2024 IEEE International Conference on Mechatronics
+and Automation (ICMA).
+IEEE, 2024, pp. 329–336.
+[28] E. Aljalbout, F. Frank, M. Karl, and P. van der Smagt, “On the role of
+the action space in robot manipulation learning and sim-to-real transfer,”
+IEEE Robotics and Automation Letters, 2024.

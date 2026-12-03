@@ -1,0 +1,24 @@
+Actuators 2025, 14, 14
+15 of 20
+(a)
+(b)
+(c)
+Figure 6. Impulse (a), acceleration (b), and trajectory (c) of the cart using the PINN-based input shaper
+for 1, 2, 5, and 9 modes. Each subfigure corresponds to a different mode configuration, as labeled.
+(a) Impulses of input shaper: (left) 1 mode, (middle-left) 2 modes, (middle-right) 5 modes, and
+(right) 9 modes. (b) Planned accelerations of cart: (left) 1 mode, (middle-left) 2 modes, (middle-right)
+5 modes, and (right) 9 modes. (c) Planned trajectories of cart: (left) 1 mode, (middle-left) 2 modes,
+(middle-right) 5 modes, and (right) 9 modes.
+Figure 7 shows their spatiotemporal vibration results and, in particular, the vibrations
+at the tip. The performances are evaluated using the residual vibration indices presented
+in Table 3. As the number of modes considered increases, along with the corresponding
+quantity of impulses, the proposed PINN method is capable of planning smoother motions
+to decrease the overall residual vibration. It achieves a minimum–maximum residual vibra-
+tion of approximately 0.0008 m after the eighth session, beyond which further reduction
+is not observed. The downward trends of both vibration indices are clearly visible in
+Figures 8 and 9.
+In the case of multiple modes, calculating the pulse using traditional methods be-
+comes significantly more complex. As highlighted in [14], calculating the input-shaping
+parameters for multimode systems requires solving an increasing number of equations
+to satisfy the constraints for all modes. This complexity grows exponentially with the
+number of modes, making it impractical for implementation in high-order systems. Due

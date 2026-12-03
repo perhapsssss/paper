@@ -1,0 +1,100 @@
+Actuators 2025, 14, 14
+7 of 20
+3.2.2. ZVD Shaper
+
+
+
+
+
+A1
+=
+1
+1+2K+K2 ,
+τ1 = 0,
+A2
+=
+2K
+1+2K+K2 ,
+τ2 = T,
+A3
+=
+K2
+1+2K+K2 ,
+τ3 = 2T
+(13)
+where K = e
+π
+√
+1−ζ2 and T =
+π
+ωn
+√
+1−ζ2 .
+However, in the case of multimode systems, deriving a general analytical solution
+becomes challenging due to the need to satisfy multiple constraint conditions [14].
+The computational burden can be transferred to the PINN framework proposed above.
+The shaped acceleration, a(t), defined by an unknown impulse command, u, is fed into the
+network. The unknown impulse command, u, is modeled as a set of learnable parameters
+within the PINN framework. Since it is a finite-dimensional vector, it is possible to search
+for its optimum using the conventional gradient descent method.
+3.3. Modal-Based Loss Function
+The design of the loss functional, L, based on the deflection, w(x, t), can significantly
+affect both the speed and the outcome of network training. Especially for the vibration
+deflection, w(x, t), designing the loss functional becomes more challenging as it is a con-
+tinuous function defined over the spatiotemporal domain. To design a functional that
+directly extracts the information from a continuous function, the absolute or quadratic
+regulation area of the function can be used. Also, the maximal amplitude of the function
+could also be used. However, to design a functional that better supports network learning,
+we utilize modal information as the foundation for its construction. The complexity is
+reduced by using modal analysis, a method commonly employed to study the dynamic
+behavior of vibrations. The modal analysis method decomposes the vibration response into
+a series of modes, leveraging their orthogonality properties to simplify complex vibration
+problems into manageable components. Then, by considering a sufficient number of these
+components, we can extract the primary dynamical characteristics of the vibration. Since
+this modal information represents the dominant dynamics of the system, it guides the
+network to learn within the system’s dominant subspace.
+For the flexible system under consideration, the deflection state, w(x, t), can be ex-
+pressed as a linear combination of mode shapes using a modal basis.
+w(x, t) =
+∞
+∑
+i=1
+Wi(x)qi(t)
+(14)
+where Wi(x) is the spatial basis function and qi(t) is the projection of the state w(x, t) onto
+the corresponding basis function.
+In the modal analysis method, the spatial basis function, Wi(x), is called the mode
+shape and is chosen to be the eigenvector of the system’s stiffness operator. It can be
+obtained by solving the following eigenvalue problem associated with the system’s PDEs:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EI
+ρAW
+′′′′
+i (x) = λiWi(x)
+−EI
+mt
+W
+′′′
+i (l) = λiWi(l)
+EI
+Jt
+W
+′′
+i (l) = λiW
+′
+i (l)
+(15)

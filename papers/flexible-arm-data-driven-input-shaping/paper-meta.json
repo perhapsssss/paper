@@ -1,0 +1,23 @@
+{
+  "slug": "flexible-arm-data-driven-input-shaping",
+  "title": "柔性机械臂抑振的数据驱动输入整形",
+  "title_original": "Data Driven Approach to Input Shaping for Vibration Suppression in a Flexible Robot Arm",
+  "authors": [
+    "Jarkko Kotaniemi",
+    "Janne Saukkoriipi",
+    "Shuai Li",
+    "Markku Suomalainen"
+  ],
+  "year": 2025,
+  "url": "https://arxiv.org/abs/2506.14405v1",
+  "doi": "10.48550/arXiv.2506.14405",
+  "tags": [
+    "数据驱动",
+    "输入整形",
+    "柔性机械臂",
+    "振动抑制"
+  ],
+  "key": "2506.14405v1",
+  "pages": 6,
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}

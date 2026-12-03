@@ -1,0 +1,94 @@
+of the tip of the robot and performing a Fourier transform, a
+frequency spectrum is created, where the natural frequencies of
+the different modes of vibration can be seen. The half-period of
+these frequencies is one of the parameters of the input shaper.
+The other parameter is the damping factor, which is the factor
+of reduction in the vibration magnitude in the time interval
+of the half-period. In weakly damped systems, the damping
+factor is approximately equal to 1.
+II. RELATED WORK
+Input shaping is only one possibility for feed-forward vi-
+bration suppression; traditional (for example, Finite Impulse
+Response (FIR)) filters and careful controller design have been
+used for this task already for decades for mechanical systems
+[8], and also for robotics for a long while [9]. However,
+comparisons have been made between digital filtering and
+input shaping with an indication of input shaping suppressing
+vibrations faster than notch or low-pass filters [10]. Even
+though the study is old, and new studies are showing good
+results for other methods as well (for example, ”feedback”
+without extra sensors by estimating the motions [11] or model-
+based control [12]), input shaping is a promising tool in
+feed-forward methods to research, not requiring a complicated
+model of the robot or constant feedback.
+Whereas input shaping technologies share similar algo-
+rithms, there are different ways of finding the necessary pa-
+rameters, typically divided into model-based and data-driven.
+For simpler 1 Degree of Freedom systems, such as anti-sway
+control of 3-D gantry crane systems [13], model-based is often
+a good approach due to the simplicity of the system. There
+are also successful examples of the model-based approach
+for more complex systems: an elastic-dynamic model-based
+design of an adaptive input shaper was proposed for the use
+in flexible robot manipulators in [14], and an inertia-based
+approach to creating a dynamics estimator for vibration control
+was done on a UR5e industrial robot arm using time-varying
+input shaping technology [15].
+However, such traditional input shaping methods developed
+for linear time-invariant systems are theoretically unsuitable
+for robots with nonlinear dynamics where the movement
+of the body affects weight distribution, making the inertia
+configuration dependent on the joint angles. Consequently, the
+resonance frequency of each axis, influenced by the equivalent
+inertia and flexibility of that specific axis, varies with these
+angles. Existing approaches have generalized input shaping to
+accommodate this state-dependent situation using various tech-
+niques. For instance, some methods select the most robust in-
+put shaper parameters by employing Iterative Learning Control
+(ILR) [16], while others determine appropriate input shaper
+parameters in real-time based on outputs from a decision tree
+[17] or a neural network [18]. Moreover, techniques such
+as notch filtering can also be utilized to suppress vibrations
+in multi-axis robots. However, it is important to note that
+notch filters implemented as Infinite Impulse Response (IIR)
+filters require infinite time to suppress residual vibrations fully.
+In contrast, input shaping, which is fundamentally an FIR
+filter, can effectively suppress residual vibrations in a finite
+time frame. In this work, an interpolation-based technique is
+developed to adapt input shapers for vibration suppression in
+multi-axis robots. This approach is more optimal than the iter-
+ative learning-based techniques [16], as the parameters change
+based on the pose of the robot, and requires significantly less
+computation than solutions utilizing decision trees or neural
+networks [17], [18].
+III. ROBOT DESIGN
+We developed a flexible-link robotic arm to be used mainly
+as a payload for a drone designed for sample collection. Due to
+its lightweight and flexible design, the arm provided an ideal
+test platform for conducting measurements and experiments
+using the input shaping method. To present a more difficult
+use case for testing, we introduced structural variability by
+changing one of the links to a different softer material.
+Since the arm is 3D-printed with various materials, traditional
+modeling of the structure is challenging. The uncertainty of
+its printed components’ material properties makes parameter
+identification through modeling for the input shaper even more
+difficult. The challenges make it a great candidate for a data-
+driven approach.
+The servos used were Dynamixel’s XH430 and XH540
+models, with the more powerful XH540 selected for the
+first joint and the faster, although weaker, XH430 chosen
+for the second joint. The first two joints were 3D printed
+from polylactic acid (PLA) to provide some flexibility while
+maintaining greater rigidity compared to the last link, which
+was 3D printed from the thermoplastic polyurethane (TPU).
+TPU, being more rubber-like, offers significantly higher flex-
+ibility than PLA and exhibits a completely different natural
+frequency. Additionally, the last link could accommodate extra
+weight to facilitate various test scenarios. The robot arm
+structure is shown in Figure 1.
+An accelerometer was attached to the tip of the robot arm
+to measure the vibrations of the arm for parameter tuning, and
+it is not needed during runtime.
+Fig. 1: The robot arm structure on which the input shaping is tested
+with the joints and links specified.

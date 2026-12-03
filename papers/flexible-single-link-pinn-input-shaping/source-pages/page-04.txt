@@ -1,0 +1,43 @@
+Actuators 2025, 14, 14
+4 of 20
+with respect to position x. The variable with the subscript c denotes x = 0 (e.g., wc(t) =
+w(x = 0, t)), and the variable with the subscript t denotes x = l (e.g., wt(t) = w(x = l, t)).
+For model (1), we can define the linear stiffness operator K f =
+h
+EI
+ρA
+−EI
+mt
+EI
+Jt
+iT
+and the
+linear damping operator D f = βK f , which represent the effects of stiffness and damping
+on the system’s deflection, respectively. These operators ensure that the dynamic behavior
+of the flexible system is accurately captured.
+Figure 1. System model.
+Specifically, the motion-planning problem is to set the acceleration, a(t), of the cart
+for a given translational motion task while suppressing the deflection of the link, w(x, t),
+as much as possible. We will present a PINN-based input-shaping method to solve this
+problem in the next section.
+3. PINN-Based Input-Shaping Method
+The framework for the PINN-based input-shaping technique is illustrated in Figure 2.
+A neural network is constructed to approximate the vibration deflection, w(x, t). An
+input shaper is used to generate the motion curve of acceleration, a(t), through a set of
+trainable impulses. The network parameters and the impulses are trained according to a
+loss function based on the physical model of the system, along with the modal coefficients
+of the vibration. In this manner, optimal network parameters and impulses are sought to
+suppress the vibration while satisfying the physical constraints. For effective learning, a
+two-phase training strategy is utilized. The details of the method are introduced as follows.
+3.1. PINN Structure
+We use a PINN as a network solver for the motion-planning problem. The neural
+network used in this PINN solver is a fully connected neural network, wNN(x, t; θw), which
+takes the position x and the time t as inputs and returns ˆw(x, t) as an approximation for
+w(x, t) as follows:
+input layer: N 0 = (x, t) ∈ℜ2
+hidden layers: N m = σ(WmN m−1 + bm) ∈ℜNm,
+for 1 ≤m ≤M −1
+output layer: wNN = WMN M−1 + bM ∈ℜ
+(3)
+where N 0 is the input to the network, N m is the output of the m-th layer, and wNN is the
+output of the network. σ is a given nonlinear activation function. Wm and bm are denoted

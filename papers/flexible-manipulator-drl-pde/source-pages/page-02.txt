@@ -1,0 +1,98 @@
+2
+Deep Reinforcement Learning-Based Motion
+Planning and PDE Control for Flexible
+Manipulators
+Amir Hossein Barjini, Seyed Adel Alizadeh Kolagar, Sadeq Yaqubi, and Jouni Mattila
+Abstract—This article presents a motion planning and control
+framework for ﬂexible robotic manipulators, integrating deep re-
+inforcement learning (DRL) with a nonlinear partial differential
+equation (PDE) controller. Unlike conventional approaches that
+focus solely on control, we demonstrate that the desired trajectory
+signiﬁcantly inﬂuences endpoint vibrations. To address this, a
+DRL motion planner, trained using the soft actor-critic (SAC)
+algorithm, generates optimized trajectories that inherently mini-
+mize vibrations. The PDE nonlinear controller then computes the
+required torques to track the planned trajectory while ensuring
+closed-loop stability using Lyapunov analysis. The proposed
+methodology is validated through both simulations and real-
+world experiments, demonstrating superior vibration suppression
+and tracking accuracy compared to traditional methods. The
+results underscore the potential of combining learning-based
+motion planning with model-based control for enhancing the
+precision and stability of ﬂexible robotic manipulators.
+I. INTRODUCTION
+Manipulators are widely used in robotic operations and in-
+dustrial automation. Low energy consumption and lightweight
+design are the primary reasons for the growing popularity of
+ﬂexible robotic manipulators. Despite these advantages, the
+inherent ﬂexibility of these robots complicates modeling and
+control [1], [2], [3]. In general, manipulator ﬂexibility refers
+to either ﬂexible links [4] or ﬂexible joints [5].
+A. Related Works
+A review of the literature reveals various approaches for
+controlling ﬂexible manipulators, including hardware-based
+methods such as actuation via cables [6], and software-based
+strategies like visual servoing [7]. For vibration suppression,
+some studies have modeled a ﬁxed-free Euler-Bernoulli beam
+and aimed to control the endpoint vibrations using an input
+force [8], [9]. However, since it is important to simultaneously
+track the desired position and suppress vibrations in ﬂexible
+manipulators, some studies have proposed boundary observer-
+based control with Lyapunov stability guarantees, applying
+a force for vibration suppression and a torque for tracking.
+Despite achieving good results in vibration suppression, these
+methods are limited to simulations, and actuation constraints
+The authors are with the Department of Engineering and Natural Sci-
+ences, Tampere University,
+7320 Tampere, Finland (e-mails: amirhos-
+sein.barjini@tuni.ﬁ, seyedadel.alizadehkolagar@tuni.ﬁ, sadeq.yaqubi@tuni.ﬁ,
+jouni.mattila@tuni.ﬁ). (Corresponding author: Amir Hossein Barjini.)
+This work was supported by the Research Council of Finland under the
+Project ”Nonlinear PDE-model-based control of ﬂexible manipulators” under
+Grant 355664.
+remain a challenge for implementing input force in real-world
+experiments [10], [11]. An alternative, experimentally feasible
+approach is to use a single input torque applied to control the
+system’s angular position [12]. However, controlling endpoint
+vibrations in such an under-actuated system poses greater
+challenges [13].
+Various approaches have been adopted to tackle these
+challenges. Considering control strategies, some studies have
+utilized partial differential equations (PDEs) to design con-
+trollers [14], [15], while others have transformed the PDEs
+into ordinary differential equations (ODEs), using methods
+such as assumed mode method (AMM), and designed con-
+trollers based on the simpliﬁed equations [16], [17]. Although
+designing a controller based on a reduced-order ODE model
+results in simpliﬁed controller design, it can negatively affect
+the precision of the designed controller at higher frequencies
+[18].
+From the motion planning perspective, extensive research
+has been conducted to optimize manipulator trajectories. How-
+ever, most studies assume that manipulators have rigid-body
+links [19], [20]. Although the motion of ﬂexible manipula-
+tors signiﬁcantly inﬂuences system vibrations, there is still a
+lack of comprehensive research addressing this aspect. The
+advancement of artiﬁcial intelligence has led to the emergence
+of learning-based methods for manipulator motion planning in
+unknown environments. Among these, reinforcement learning
+(RL) has become a prominent approach [19], enabling agents
+to interact with their environment, encounter diverse scenarios,
+and learn optimal actions through reward-based mechanisms
+[21]. In recent years, with the progress of deep learning,
+traditional RL has evolved into deep reinforcement learning
+(DRL) [22]. By leveraging deep neural networks, DRL can
+handle high-dimensional, continuous state and action spaces,
+allowing robots to tackle more complex tasks such as navi-
+gation, adaptive motion planning, and task automation [23],
+[24]. Among the various DRL algorithms, the Soft Actor-
+Critic (SAC) algorithm stands out for its superior performance
+in high-dimensional motion planning problems [25]. By in-
+corporating an entropy term into its objective function, SAC
+enhances exploration and improves learning efﬁciency, en-
+abling it to outperform existing methods in complex planning
+tasks [24]. This could be especially useful for ﬂexible-link
+manipulators, where nonlinearities and underactuation require
+broad exploration. SAC’s stochastic policy exploits passive
+dynamics, and its entropy maximization ensures robust, stable
+learning in complex systems, making it ideal for dynamic,

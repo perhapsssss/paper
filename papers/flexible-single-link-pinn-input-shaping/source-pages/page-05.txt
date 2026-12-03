@@ -1,0 +1,75 @@
+Actuators 2025, 14, 14
+5 of 20
+as the weight matrix and bias vector in the m-th layer. These parameters are rearranged
+into a parameter vector θw. The network input in this design is the concatenation of the
+spatial coordinate x and the temporal coordinate t, forming a two-dimensional vector. This
+vector is processed through the hidden layers and passed to the output layer to produce
+the final scalar output, wNN, which represents an estimation of the deflection w(x, t).
+Figure 2. Framework for the proposed PINN-based input-shaping technique.
+The loss function, L, of the neural network should account for the performance of
+vibration suppression while satisfying the physical model constraints. It is a weighted sum
+of two indices:
+L = LPINN + λLvs
+(4)
+where λ is the weight term. The index Lvs evaluates the performance of vibrational
+suppression. It is a functional of the deflection w(x, t), which will be formulated in part
+C of this section. The index LPINN primarily incorporates the PDE model constraints.
+Specifically, it consists of the internal loss, LPDE, and the boundary condition loss, LBC.
+LPINN = LPDE + LBC.
+(5)
+LPDE represents the sum of the residuals of the PDEs given in Equation (1), calculated
+using the approximated state ˆw(x, t) at the collocation points.
+LPDE = 1
+Nr
+Nr
+∑
+i=1
+||R1(xi, ti)||2 + 1
+Nt
+Nt
+∑
+i=1
+
+||R2(xi, ti)||2 + ||R3(xi, ti)||2
+,
+(6)
+where
+
+
+
+
+
+
+
+R1(x, t) = ¨ˆw(x, t) + β EI
+ρA ˙ˆw
+′′′′(x, t) + EI
+ρA ˆw
+′′′′(x, t) −a(t),
+R2(x, t) = ¨ˆwt(t) −β EI
+mt ˙ˆw
+′′′
+t (t) −EI
+mt ˆw
+′′′
+t (t) −a(t),
+R3(x, t) = ¨ˆw′
+t(t) + β EI
+Jt ˙ˆw
+′′
+t (t) + EI
+Jt ˆw
+′′
+t (t).
+(7)
+The boundary condition loss also consists of two parts: the residuals from the two boundary
+restrictions given in Equation (2) at the collocation points.
+LBC = 1
+Nb
+Nb
+∑
+j=1
+
+B1(xj, tj)2 + B2(xj, tj)2
+.
+(8)

@@ -1,0 +1,1461 @@
+[
+  {
+    "id": "title-001",
+    "section": "摘要",
+    "type": "title",
+    "source_ids": [
+      "dom-001"
+    ],
+    "translation_ids": [
+      "zh-001"
+    ],
+    "source": "Data Driven Approach to Input Shaping for Vibration Suppression in a Flexible Robot Arm",
+    "translation": [
+      "柔性机械臂抑振的数据驱动输入整形"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "abstract-002",
+    "section": "摘要",
+    "type": "abstract",
+    "source_ids": [
+      "abstract1.1"
+    ],
+    "translation_ids": [
+      "zh-002"
+    ],
+    "source": "This paper presents a simple and effective method for setting parameters for an input shaper to suppress the residual vibrations in flexible robot arms using a data-driven approach. The parameters are adaptively tuned in the workspace of the robot by interpolating previously measured data of the robot’s residual vibrations. Input shaping is a simple and robust technique to generate vibration-reduced shaped commands by a convolution of an impulse sequence with the desired input command. The generated impulses create waves in the material countering the natural vibrations of the system. The method is demonstrated with a flexible 3D-printed robot arm with multiple different materials, achieving a significant reduction in the residual vibrations.",
+    "translation": [
+      "本文提出一种简单而有效的数据驱动方法，为输入整形器设定参数，以抑制柔性机械臂的残余振动。通过对预先测得的残余振动数据进行插值，可在机器人工作空间内自适应地调节参数。输入整形将一组脉冲与期望输入指令卷积，生成能够减小振动的整形指令。这些脉冲在材料中激发波动，以抵消系统的固有振动。作者在由多种材料制成的 3D 打印柔性机械臂上验证了该方法，发现它可以显著减小残余振动。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-003",
+    "section": "摘要",
+    "type": "paragraph",
+    "source_ids": [
+      "dom-003"
+    ],
+    "translation_ids": [
+      "zh-003"
+    ],
+    "source": "Index Terms: input shaping, soft robot control, vibration suppression",
+    "translation": [
+      "关键词：输入整形、软体机器人控制、振动抑制。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "heading-004",
+    "section": "I Introduction",
+    "type": "heading",
+    "source_ids": [
+      "dom-004"
+    ],
+    "translation_ids": [
+      "zh-004"
+    ],
+    "source": "I Introduction",
+    "translation": [
+      "I. 引言"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-005",
+    "section": "I Introduction",
+    "type": "paragraph",
+    "source_ids": [
+      "S1.p1.1"
+    ],
+    "translation_ids": [
+      "zh-005"
+    ],
+    "source": "Undesired residual vibrations occur after performing motions and have multiple negative effects on robots: they decrease accuracy, lower lifespan, and compromise the structural integrity [ 1 ]. In soft robots the vibration amplitude is even higher than in traditional robots and can even lead to system instability [ 2 ], meaning that in most applications, vibration damping or suppression is needed. By eliminating these vibrations on the control side, the structure of a robot system (soft or rigid) can be made more lightweight and flexible, without losing the accuracy of the system.",
+    "translation": [
+      "运动结束后产生的残余振动会降低机器人精度、缩短使用寿命并影响结构完整性 [1]。软体机器人的振幅比传统机器人更大，甚至可能导致系统失稳 [2]，因此多数应用需要增加阻尼或抑制振动。若从控制层面消除振动，就可以在保持精度的同时，让软体或刚性机器人的结构更轻、更柔顺。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-006",
+    "section": "I Introduction",
+    "type": "paragraph",
+    "source_ids": [
+      "S1.p2.1"
+    ],
+    "translation_ids": [
+      "zh-006"
+    ],
+    "source": "The benefits of building a more lightweight robot improve as the size of the robot increases. Building a rigid robot at larger scales means having to add a lot of structural support, which makes the robot comparatively heavier than a smaller robot with similar rigidity. Adding a heavier load, especially on longer manipulators, also brings out the flexibility of even a very rigid robot; as the load gets heavier, the robot will naturally flex more. Robots made intentionally soft are especially susceptible to vibrations due to their intended lack of rigidity [ 3 ]. Whereas soft robots are especially useful for applications that require a gentle or careful operation, such as many physical human-robot interaction use cases or others where human users must be near the robot, the control of softer robots also becomes more complex, and is an area of increasing interest [ 4 ].",
+    "translation": [
+      "机器人尺寸越大，减轻结构重量的收益就越明显。要让大尺寸机器人保持刚度，通常要增加大量支撑，使其相比刚度相近的小型机器人更重。更大的载荷也会使高刚度机器人变形，尤其是在机械臂较长时。软体机器人有意降低了结构刚度，因而更容易振动 [3]。这类机器人适合需要轻柔操作或人机近距离接触的场合，但其控制也更复杂，受到越来越多的关注 [4]。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-007",
+    "section": "I Introduction",
+    "type": "paragraph",
+    "source_ids": [
+      "S1.p3.1"
+    ],
+    "translation_ids": [
+      "zh-007"
+    ],
+    "source": "Traditionally, the design philosophy for robot arms emphasizes rigidity to ensure the precision and accuracy required for robotic operations. However, this approach often results in increased weight and higher costs. Input shaping enables the creation of less rigid and lighter structures that still maintain the necessary accuracy and precision. Besides the advantage of reduced costs, in some applications where heavy robots are undesirable, such as collaborative robots (cobots) or robots aboard mobile platforms and drones, the flexible structure enhances safety for human operators within the workspace while still achieving the required task accuracy.",
+    "translation": [
+      "传统机械臂设计强调通过刚性保障操作精度，但提高刚度往往增加重量和成本。输入整形可以让较轻、刚度较低的结构仍达到任务精度。在协作机器人、移动平台或无人机等不宜使用重型机械臂的应用中，柔性结构还可改善工作空间内人员的安全性。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-008",
+    "section": "I Introduction",
+    "type": "paragraph",
+    "source_ids": [
+      "S1.p4.1"
+    ],
+    "translation_ids": [
+      "zh-008"
+    ],
+    "source": "Input shaping works by manipulating the original motion command signal [ 5 ], effectively splitting it into multiple sub-signals and introducing specific time delays between them, based on the half-period of the unwanted frequency. By doing so, these delayed components destructively interfere with the vibrations at the structure’s natural frequency, reducing or eliminating them. The added delays incur a short motion time penalty with a reduction of more than 95% of the amplitude in the vibrations [ 5 ] and an increase in the stability of the structure. Multiple input shapers with different delays can also be chained together to affect different frequencies at the same time [ 6 ].",
+    "translation": [
+      "输入整形修改原始运动指令 [5]，把信号分成多个分量，并按目标振动的半周期设置时间延迟。延迟分量激起的振动与原振动相消，降低乃至消除结构固有频率处的振动。增加的延迟会略微延长运动时间，已有研究报告振幅下降超过 95% [5]，同时结构稳定性提高。多个具有不同延迟的整形器还能串联，以同时处理多个频率 [6]。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-009",
+    "section": "I Introduction",
+    "type": "paragraph",
+    "source_ids": [
+      "S1.p5.1"
+    ],
+    "translation_ids": [
+      "zh-009"
+    ],
+    "source": "It is important to note that the proposed input shaping method is purely feed-forward, even if external sensors are required to find the natural frequency of the robot manipulator. This choice simplifies the hardware needed for continuous operation of the robot, as external sensors provide an extra point of failure. In the remainder of this paper, we consider comparisons mainly to methods that are in nature feed-forward, and the sensors presented are only meant for the parameter tuning phase. Moreover, input shaping only requires the ”model” of the system in the weakest sense, namely, the natural frequency of the system is sufficient; thus, heavy modeling work can be avoided.",
+    "translation": [
+      "虽然确定机械臂固有频率需要外部传感器，本方法在运行时仍是纯前馈的。外部传感器仅在调参阶段使用，从而简化持续运行所需的硬件，减少故障点。下文主要与前馈方法比较。该方法只需要固有频率信息，因而可以省去复杂的系统建模。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-010",
+    "section": "I Introduction",
+    "type": "paragraph",
+    "source_ids": [
+      "S1.p6.1"
+    ],
+    "translation_ids": [
+      "zh-010"
+    ],
+    "source": "This paper demonstrates that a 3D-printed soft robot manipulator system can be augmented with a simple data-driven adaptive parameter-tuning input shaper to achieve significant vibration reduction. It is possible to avoid the inherent uncertainty in attempting to model the physical response of the robot and instead focus on the ground truth determined by sensors measuring the motion of the robot. This is especially useful in the use of 3D-printed robots where the behavior can be dependent on the settings used in the printer and the different properties of materials made by unrelated manufacturers. The parameters can be computed in a few key positions and then interpolated between them [ 7 ]. By measuring the acceleration of the tip of the robot and performing a Fourier transform, a frequency spectrum is created, where the natural frequencies of the different modes of vibration can be seen. The half-period of these frequencies is one of the parameters of the input shaper. The other parameter is the damping factor, which is the factor of reduction in the vibration magnitude in the time interval of the half-period. In weakly damped systems, the damping factor is approximately equal to 1.",
+    "translation": [
+      "本文在 3D 打印的柔性机械臂上加入一个通过测量数据自适应调参的输入整形器，显著降低了振动。用传感器测得的真实响应代替物理模型预测，可避开打印设置及不同厂商材料性能引起的不确定性。在若干关键位置求出参数后，可对其余位置插值 [7]。将末端加速度作傅里叶变换，可从频谱中辨识各模态的固有频率。整形器的两个参数分别是相应频率的半周期和该半周期内反映振动幅值变化的阻尼因子。轻阻尼系统的阻尼因子近似为 1。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "heading-011",
+    "section": "II Related work",
+    "type": "heading",
+    "source_ids": [
+      "dom-011"
+    ],
+    "translation_ids": [
+      "zh-011"
+    ],
+    "source": "II Related work",
+    "translation": [
+      "II. 相关工作"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-012",
+    "section": "II Related work",
+    "type": "paragraph",
+    "source_ids": [
+      "S2.p1.1"
+    ],
+    "translation_ids": [
+      "zh-012"
+    ],
+    "source": "Input shaping is only one possibility for feed-forward vibration suppression; traditional (for example, Finite Impulse Response (FIR)) filters and careful controller design have been used for this task already for decades for mechanical systems [ 8 ], and also for robotics for a long while [ 9 ]. However, comparisons have been made between digital filtering and input shaping with an indication of input shaping suppressing vibrations faster than notch or low-pass filters [ 10 ]. Even though the study is old, and new studies are showing good results for other methods as well (for example, ”feedback” without extra sensors by estimating the motions [ 11 ] or model-based control [ 12 ]), input shaping is a promising tool in feed-forward methods to research, not requiring a complicated model of the robot or constant feedback.",
+    "translation": [
+      "输入整形是前馈抑振的一种方法。有限脉冲响应（FIR）滤波器等传统滤波器及控制器设计已在机械系统 [8] 和机器人 [9] 中使用多年。早期比较表明，输入整形可能比陷波或低通滤波更快地抑制振动 [10]。较新的研究也报道了其他方法的良好结果，例如通过估计运动获得无需额外传感器的反馈 [11]，或采用基于模型的控制 [12]。输入整形不需要复杂的机械臂模型或持续反馈，仍是值得研究的前馈方法。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-013",
+    "section": "II Related work",
+    "type": "paragraph",
+    "source_ids": [
+      "S2.p2.1"
+    ],
+    "translation_ids": [
+      "zh-013"
+    ],
+    "source": "Whereas input shaping technologies share similar algorithms, there are different ways of finding the necessary parameters, typically divided into model-based and data-driven. For simpler 1 Degree of Freedom systems, such as anti-sway control of 3-D gantry crane systems [ 13 ], model-based is often a good approach due to the simplicity of the system. There are also successful examples of the model-based approach for more complex systems: an elastic-dynamic model-based design of an adaptive input shaper was proposed for the use in flexible robot manipulators in [ 14 ], and an inertia-based approach to creating a dynamics estimator for vibration control was done on a UR5e industrial robot arm using time-varying input shaping technology [ 15 ].",
+    "translation": [
+      "输入整形算法彼此相近，主要差异在于参数如何确定，通常分为基于模型和数据驱动两类。对于简化的单自由度对象，例如三维龙门起重机的防摆控制 [13]，建模通常较容易。对较复杂的系统也有成功案例，包括基于弹性动力学模型为柔性机械臂设计自适应整形器 [14]，以及依据惯量构建动力学估计器，在 UR5e 工业机械臂上用时变输入整形抑振 [15]。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-014",
+    "section": "II Related work",
+    "type": "paragraph",
+    "source_ids": [
+      "S2.p3.1"
+    ],
+    "translation_ids": [
+      "zh-014"
+    ],
+    "source": "However, such traditional input shaping methods developed for linear time-invariant systems are theoretically unsuitable for robots with nonlinear dynamics where the movement of the body affects weight distribution, making the inertia configuration dependent on the joint angles. Consequently, the resonance frequency of each axis, influenced by the equivalent inertia and flexibility of that specific axis, varies with these angles. Existing approaches have generalized input shaping to accommodate this state-dependent situation using various techniques. For instance, some methods select the most robust input shaper parameters by employing Iterative Learning Control (ILR) [ 16 ], while others determine appropriate input shaper parameters in real-time based on outputs from a decision tree [ 17 ] or a neural network [ 18 ]. Moreover, techniques such as notch filtering can also be utilized to suppress vibrations in multi-axis robots. However, it is important to note that notch filters implemented as Infinite Impulse Response (IIR) filters require infinite time to suppress residual vibrations fully. In contrast, input shaping, which is fundamentally an FIR filter, can effectively suppress residual vibrations in a finite time frame. In this work, an interpolation-based technique is developed to adapt input shapers for vibration suppression in multi-axis robots. This approach is more optimal than the iterative learning-based techniques [ 16 ], as the parameters change based on the pose of the robot, and requires significantly less computation than solutions utilizing decision trees or neural networks [ 17 , 18 ].",
+    "translation": [
+      "面向线性时不变系统的常规输入整形难以直接应用于非线性机器人，因为运动会改变质量分布，各关节的等效惯量以及由等效惯量和柔度决定的共振频率随姿态变化。已有研究使用迭代学习控制 [16]，或根据决策树 [17] 和神经网络 [18] 的实时输出来选取参数。多轴机器人也可通过陷波滤波抑振。理论上，无限脉冲响应（IIR）陷波滤波器需无限长的时间完全消除残余振动，而属于 FIR 的输入整形可以在有限时间内实现抑振。本文以插值随姿态更新整形器参数，设计上比文献 [16] 的固定选参更能贴合姿态，计算量也低于文献 [17]、[18] 的方法。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "heading-015",
+    "section": "III Robot Design",
+    "type": "heading",
+    "source_ids": [
+      "dom-015"
+    ],
+    "translation_ids": [
+      "zh-015"
+    ],
+    "source": "III Robot Design",
+    "translation": [
+      "III. 机械臂设计"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-016",
+    "section": "III Robot Design",
+    "type": "paragraph",
+    "source_ids": [
+      "S3.p1.1"
+    ],
+    "translation_ids": [
+      "zh-016"
+    ],
+    "source": "We developed a flexible-link robotic arm to be used mainly as a payload for a drone designed for sample collection. Due to its lightweight and flexible design, the arm provided an ideal test platform for conducting measurements and experiments using the input shaping method. To present a more difficult use case for testing, we introduced structural variability by changing one of the links to a different softer material. Since the arm is 3D-printed with various materials, traditional modeling of the structure is challenging. The uncertainty of its printed components’ material properties makes parameter identification through modeling for the input shaper even more difficult. The challenges make it a great candidate for a data-driven approach.",
+    "translation": [
+      "作者开发了一台柔性连杆机械臂，主要供采样无人机搭载。其轻质柔性结构适合作为输入整形的测试平台。为提高测试难度，作者将其中一个连杆更换为较软材料。多材料 3D 打印件的材料特性存在不确定性，传统结构建模和整形器参数辨识较难，适合采用数据驱动方法。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-017",
+    "section": "III Robot Design",
+    "type": "paragraph",
+    "source_ids": [
+      "S3.p2.1"
+    ],
+    "translation_ids": [
+      "zh-017"
+    ],
+    "source": "The servos used were Dynamixel’s XH430 and XH540 models, with the more powerful XH540 selected for the first joint and the faster, although weaker, XH430 chosen for the second joint. The first two joints were 3D printed from polylactic acid (PLA) to provide some flexibility while maintaining greater rigidity compared to the last link, which was 3D printed from the thermoplastic polyurethane (TPU). TPU, being more rubber-like, offers significantly higher flexibility than PLA and exhibits a completely different natural frequency. Additionally, the last link could accommodate extra weight to facilitate various test scenarios. The robot arm structure is shown in Figure 1.",
+    "translation": [
+      "机械臂使用 Dynamixel XH540 和 XH430 舵机。第一关节采用功率较高的 XH540，第二关节采用速度较高而功率较低的 XH430。前两个关节由聚乳酸（PLA）3D 打印，具有一定柔性，同时比末端连杆更硬。末端连杆由热塑性聚氨酯（TPU）打印，材料更接近橡胶，柔性明显更高，固有频率也不同。末端连杆可附加配重以测试不同情形，结构见图 1。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-018",
+    "section": "III Robot Design",
+    "type": "paragraph",
+    "source_ids": [
+      "S3.p3.1"
+    ],
+    "translation_ids": [
+      "zh-018"
+    ],
+    "source": "An accelerometer was attached to the tip of the robot arm to measure the vibrations of the arm for parameter tuning, and it is not needed during runtime.",
+    "translation": [
+      "在机械臂末端安装加速度计，用于测量调参阶段的振动，运行时无需该传感器。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-019",
+    "section": "III Robot Design",
+    "type": "caption",
+    "source_ids": [
+      "dom-019"
+    ],
+    "translation_ids": [
+      "zh-019"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-01-1.png\" loading=\"lazy\" alt=\"图 1\">",
+    "source": "Fig. 1: The robot arm structure on which the input shaping is tested with the joints and links specified.",
+    "translation": [
+      "图 1. 输入整形实验所用的机械臂结构，标出了关节和连杆。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "heading-020",
+    "section": "IV Input Shaping",
+    "type": "heading",
+    "source_ids": [
+      "dom-020"
+    ],
+    "translation_ids": [
+      "zh-020"
+    ],
+    "source": "IV Input Shaping",
+    "translation": [
+      "IV. 输入整形"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "heading-021",
+    "section": "IV-A Control Scheme",
+    "type": "heading",
+    "source_ids": [
+      "dom-021"
+    ],
+    "translation_ids": [
+      "zh-021"
+    ],
+    "source": "IV-A Control Scheme",
+    "translation": [
+      "IV-A. 控制方案"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-022",
+    "section": "IV-A Control Scheme",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS1.p1.1"
+    ],
+    "translation_ids": [
+      "zh-022"
+    ],
+    "source": "Input shaping is a technique for suppressing vibrations in lightly damped systems. We follow the work of [ 5 ]. In the context of the flexible structure designed here, let the motor input signal be denoted by <math alttext=\"u(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">u(t)</annotation></semantics></math> , and the system response by <math alttext=\"y(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y(t)</annotation></semantics></math> . The response <math alttext=\"y(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y(t)</annotation></semantics></math> consists of two components: the desired robot movement <math alttext=\"y_{1}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{1}(t)</annotation></semantics></math> and the undesired vibration <math alttext=\"y_{2}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{2}(t)</annotation></semantics></math> , so that",
+    "translation": [
+      "输入整形是压制轻阻尼系统振动的一种技术。 我们关注[5]的工作。 在此处设计的灵活结构中，让电动机输入信号以<math alttext=\"u(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">u(t)</annotation></semantics></math>表示，系统响应以<math alttext=\"y(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y(t)</annotation></semantics></math>表示。 反应<math alttext=\"y(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y(t)</annotation></semantics></math>由两个部分组成:理想的机器人运动<math alttext=\"y_{1}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{1}(t)</annotation></semantics></math>和不理想的振动<math alttext=\"y_{2}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{2}(t)</annotation></semantics></math>,因此"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "equation-023",
+    "section": "IV-A Control Scheme",
+    "type": "equation",
+    "source_ids": [
+      "S4.E1"
+    ],
+    "translation_ids": [
+      "zh-023"
+    ],
+    "latex": [
+      "y(t)=y_{1}(t)+y_{2}(t)"
+    ],
+    "notes": "公式采用原文结构化 Presentation MathML。原文提供 LaTeX 时亦单独保留。",
+    "source": "<div class=\"eq-row\"><math alttext=\"y(t)=y_{1}(t)+y_{2}(t)\" display=\"block\" intent=\":literal\"><semantics><mrow><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">y(t)=y_{1}(t)+y_{2}(t)</annotation></semantics></math><span class=\"eq-number\">(1)</span></div>",
+    "translation": [
+      "<div class=\"eq-row\"><math alttext=\"y(t)=y_{1}(t)+y_{2}(t)\" display=\"block\" intent=\":literal\"><semantics><mrow><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">y(t)=y_{1}(t)+y_{2}(t)</annotation></semantics></math><span class=\"eq-number\">(1)</span></div>"
+    ]
+  },
+  {
+    "id": "paragraph-024",
+    "section": "IV-A Control Scheme",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS1.p1.2"
+    ],
+    "translation_ids": [
+      "zh-024"
+    ],
+    "source": "If the input signal is delayed by a time <math alttext=\"T_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">T_{0}</annotation></semantics></math> , the output will also be delayed by the same amount. Specifically, with input <math alttext=\"u(t-T_{0})\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">u(t-T_{0})</annotation></semantics></math> , the corresponding output is",
+    "translation": [
+      "如果输入信号延迟一个时间<math alttext=\"T_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">T_{0}</annotation></semantics></math>,输出也会延迟同样数量。 具体地说，在投入<math alttext=\"u(t-T_{0})\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">u(t-T_{0})</annotation></semantics></math>的情况下，相应的产出是:"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "equation-025",
+    "section": "IV-A Control Scheme",
+    "type": "equation",
+    "source_ids": [
+      "S4.E2"
+    ],
+    "translation_ids": [
+      "zh-025"
+    ],
+    "latex": [
+      "y(t-T_{0})=y_{1}(t-T_{0})+y_{2}(t-T_{0}),"
+    ],
+    "notes": "公式采用原文结构化 Presentation MathML。原文提供 LaTeX 时亦单独保留。",
+    "source": "<div class=\"eq-row\"><math alttext=\"y(t-T_{0})=y_{1}(t-T_{0})+y_{2}(t-T_{0}),\" display=\"block\" intent=\":literal\"><semantics><mrow><mrow><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding=\"application/x-tex\">y(t-T_{0})=y_{1}(t-T_{0})+y_{2}(t-T_{0}),</annotation></semantics></math><span class=\"eq-number\">(2)</span></div>",
+    "translation": [
+      "<div class=\"eq-row\"><math alttext=\"y(t-T_{0})=y_{1}(t-T_{0})+y_{2}(t-T_{0}),\" display=\"block\" intent=\":literal\"><semantics><mrow><mrow><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><msub><mi>T</mi><mn>0</mn></msub></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></mrow><mo>,</mo></mrow><annotation encoding=\"application/x-tex\">y(t-T_{0})=y_{1}(t-T_{0})+y_{2}(t-T_{0}),</annotation></semantics></math><span class=\"eq-number\">(2)</span></div>"
+    ]
+  },
+  {
+    "id": "paragraph-026",
+    "section": "IV-A Control Scheme",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS1.p1.3"
+    ],
+    "translation_ids": [
+      "zh-026"
+    ],
+    "source": "demonstrating the system’s time-invariant properties. Importantly, for vibrations, if we choose <math alttext=\"T_{0}=\\frac{T}{2}\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>=</mo><mfrac><mi>T</mi><mn>2</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">T_{0}=\\frac{T}{2}</annotation></semantics></math> , where <math alttext=\"T\" display=\"inline\" intent=\":literal\"><semantics><mi>T</mi><annotation encoding=\"application/x-tex\">T</annotation></semantics></math> is the vibration period, the vibration component <math alttext=\"y_{2}(t-T/2)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{2}(t-T/2)</annotation></semantics></math> will be in exact counter-phase with <math alttext=\"y_{2}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{2}(t)</annotation></semantics></math> , due to the symmetric nature of the oscillations. Considering the damping effect, which reduces the amplitude of <math alttext=\"y_{2}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{2}(t)</annotation></semantics></math> over time, we can express this as",
+    "translation": [
+      "显示系统时间变化性能。 重要的是，对于振动，如果我们选择<math alttext=\"T_{0}=\\frac{T}{2}\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>T</mi><mn>0</mn></msub><mo>=</mo><mfrac><mi>T</mi><mn>2</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">T_{0}=\\frac{T}{2}</annotation></semantics></math>,其中<math alttext=\"T\" display=\"inline\" intent=\":literal\"><semantics><mi>T</mi><annotation encoding=\"application/x-tex\">T</annotation></semantics></math>是振动期，由于振动的对称性，振动部分<math alttext=\"y_{2}(t-T/2)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{2}(t-T/2)</annotation></semantics></math>将与<math alttext=\"y_{2}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{2}(t)</annotation></semantics></math>处于精确的反相。 考虑到逐渐减少<math alttext=\"y_{2}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{2}(t)</annotation></semantics></math>振幅的拦坝效应，我们可以将这一点表述为:"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "equation-027",
+    "section": "IV-A Control Scheme",
+    "type": "equation",
+    "source_ids": [
+      "S4.E3"
+    ],
+    "translation_ids": [
+      "zh-027"
+    ],
+    "latex": [
+      "-k_{0}\\cdot y_{2}(t-T/2)=y_{2}(t),"
+    ],
+    "notes": "公式采用原文结构化 Presentation MathML。原文提供 LaTeX 时亦单独保留。",
+    "source": "<div class=\"eq-row\"><math alttext=\"-k_{0}\\cdot y_{2}(t-T/2)=y_{2}(t),\" display=\"block\" intent=\":literal\"><semantics><mrow><mo>−</mo><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><msub><mi>y</mi><mn>2</mn></msub><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo>−</mo><mi>T</mi><mo>/</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow><mo>=</mo><msub><mi>y</mi><mn>2</mn></msub><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow><mo>,</mo></mrow><annotation encoding=\"application/x-tex\">-k_{0}\\cdot y_{2}(t-T/2)=y_{2}(t),</annotation></semantics></math><span class=\"eq-number\">(3)</span></div>",
+    "translation": [
+      "<div class=\"eq-row\"><math alttext=\"-k_{0}\\cdot y_{2}(t-T/2)=y_{2}(t),\" display=\"block\" intent=\":literal\"><semantics><mrow><mo>−</mo><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><msub><mi>y</mi><mn>2</mn></msub><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo>−</mo><mi>T</mi><mo>/</mo><mn>2</mn><mo stretchy=\"false\">)</mo></mrow><mo>=</mo><msub><mi>y</mi><mn>2</mn></msub><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow><mo>,</mo></mrow><annotation encoding=\"application/x-tex\">-k_{0}\\cdot y_{2}(t-T/2)=y_{2}(t),</annotation></semantics></math><span class=\"eq-number\">(3)</span></div>"
+    ]
+  },
+  {
+    "id": "paragraph-028",
+    "section": "IV-A Control Scheme",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS1.p1.4"
+    ],
+    "translation_ids": [
+      "zh-028"
+    ],
+    "source": "where <math alttext=\"k_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">k_{0}</annotation></semantics></math> is the damping factor representing the reduction in vibration magnitude over a time interval of <math alttext=\"T/2\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">T/2</annotation></semantics></math> . In weakly damped systems, this reduction is typically small, so <math alttext=\"k_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">k_{0}</annotation></semantics></math> is approximately equal to 1. Thus, we can conclude that",
+    "translation": [
+      "其中<math alttext=\"k_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">k_{0}</annotation></semantics></math>是震级因子，表示震级在<math alttext=\"T/2\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">T/2</annotation></semantics></math>的时间间隔内减小。 在弱坝系中，这种减速一般很小，因此<math alttext=\"k_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">k_{0}</annotation></semantics></math>大约等于1. 因此，我们可以得出结论:"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "equation-029",
+    "section": "IV-A Control Scheme",
+    "type": "equation",
+    "source_ids": [
+      "S4.EGx1"
+    ],
+    "translation_ids": [
+      "zh-029"
+    ],
+    "latex": [
+      "\\displaystyle k_{0}\\cdot y(t-T/2)+y(t)",
+      "\\displaystyle=",
+      "\\displaystyle k_{0}\\cdot(y_{1}(t-T/2)+y_{2}(t-T/2))+(y_{1}(t)+y_{2}(t))",
+      "\\displaystyle=",
+      "\\displaystyle k_{0}\\cdot y_{1}(t-T/2)+y_{1}(t)+(k_{0}\\cdot y_{2}(t-T/2)+y_{2}(t))",
+      "\\displaystyle=",
+      "\\displaystyle k_{0}\\cdot y_{1}(t-T/2)+y_{1}(t)."
+    ],
+    "notes": "公式采用原文结构化 Presentation MathML。原文提供 LaTeX 时亦单独保留。",
+    "source": "<div class=\"eq-row\"><math alttext=\"\\displaystyle k_{0}\\cdot y(t-T/2)+y(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">\\displaystyle k_{0}\\cdot y(t-T/2)+y(t)</annotation></semantics></math><span class=\"eq-number\">(4)</span></div><div class=\"eq-row\"><math alttext=\"\\displaystyle=\" display=\"inline\" intent=\":literal\"><semantics><mo>=</mo><annotation encoding=\"application/x-tex\">\\displaystyle=</annotation></semantics></math><math alttext=\"\\displaystyle k_{0}\\cdot(y_{1}(t-T/2)+y_{2}(t-T/2))+(y_{1}(t)+y_{2}(t))\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\displaystyle k_{0}\\cdot(y_{1}(t-T/2)+y_{2}(t-T/2))+(y_{1}(t)+y_{2}(t))</annotation></semantics></math><span class=\"eq-number\"></span></div><div class=\"eq-row\"><math alttext=\"\\displaystyle=\" display=\"inline\" intent=\":literal\"><semantics><mo>=</mo><annotation encoding=\"application/x-tex\">\\displaystyle=</annotation></semantics></math><math alttext=\"\\displaystyle k_{0}\\cdot y_{1}(t-T/2)+y_{1}(t)+(k_{0}\\cdot y_{2}(t-T/2)+y_{2}(t))\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><msub><mi>y</mi><mn>2</mn></msub></mrow><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\displaystyle k_{0}\\cdot y_{1}(t-T/2)+y_{1}(t)+(k_{0}\\cdot y_{2}(t-T/2)+y_{2}(t))</annotation></semantics></math><span class=\"eq-number\"></span></div><div class=\"eq-row\"><math alttext=\"\\displaystyle=\" display=\"inline\" intent=\":literal\"><semantics><mo>=</mo><annotation encoding=\"application/x-tex\">\\displaystyle=</annotation></semantics></math><math alttext=\"\\displaystyle k_{0}\\cdot y_{1}(t-T/2)+y_{1}(t).\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo lspace=\"0em\">.</mo></mrow><annotation encoding=\"application/x-tex\">\\displaystyle k_{0}\\cdot y_{1}(t-T/2)+y_{1}(t).</annotation></semantics></math><span class=\"eq-number\"></span></div>",
+    "translation": [
+      "<div class=\"eq-row\"><math alttext=\"\\displaystyle k_{0}\\cdot y(t-T/2)+y(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">\\displaystyle k_{0}\\cdot y(t-T/2)+y(t)</annotation></semantics></math><span class=\"eq-number\">(4)</span></div><div class=\"eq-row\"><math alttext=\"\\displaystyle=\" display=\"inline\" intent=\":literal\"><semantics><mo>=</mo><annotation encoding=\"application/x-tex\">\\displaystyle=</annotation></semantics></math><math alttext=\"\\displaystyle k_{0}\\cdot(y_{1}(t-T/2)+y_{2}(t-T/2))+(y_{1}(t)+y_{2}(t))\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\displaystyle k_{0}\\cdot(y_{1}(t-T/2)+y_{2}(t-T/2))+(y_{1}(t)+y_{2}(t))</annotation></semantics></math><span class=\"eq-number\"></span></div><div class=\"eq-row\"><math alttext=\"\\displaystyle=\" display=\"inline\" intent=\":literal\"><semantics><mo>=</mo><annotation encoding=\"application/x-tex\">\\displaystyle=</annotation></semantics></math><math alttext=\"\\displaystyle k_{0}\\cdot y_{1}(t-T/2)+y_{1}(t)+(k_{0}\\cdot y_{2}(t-T/2)+y_{2}(t))\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><msub><mi>y</mi><mn>2</mn></msub></mrow><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>2</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">\\displaystyle k_{0}\\cdot y_{1}(t-T/2)+y_{1}(t)+(k_{0}\\cdot y_{2}(t-T/2)+y_{2}(t))</annotation></semantics></math><span class=\"eq-number\"></span></div><div class=\"eq-row\"><math alttext=\"\\displaystyle=\" display=\"inline\" intent=\":literal\"><semantics><mo>=</mo><annotation encoding=\"application/x-tex\">\\displaystyle=</annotation></semantics></math><math alttext=\"\\displaystyle k_{0}\\cdot y_{1}(t-T/2)+y_{1}(t).\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>+</mo><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo lspace=\"0em\">.</mo></mrow><annotation encoding=\"application/x-tex\">\\displaystyle k_{0}\\cdot y_{1}(t-T/2)+y_{1}(t).</annotation></semantics></math><span class=\"eq-number\"></span></div>"
+    ]
+  },
+  {
+    "id": "paragraph-030",
+    "section": "IV-A Control Scheme",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS1.p1.5"
+    ],
+    "translation_ids": [
+      "zh-030"
+    ],
+    "source": "Given that the system is linear near the operational point of the flexible structure, <math alttext=\"k_{0}\\cdot y(t-T/2)+y(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">k_{0}\\cdot y(t-T/2)+y(t)</annotation></semantics></math> corresponds to the response to the input signal",
+    "translation": [
+      "鉴于系统在弹性结构的操作点附近是线性的，<math alttext=\"k_{0}\\cdot y(t-T/2)+y(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mi>y</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">k_{0}\\cdot y(t-T/2)+y(t)</annotation></semantics></math>与输入信号的响应相对应。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "equation-031",
+    "section": "IV-A Control Scheme",
+    "type": "equation",
+    "source_ids": [
+      "S4.E5"
+    ],
+    "translation_ids": [
+      "zh-031"
+    ],
+    "latex": [
+      "k_{0}\\cdot u(t-T/2)+u(t)."
+    ],
+    "notes": "公式采用原文结构化 Presentation MathML。原文提供 LaTeX 时亦单独保留。",
+    "source": "<div class=\"eq-row\"><math alttext=\"k_{0}\\cdot u(t-T/2)+u(t).\" display=\"block\" intent=\":literal\"><semantics><mrow><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo lspace=\"0em\">.</mo></mrow><annotation encoding=\"application/x-tex\">k_{0}\\cdot u(t-T/2)+u(t).</annotation></semantics></math><span class=\"eq-number\">(5)</span></div>",
+    "translation": [
+      "<div class=\"eq-row\"><math alttext=\"k_{0}\\cdot u(t-T/2)+u(t).\" display=\"block\" intent=\":literal\"><semantics><mrow><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo lspace=\"0em\">.</mo></mrow><annotation encoding=\"application/x-tex\">k_{0}\\cdot u(t-T/2)+u(t).</annotation></semantics></math><span class=\"eq-number\">(5)</span></div>"
+    ]
+  },
+  {
+    "id": "paragraph-032",
+    "section": "IV-A Control Scheme",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS1.p1.6"
+    ],
+    "translation_ids": [
+      "zh-032"
+    ],
+    "source": "If the desired robot movement <math alttext=\"y_{1}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{1}(t)</annotation></semantics></math> is significantly slower than the vibration, we can reasonably assume that <math alttext=\"y_{1}(t-T/2)\\approx y_{1}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>≈</mo><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">y_{1}(t-T/2)\\approx y_{1}(t)</annotation></semantics></math> . This leads to the result that the input <math alttext=\"k_{0}\\cdot u(t-T/2)+u(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">k_{0}\\cdot u(t-T/2)+u(t)</annotation></semantics></math> produces a response of <math alttext=\"(k_{0}+1)\\cdot y_{1}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><mrow><mo stretchy=\"false\">(</mo><mrow><msub><mi>k</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn></mrow><mo rspace=\"0.055em\" stretchy=\"false\">)</mo></mrow><mo rspace=\"0.222em\">⋅</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">(k_{0}+1)\\cdot y_{1}(t)</annotation></semantics></math> . To achieve a pure, vibration-free response, we can apply the following shaped input <math alttext=\"v(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>v</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">v(t)</annotation></semantics></math> :",
+    "translation": [
+      "如果想要的机器人运动<math alttext=\"y_{1}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">y_{1}(t)</annotation></semantics></math>比振动明显慢很多，那么我们可以合理地假设<math alttext=\"y_{1}(t-T/2)\\approx y_{1}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow><mo>≈</mo><mrow><msub><mi>y</mi><mn>1</mn></msub><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">y_{1}(t-T/2)\\approx y_{1}(t)</annotation></semantics></math>. 这导致了输入<math alttext=\"k_{0}\\cdot u(t-T/2)+u(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><msub><mi>k</mi><mn>0</mn></msub><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">k_{0}\\cdot u(t-T/2)+u(t)</annotation></semantics></math>产生<math alttext=\"(k_{0}+1)\\cdot y_{1}(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mrow><mrow><mo stretchy=\"false\">(</mo><mrow><msub><mi>k</mi><mn>0</mn></msub><mo>+</mo><mn>1</mn></mrow><mo rspace=\"0.055em\" stretchy=\"false\">)</mo></mrow><mo rspace=\"0.222em\">⋅</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><mo lspace=\"0em\" rspace=\"0em\">​</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">(k_{0}+1)\\cdot y_{1}(t)</annotation></semantics></math>的响应的结果。 为了实现纯无振动反应，我们可以应用以下形状输入<math alttext=\"v(t)\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>v</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><annotation encoding=\"application/x-tex\">v(t)</annotation></semantics></math> :"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "equation-033",
+    "section": "IV-A Control Scheme",
+    "type": "equation",
+    "source_ids": [
+      "S4.E6"
+    ],
+    "translation_ids": [
+      "zh-033"
+    ],
+    "latex": [
+      "v(t)=\\frac{k_{0}}{1+k_{0}}\\cdot u(t-T/2)+\\frac{1}{1+k_{0}}\\cdot u(t)."
+    ],
+    "notes": "公式采用原文结构化 Presentation MathML。原文提供 LaTeX 时亦单独保留。",
+    "source": "<div class=\"eq-row\"><math alttext=\"v(t)=\\frac{k_{0}}{1+k_{0}}\\cdot u(t-T/2)+\\frac{1}{1+k_{0}}\\cdot u(t).\" display=\"block\" intent=\":literal\"><semantics><mrow><mrow><mrow><mi>v</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><mfrac><msub><mi>k</mi><mn>0</mn></msub><mrow><mn>1</mn><mo>+</mo><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></mrow></mrow><mo lspace=\"0em\">.</mo></mrow><annotation encoding=\"application/x-tex\">v(t)=\\frac{k_{0}}{1+k_{0}}\\cdot u(t-T/2)+\\frac{1}{1+k_{0}}\\cdot u(t).</annotation></semantics></math><span class=\"eq-number\">(6)</span></div>",
+    "translation": [
+      "<div class=\"eq-row\"><math alttext=\"v(t)=\\frac{k_{0}}{1+k_{0}}\\cdot u(t-T/2)+\\frac{1}{1+k_{0}}\\cdot u(t).\" display=\"block\" intent=\":literal\"><semantics><mrow><mrow><mrow><mi>v</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow><mo>=</mo><mrow><mrow><mfrac><msub><mi>k</mi><mn>0</mn></msub><mrow><mn>1</mn><mo>+</mo><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mrow><mi>t</mi><mo>−</mo><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow></mrow><mo stretchy=\"false\">)</mo></mrow></mrow></mrow><mo>+</mo><mrow><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac><mo lspace=\"0.222em\" rspace=\"0.222em\">⋅</mo><mrow><mi>u</mi><mo>⁡</mo><mrow><mo stretchy=\"false\">(</mo><mi>t</mi><mo stretchy=\"false\">)</mo></mrow></mrow></mrow></mrow></mrow><mo lspace=\"0em\">.</mo></mrow><annotation encoding=\"application/x-tex\">v(t)=\\frac{k_{0}}{1+k_{0}}\\cdot u(t-T/2)+\\frac{1}{1+k_{0}}\\cdot u(t).</annotation></semantics></math><span class=\"eq-number\">(6)</span></div>"
+    ]
+  },
+  {
+    "id": "paragraph-034",
+    "section": "IV-A Control Scheme",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS1.p2.1"
+    ],
+    "translation_ids": [
+      "zh-034"
+    ],
+    "source": "This input shaping can be easily implemented using the block diagram shown in Figure. 2.",
+    "translation": [
+      "图 2 给出了实现该输入整形器的框图。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-035",
+    "section": "IV-A Control Scheme",
+    "type": "caption",
+    "source_ids": [
+      "dom-035"
+    ],
+    "translation_ids": [
+      "zh-035"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-02-1.png\" loading=\"lazy\" alt=\"图 2\">",
+    "source": "Fig. 2: The implementation block diagram of the input shaper with <math alttext=\"k_{1}=\\frac{k_{0}}{1+k_{0}}\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mfrac><msub><mi>k</mi><mn>0</mn></msub><mrow><mn>1</mn><mo>+</mo><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">k_{1}=\\frac{k_{0}}{1+k_{0}}</annotation></semantics></math> , <math alttext=\"k_{2}=\\frac{1}{1+k_{0}}\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">k_{2}=\\frac{1}{1+k_{0}}</annotation></semantics></math> and time delay for the half time of the vibration period.",
+    "translation": [
+      "图2:装有<math alttext=\"k_{1}=\\frac{k_{0}}{1+k_{0}}\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mfrac><msub><mi>k</mi><mn>0</mn></msub><mrow><mn>1</mn><mo>+</mo><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">k_{1}=\\frac{k_{0}}{1+k_{0}}</annotation></semantics></math>,<math alttext=\"k_{2}=\\frac{1}{1+k_{0}}\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">k_{2}=\\frac{1}{1+k_{0}}</annotation></semantics></math>的输入整形器的执行区块图，以及震动期一半时间的延迟时间。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-036",
+    "section": "IV-A Control Scheme",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS1.p3.1"
+    ],
+    "translation_ids": [
+      "zh-036"
+    ],
+    "source": "When the input shaper has been parameterized to reduce the frequency at <math alttext=\"1.7\" display=\"inline\" intent=\":literal\"><semantics><mn>1.7</mn><annotation encoding=\"application/x-tex\">1.7</annotation></semantics></math> Hz by setting the delay as the half period of the corresponding frequency, the frequency response of an input shaper is as shown in Figure 3. There is a clear suppression at that specific frequency.",
+    "translation": [
+      "当输入整形器被参数化，通过将延迟设定为相应频率的半段来降低频率<math alttext=\"1.7\" display=\"inline\" intent=\":literal\"><semantics><mn>1.7</mn><annotation encoding=\"application/x-tex\">1.7</annotation></semantics></math>Hz时，输入整形器的频率响应如图3所示。 在这个特定频率上有明显的抑制作用。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-037",
+    "section": "IV-A Control Scheme",
+    "type": "caption",
+    "source_ids": [
+      "dom-037"
+    ],
+    "translation_ids": [
+      "zh-037"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-03-1.jpg\" loading=\"lazy\" alt=\"图 3\">",
+    "source": "Fig. 3: A Bode diagram shows there to be a clear suppression at <math alttext=\"1.7\" display=\"inline\" intent=\":literal\"><semantics><mn>1.7</mn><annotation encoding=\"application/x-tex\">1.7</annotation></semantics></math> Hz.",
+    "translation": [
+      "图 3. 波特图显示在 1.7 Hz 处存在明显衰减。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-038",
+    "section": "IV-A Control Scheme",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS1.p4.1"
+    ],
+    "translation_ids": [
+      "zh-038"
+    ],
+    "source": "The input shaper also reduces the frequencies at the other harmonics of the first frequency (Figure 4), but as the purpose of the input shaper in this use case is to only lower vibrations and not amplify any, the other harmonics do not cause any issue.",
+    "translation": [
+      "整形器在与目标频率相关的其他谐波处也会产生衰减（图 4）。本应用只需降低振动，且整形器不会在这些谐波处放大振动，因此这些衰减不构成问题。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-039",
+    "section": "IV-A Control Scheme",
+    "type": "caption",
+    "source_ids": [
+      "dom-039"
+    ],
+    "translation_ids": [
+      "zh-039"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-04-1.png\" loading=\"lazy\" alt=\"图 4\">",
+    "source": "Fig. 4: A Bode diagram of a wide range of frequencies showing the harmonics of the input shaper’s frequency response.",
+    "translation": [
+      "图 4. 较宽频率范围内的波特图，显示输入整形器频率响应中的谐波结构。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "heading-040",
+    "section": "IV-B Parameter tuning",
+    "type": "heading",
+    "source_ids": [
+      "dom-040"
+    ],
+    "translation_ids": [
+      "zh-040"
+    ],
+    "source": "IV-B Parameter tuning",
+    "translation": [
+      "IV-B. 参数调节"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-041",
+    "section": "IV-B Parameter tuning",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS2.p1.1"
+    ],
+    "translation_ids": [
+      "zh-041"
+    ],
+    "source": "For vibrational dampening, the parameters of the input shaper, <math alttext=\"T_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">T_{0}</annotation></semantics></math> and <math alttext=\"k_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">k_{0}</annotation></semantics></math> , are chosen to match the natural vibrational frequencies and the damping factor of the system. A data-driven approach of measuring the frequency response of the system at a few key positions can be used to compute the parameters from the measurements. With the information gathered from a few positions within the workspace, the rest can be interpolated. The most important parameters to discover are the frequencies of the different modes of vibrations. The acceleration measurements of the vibrations after the actuated motion are fed through a discrete Fourier transform to get the frequency spectrum of the accelerations. The frequencies change gradually as the robot arm moves and its center of mass moves with it.",
+    "translation": [
+      "为震动减震，选择输入整形器的参数<math alttext=\"T_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">T_{0}</annotation></semantics></math>和<math alttext=\"k_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">k_{0}</annotation></semantics></math>,以便与系统的固有振动频率和起坝系数相匹配。 可用数据驱动的方法在几个关键位置测量系统的频率响应，从测量中计算出参数。 利用从工作空间内几个职位收集到的信息，其余部分可以内插。 需要发现的最重要参数是不同振动模式的频率。 振动运动后振动的加速测量通过离散的傅里叶变换得到，以获得加速度的频谱。 频率随着机器人手臂的移动及其质量中心随其移动而逐渐变化。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-042",
+    "section": "IV-B Parameter tuning",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS2.p2.1"
+    ],
+    "translation_ids": [
+      "zh-042"
+    ],
+    "source": "A proposed sequence for choosing the parameters of the input shaper is as follows:",
+    "translation": [
+      "可按下列顺序确定输入整形器的参数。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-043",
+    "section": "IV-B Parameter tuning",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.I1.i1.p1.1"
+    ],
+    "translation_ids": [
+      "zh-043"
+    ],
+    "source": "Choose key positions within the expected areas of the robot’s operation.",
+    "translation": [
+      "1. 在机器人的预期工作范围内选取关键位置。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-044",
+    "section": "IV-B Parameter tuning",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.I1.i2.p1.1"
+    ],
+    "translation_ids": [
+      "zh-044"
+    ],
+    "source": "Gather acceleration data after moving to the chosen positions to measure the residual vibrations.",
+    "translation": [
+      "2. 让机器人运动至这些位置，记录停下后的加速度以测量残余振动。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-045",
+    "section": "IV-B Parameter tuning",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.I1.i3.p1.1"
+    ],
+    "translation_ids": [
+      "zh-045"
+    ],
+    "source": "Run a Fourier transformation to the measurements to get a frequency spectrum.",
+    "translation": [
+      "3. 对测量数据进行傅里叶变换，获得频谱。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-046",
+    "section": "IV-B Parameter tuning",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.I1.i4.p1.1"
+    ],
+    "translation_ids": [
+      "zh-046"
+    ],
+    "source": "Extract the peak frequencies from the spectrum as seen in Figure 6. The current method requires manual effort to extract the peaks, but an automated way is easily achievable.",
+    "translation": [
+      "4. 提取频谱峰值所在的频率（图 6）。当前需要人工提取，后续可实现自动化。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-047",
+    "section": "IV-B Parameter tuning",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.I1.i5.p1.1"
+    ],
+    "translation_ids": [
+      "zh-047"
+    ],
+    "source": "Correlate the frequencies to the positions to create a mapping as seen in Figure 8.",
+    "translation": [
+      "5. 将频率与相应位置关联，建立映射（图 8）。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-048",
+    "section": "IV-B Parameter tuning",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.I1.i6.p1.1"
+    ],
+    "translation_ids": [
+      "zh-048"
+    ],
+    "source": "Interpolate the frequencies to update the parameters of the input shapers when moving to a position within the map. The end position of the motion is used during the interpolation.",
+    "translation": [
+      "6. 当机器人需移动至映射范围内的新位置时，对运动终点的频率插值，并据此更新整形参数。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-049",
+    "section": "IV-B Parameter tuning",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS2.p3.1"
+    ],
+    "translation_ids": [
+      "zh-049"
+    ],
+    "source": "The two main parameters of an input shaper are the time delay <math alttext=\"T_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">T_{0}</annotation></semantics></math> mentioned in Equation 2, and the damping factor <math alttext=\"k_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">k_{0}</annotation></semantics></math> mentioned in Equation 3. <math alttext=\"T_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">T_{0}</annotation></semantics></math> is also referred as <math alttext=\"T/2\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">T/2</annotation></semantics></math> . By choosing these parameters correctly, in theory, the vibrations will be canceled entirely. In practice, finding the exact value is very difficult, as the system response is dependent on many outside factors, such as delays in the control system. Getting the values of the parameters close enough will still cause a great, but not total reduction, in vibrations. Using linear interpolation, the parameters can be computed at a reasonable accuracy even when the motion is going in a position between the previously chosen key positions. Extrapolating the parameters should also be possible as the mapping in Figures 8 and 9 show the change to seem at least locally linearizable.",
+    "translation": [
+      "输入整形器的两个主要参数是方程式2中提及的时滞<math alttext=\"T_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">T_{0}</annotation></semantics></math>和方程式3中提及的加坝因子<math alttext=\"k_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">k_{0}</annotation></semantics></math>. <math alttext=\"T_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>T</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">T_{0}</annotation></semantics></math>又称<math alttext=\"T/2\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">T/2</annotation></semantics></math>. 通过正确选择这些参数，理论上，振动将被完全取消。 在实践中，很难找到确切的值，因为系统的反应取决于许多外部因素，如控制系统的延迟。 使参数的值足够接近，仍会导致振动的巨大，但不是总的减少。 使用线性插值，即使运动处于先前选定的关键位置之间的位置，也可以以合理的准确性计算参数。 由于图8和图9中的绘图显示，这种变化至少似乎是可以局部线性的，因此也可以对参数进行外推。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-050",
+    "section": "IV-B Parameter tuning",
+    "type": "paragraph",
+    "source_ids": [
+      "S4.SS2.p4.1"
+    ],
+    "translation_ids": [
+      "zh-050"
+    ],
+    "source": "The chosen parameters are put into Equation 6, which is also shown as a block diagram in Figure 2. In a weakly damped system such as the one presented, <math alttext=\"k_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">k_{0}</annotation></semantics></math> can be assumed to be 1. <math alttext=\"T/2\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">T/2</annotation></semantics></math> is the half period of the natural frequency. The input signal of the motion is fed through the equation, and the output of that is sent to the servos. The resulting motion suppresses the residual vibrations. The input signal can be a velocity command or a position command. The actual speed of the motion does not matter. Any time a new motion is to be done, step 6 of the previous sequence is performed again.",
+    "translation": [
+      "所选参数被放入方程式6中，该方程式在图2中也显示为块图。 在一个薄弱的系统，如所呈现的系统，<math alttext=\"k_{0}\" display=\"inline\" intent=\":literal\"><semantics><msub><mi>k</mi><mn>0</mn></msub><annotation encoding=\"application/x-tex\">k_{0}</annotation></semantics></math>可以被假定为1. <math alttext=\"T/2\" display=\"inline\" intent=\":literal\"><semantics><mrow><mi>T</mi><mo>/</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">T/2</annotation></semantics></math>是固有频率的半衰期。 运动的输入信号通过方程反馈，其输出被发送到伺服器。 由此产生的运动抑制了残余振动。 输入信号可以是速度指令或位置指令。 运动的实际速度并不重要。 无论何时要进行新的运动，前一个顺序的第6步都会再次进行。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "heading-051",
+    "section": "V Implementation and Results",
+    "type": "heading",
+    "source_ids": [
+      "dom-051"
+    ],
+    "translation_ids": [
+      "zh-051"
+    ],
+    "source": "V Implementation and Results",
+    "translation": [
+      "V. 实现与结果"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-052",
+    "section": "V Implementation and Results",
+    "type": "paragraph",
+    "source_ids": [
+      "S5.p1.1"
+    ],
+    "translation_ids": [
+      "zh-052"
+    ],
+    "source": "Measurements for finding the natural frequency are done using a simple and cheap MPU6050 Inertial Measurement Unit (IMU) to measure the acceleration of the tip of the robot arm (Figure 5). The IMU does not need to be perfectly accurate as the measurements are transformed into the frequency domain, where the change in acceleration is important rather than the absolute value. To simplify measurements to ignore gravity, we positioned the robot arm and the IMU so that the measurements of the acceleration are done in the horizontal plane. This is to isolate the acceleration measurements to a specific axis of the IMU and so eliminate the contamination of unrelated vibrations in the measurements. An NDI Vega XT laser tracker was used to measure the position of the tip for verification of the technique. The measurements are done during and after the motion to show the residual vibrations.",
+    "translation": [
+      "利用成本较低的 MPU6050 惯性测量单元（IMU）测量机械臂末端加速度，辨识固有频率（图 5）。频域分析关注加速度的变化，因而不要求绝对测量值非常精确。实验将机械臂及 IMU 布置为在水平面测量，以减小重力影响并隔离特定测量轴，避免其他振动混入。另用 NDI Vega XT 激光跟踪仪测量末端位置，在运动中及运动结束后采集数据以验证抑振效果。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-053",
+    "section": "V Implementation and Results",
+    "type": "caption",
+    "source_ids": [
+      "dom-053"
+    ],
+    "translation_ids": [
+      "zh-053"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-05-1.png\" loading=\"lazy\" alt=\"图 5\">",
+    "source": "Fig. 5: The experimental setup. The orange box at the tip of the robot arm is the IMU, and at the top right of the image is the laser tracker. Underneath the IMU is a laser reflector, which is followed by the tracker.",
+    "translation": [
+      "图 5. 实验装置。机械臂末端的橙色盒子是 IMU，右上方是激光跟踪仪。跟踪仪跟踪 IMU 下方的激光反射器。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-054",
+    "section": "V Implementation and Results",
+    "type": "paragraph",
+    "source_ids": [
+      "S5.p2.1"
+    ],
+    "translation_ids": [
+      "zh-054"
+    ],
+    "source": "The experimental setup is as follows: the robot arm is set to receive joint position commands for two different joints. First, the joint positions are sent to both joints without any modification as a step signal. The natural frequencies are calculated from the residual (motion after command ends) acceleration data in different positions and a map is created of the frequencies related to the positions where it was measured. Second, a position is chosen and the frequencies are interpolated from the frequency response map. This frequency is used as a parameter for the input shaper and the joint position step signal is fed through the input shaper. The vibrations are observed in this scenario and compared to a situation in the same position without the input shaper.",
+    "translation": [
+      "实验向两个关节发送关节位置指令。首先发送未经整形的阶跃指令，从各位置在指令结束后的加速度数据中计算固有频率，建立频率与关节位置的映射。随后选定一个目标位置，从映射插值得到其频率，用它设置整形器，对关节位置阶跃信号整形。测量该情形下的振动，并与同一位置未经整形的结果比较。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-055",
+    "section": "V Implementation and Results",
+    "type": "paragraph",
+    "source_ids": [
+      "S5.p3.1"
+    ],
+    "translation_ids": [
+      "zh-055"
+    ],
+    "source": "Based on the experiments, there are two clearly distinct modes of vibration of the structure (Figure 6). The lowest frequency mode of vibration is the robot arm vibrating from the base and the second mode is the last link, which is made from a different material, vibrating from the last joint.",
+    "translation": [
+      "实验中观察到两个清晰的振动模态（图 6）。最低频模态是机械臂从基座起振。第二个模态是由不同材料制成的末段连杆从最后一个关节起振。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-056",
+    "section": "V Implementation and Results",
+    "type": "caption",
+    "source_ids": [
+      "dom-056"
+    ],
+    "translation_ids": [
+      "zh-056"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-06-1.png\" loading=\"lazy\" alt=\"图 6\">",
+    "source": "Fig. 6: Two modes of vibration from the frequency spectrum. The first mode is 1.9 Hz and the second is 3.8 Hz. The position of the first joint is at 45° and the second at 60°.",
+    "translation": [
+      "图 6. 频谱中的两个振动模态，一阶频率为 1.9 Hz，二阶为 3.8 Hz。第一、第二关节分别位于 45° 和 60°。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-057",
+    "section": "V Implementation and Results",
+    "type": "paragraph",
+    "source_ids": [
+      "S5.p4.1"
+    ],
+    "translation_ids": [
+      "zh-057"
+    ],
+    "source": "Measuring the frequencies of the two modes of vibration over a range of both joints’ positions, from 0 degrees to 90 degrees with two other points in between for a total of 16 points, results in a map of frequencies for the two modes of vibration (figures 8 and 9). As the robot arm is in different positions, the center of mass and the shape of the arm changes, which results in different frequencies of the modes of vibration. The frequency map can then be used to interpolate the frequencies in between the measured positions. In the maps, there are three positions marked. These refer to the end position of a motion where the frequency is measured. The joint values at position A are 45° and 45°, at position B they are 15° and 15°, finally at position C they are 75° and 60°. The positions are visualized in Figure 7.",
+    "translation": [
+      "两个关节各在 0° 到 90° 内取四个位置，共组成 16 个测量点，得到两阶模态的频率映射（图 8、9）。机械臂姿态变化时，质心及形状随之改变，导致振动模态频率变化。可以在已有测点之间对频率插值。图中 A、B、C 是用来测量频率的运动终点，两关节角分别为 A（45°，45°）、B（15°，15°）和 C（75°，60°），姿态见图 7。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-058",
+    "section": "V Implementation and Results",
+    "type": "caption",
+    "source_ids": [
+      "dom-058"
+    ],
+    "translation_ids": [
+      "zh-058"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-07-1.png\" loading=\"lazy\" alt=\"图 7\"><img src=\"assets/figures/fig-07-2.png\" loading=\"lazy\" alt=\"图 7\"><img src=\"assets/figures/fig-07-3.png\" loading=\"lazy\" alt=\"图 7\">",
+    "source": "(a) / (b) / (c) / Fig. 7: Reference images of the named poses of the robot arm; a) position A joint values are 45∘ and 45∘; b) position B joint values are 15∘ and 15∘; c) position C joint values are 75∘ and 60∘.",
+    "translation": [
+      "图 7. 机械臂测试姿态。（a）A 点两关节角为 45° 和 45°。（b）B 点为 15° 和 15°。（c）C 点为 75° 和 60°。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-059",
+    "section": "V Implementation and Results",
+    "type": "caption",
+    "source_ids": [
+      "dom-059"
+    ],
+    "translation_ids": [
+      "zh-059"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-08-1.png\" loading=\"lazy\" alt=\"图 8\">",
+    "source": "Fig. 8: The frequency of the first mode of vibrations versus the joint positions. Positions A, B, and C are marked on the map with pose references.",
+    "translation": [
+      "图 8. 一阶振动模态频率随关节位置的变化，图中标出了 A、B、C 三个姿态。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-060",
+    "section": "V Implementation and Results",
+    "type": "caption",
+    "source_ids": [
+      "dom-060"
+    ],
+    "translation_ids": [
+      "zh-060"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-09-1.png\" loading=\"lazy\" alt=\"图 9\">",
+    "source": "Fig. 9: The frequency of the second mode of vibrations versus the joint positions. Joint 2 values are reversed compared to Figure 8 for visualization purposes. Positions A, B, and C are marked on the map with pose references.",
+    "translation": [
+      "图 9. 二阶振动模态频率随关节位置的变化。为便于观察，关节 2 的数值方向与图 8 相反。图中标出了 A、B、C 三个姿态。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-061",
+    "section": "V Implementation and Results",
+    "type": "paragraph",
+    "source_ids": [
+      "S5.p5.1"
+    ],
+    "translation_ids": [
+      "zh-061"
+    ],
+    "source": "As there are two distinct modes of vibration, it follows that reducing both is necessary. By chaining two input shapers together, where the output of the first is fed as input into the second, both frequency peaks can be targeted. The trade-off in using multiple input shapers in this way is that the delay of the signal keeps increasing.",
+    "translation": [
+      "两阶明显振动都需要抑制。将两个输入整形器串联，使第一个整形器的输出作为第二个的输入，就可以分别针对两个频谱峰。串联的代价是信号延迟增加。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-062",
+    "section": "V Implementation and Results",
+    "type": "paragraph",
+    "source_ids": [
+      "S5.p6.1"
+    ],
+    "translation_ids": [
+      "zh-062"
+    ],
+    "source": "The input shaper reduces the amplitude of the vibrations in the chosen frequencies and the corresponding reduction of the peaks is shown in the frequency spectrum as seen in Figure 10. There are still some residual vibrations left mostly in the higher frequency mode, but the reduction is still significant. Experiments show that the reduction can be up to 97% as seen in Table I.",
+    "translation": [
+      "图 10 显示了目标频率处的振幅及频谱峰值减小。高频模态仍有一些残余振动，但减小幅度明显。表 I 中最佳幅值降幅约为 97%。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-063",
+    "section": "V Implementation and Results",
+    "type": "caption",
+    "source_ids": [
+      "dom-063"
+    ],
+    "translation_ids": [
+      "zh-063"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-10-1.png\" loading=\"lazy\" alt=\"图 10\">",
+    "source": "Fig. 10: The change in frequency response with and without the input shaper. The robot arm performs a motion, where both joints go from 0° to 45° (position A).",
+    "translation": [
+      "图 10. 使用和不使用输入整形器时的频谱对比。两个关节均从 0° 移到 45°，即 A 点。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-064",
+    "section": "V Implementation and Results",
+    "type": "paragraph",
+    "source_ids": [
+      "S5.p7.1"
+    ],
+    "translation_ids": [
+      "zh-064"
+    ],
+    "source": "The amplitude of the vibrations measured by the laser tracker at position A is seen in Figure 11 with a comparison of the measurements using an input shaper and not using one.",
+    "translation": [
+      "图 11 对比了 A 点使用和不使用输入整形器时激光跟踪仪测得的振幅。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "caption-065",
+    "section": "V Implementation and Results",
+    "type": "caption",
+    "source_ids": [
+      "dom-065"
+    ],
+    "translation_ids": [
+      "zh-065"
+    ],
+    "figure_html": "<img src=\"assets/figures/fig-11-1.png\" loading=\"lazy\" alt=\"图 11\">",
+    "source": "Fig. 11: Amplitude measurement with the laser tracker of the robot arm’s tip over time, with and without the input shaper. The robot arm performs a motion, where both joints go from 0° to 45° (position A).",
+    "translation": [
+      "图 11. 使用和不使用输入整形器时，激光跟踪仪测得的末端振幅时程。两关节均从 0° 移到 45°，即 A 点。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "table-066",
+    "section": "V Implementation and Results",
+    "type": "table",
+    "source_ids": [
+      "dom-066"
+    ],
+    "translation_ids": [
+      "zh-066"
+    ],
+    "source": "TABLE I: The reduction in the amplitude of vibration.<div class=\"table-scroll\"><table><tr><th>Position</th><th>Amplitude without IS</th><th>Amplitude with IS</th><th>Reduction</th></tr><tr><td>A</td><td>304 mm</td><td>29.8 mm</td><td>90.2%</td></tr><tr><td>B</td><td>387 mm</td><td>11.1 mm</td><td>97.1%</td></tr><tr><td>C</td><td>218 mm</td><td>36.4 mm</td><td>83.3%</td></tr></table></div>",
+    "translation": [
+      "表 I. 残余振动幅值的降幅。<div class=\"table-scroll\"><table><tr><th>位置</th><th>未整形的振幅</th><th>整形后的振幅</th><th>降幅</th></tr><tr><td>A</td><td>304 mm</td><td>29.8 mm</td><td>90.2%</td></tr><tr><td>B</td><td>387 mm</td><td>11.1 mm</td><td>97.1%</td></tr><tr><td>C</td><td>218 mm</td><td>36.4 mm</td><td>83.3%</td></tr></table></div>"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "heading-067",
+    "section": "VI Conclusion",
+    "type": "heading",
+    "source_ids": [
+      "dom-067"
+    ],
+    "translation_ids": [
+      "zh-067"
+    ],
+    "source": "VI Conclusion",
+    "translation": [
+      "VI. 结论"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-068",
+    "section": "VI Conclusion",
+    "type": "paragraph",
+    "source_ids": [
+      "S6.p1.1"
+    ],
+    "translation_ids": [
+      "zh-068"
+    ],
+    "source": "This paper presents a data-driven solution for input shaper parametrization for the purposes of vibration suppression with adaptive tuning. It is a robust and effective solution for the usage in unconventional flexible robot arms. It is demonstrated on a flexible 3D-printed robot arm with multiple different materials.",
+    "translation": [
+      "本文提出一种数据驱动的自适应输入整形调参方法，用于抑制结构不同于传统机械臂的柔性臂振动，并在采用多种 3D 打印材料的柔性机械臂上展示了效果。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-069",
+    "section": "VI Conclusion",
+    "type": "paragraph",
+    "source_ids": [
+      "S6.p2.1"
+    ],
+    "translation_ids": [
+      "zh-069"
+    ],
+    "source": "For future work, the same procedure is extended to further joints and more dimensions. A more complete method of analyzing the acceleration data in three dimensions is necessary for future work of adding more degrees of freedom and moving and rotating the tip of the robot in all the spatial dimensions. As the modes of vibration are also going to be in different directions, it is important to correlate the effects of different joints’ movements to the vibrations caused by that movement. Measuring all the possible ways a robot arm with six degrees of freedom can vibrate and coming up with a way to cancel all of them will be in the future. Methods of updating the performance of the input shapers during operation and attempting to extrapolate the parameters outside the measured areas will be considered. Based on the related work, some iterative learning methods already exist, which could be integrated into this system.",
+    "translation": [
+      "后续将把同一流程扩展至更多关节和维度。为增加自由度并实现末端在各空间方向上的平动与转动，需要更完整的三维加速度分析。振动模态也会沿不同方向出现，因而要建立各关节运动与所引发振动的对应关系。下一步将研究如何测量并抵消六自由度机械臂的各种振动，并考虑运行时更新整形器以及在测量区域外外推参数。已有迭代学习方法也可考虑纳入该系统。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-070",
+    "section": "VI Conclusion",
+    "type": "paragraph",
+    "source_ids": [
+      "S6.p3.1"
+    ],
+    "translation_ids": [
+      "zh-070"
+    ],
+    "source": "This current work is used in small-size robot arms, but the same method should work even in very large systems. The research will focus on controlling manipulators carrying multi-ton objects, where the inherent size and weight make even robust systems flexible.",
+    "translation": [
+      "本研究使用小型机械臂，作者认为同一方法也可推广至大型系统。未来将研究如何控制搬运数吨重物的机械臂。在这种尺度及载荷下，即使结构坚固的系统也会出现明显柔性。"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-071",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib1"
+    ],
+    "translation_ids": [
+      "zh-071"
+    ],
+    "source": "[1] Ameer Hamza Khan and Shuai Li. Sliding mode control with pid sliding surface for active vibration damping of pneumatically actuated soft robots. IEEE Access, 8:88793–88800, 2020.",
+    "translation": [
+      "[1] Ameer Hamza Khan and Shuai Li. Sliding mode control with pid sliding surface for active vibration damping of pneumatically actuated soft robots. IEEE Access, 8:88793–88800, 2020."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-072",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib2"
+    ],
+    "translation_ids": [
+      "zh-072"
+    ],
+    "source": "[2] Bruno Siciliano and Oussama Khatib, editors. Springer Handbook of Robotics. Springer, Berlin, Heidelberg, 2008.",
+    "translation": [
+      "[2] Bruno Siciliano and Oussama Khatib, editors. Springer Handbook of Robotics. Springer, Berlin, Heidelberg, 2008."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-073",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib3"
+    ],
+    "translation_ids": [
+      "zh-073"
+    ],
+    "source": "[3] Thomas George Thuruthel, Mariangela Manti, Egidio Falotico, Matteo Cianchetti, and Cecilia Laschi. Induced vibrations of soft robotic manipulators for controller design and stiffness estimation. In 2018 7th IEEE International Conference on Biomedical Robotics and Biomechatronics (Biorob), pages 550–555, 2018.",
+    "translation": [
+      "[3] Thomas George Thuruthel, Mariangela Manti, Egidio Falotico, Matteo Cianchetti, and Cecilia Laschi. Induced vibrations of soft robotic manipulators for controller design and stiffness estimation. In 2018 7th IEEE International Conference on Biomedical Robotics and Biomechatronics (Biorob), pages 550–555, 2018."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-074",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib4"
+    ],
+    "translation_ids": [
+      "zh-074"
+    ],
+    "source": "[4] Chang Tai Kiang, Andrew Spowage, and Chan Kuan Yoong. Review of control and sensor system of flexible manipulator. Journal of Intelligent &amp; Robotic Systems, 77:187–213, 2015.",
+    "translation": [
+      "[4] Chang Tai Kiang, Andrew Spowage, and Chan Kuan Yoong. Review of control and sensor system of flexible manipulator. Journal of Intelligent &amp; Robotic Systems, 77:187–213, 2015."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-075",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib5"
+    ],
+    "translation_ids": [
+      "zh-075"
+    ],
+    "source": "[5] N. C. Singer and W. P. Seering. Preshaping Command Inputs to Reduce System Vibration. Journal of Dynamic Systems, Measurement, and Control, 112(1):76–82, 03 1990.",
+    "translation": [
+      "[5] N. C. Singer and W. P. Seering. Preshaping Command Inputs to Reduce System Vibration. Journal of Dynamic Systems, Measurement, and Control, 112(1):76–82, 03 1990."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-076",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib6"
+    ],
+    "translation_ids": [
+      "zh-076"
+    ],
+    "source": "[6] Chul-Goo Kang and Brian Byunghyun Kang. Multi-mode input shapers for eliminating residual vibrations. JMST Advances, pages 1–10, 2024.",
+    "translation": [
+      "[6] Chul-Goo Kang and Brian Byunghyun Kang. Multi-mode input shapers for eliminating residual vibrations. JMST Advances, pages 1–10, 2024."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-077",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib7"
+    ],
+    "translation_ids": [
+      "zh-077"
+    ],
+    "source": "[7] Toni Cvitanic, Vinh Nguyen, and Shreyes N. Melkote. Pose optimization in robotic machining using static and dynamic stiffness models. Robotics and Computer-Integrated Manufacturing, 66:101992, 2020.",
+    "translation": [
+      "[7] Toni Cvitanic, Vinh Nguyen, and Shreyes N. Melkote. Pose optimization in robotic machining using static and dynamic stiffness models. Robotics and Computer-Integrated Manufacturing, 66:101992, 2020."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-078",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib8"
+    ],
+    "translation_ids": [
+      "zh-078"
+    ],
+    "source": "[8] Otto JM Smith. Posicast control of damped oscillatory systems. Proceedings of the IRE, 45(9):1249–1255, 1957.",
+    "translation": [
+      "[8] Otto JM Smith. Posicast control of damped oscillatory systems. Proceedings of the IRE, 45(9):1249–1255, 1957."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-079",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib9"
+    ],
+    "translation_ids": [
+      "zh-079"
+    ],
+    "source": "[9] D Economou, C Lee, Constantinos Mavroidis, and Ioannis Antoniadis. Robust vibration suppression in flexible payloads carried by robot manipulators using digital filtering of joint trajectories. In Intl. Symposium on Robotics and Automation, volume 244, page 249, 2000.",
+    "translation": [
+      "[9] D Economou, C Lee, Constantinos Mavroidis, and Ioannis Antoniadis. Robust vibration suppression in flexible payloads carried by robot manipulators using digital filtering of joint trajectories. In Intl. Symposium on Robotics and Automation, volume 244, page 249, 2000."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-080",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib10"
+    ],
+    "translation_ids": [
+      "zh-080"
+    ],
+    "source": "[10] William Singhose and Joshua Vaughan. Reducing vibration by digital filtering and input shaping. IEEE Transactions on Control Systems Technology, 19(6):1410–1420, 2010.",
+    "translation": [
+      "[10] William Singhose and Joshua Vaughan. Reducing vibration by digital filtering and input shaping. IEEE Transactions on Control Systems Technology, 19(6):1410–1420, 2010."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-081",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib11"
+    ],
+    "translation_ids": [
+      "zh-081"
+    ],
+    "source": "[11] Kazuaki Ito and Makoto Iwasaki. State feedback-based vibration suppression for multi-axis industrial robot with posture change. In IECON 2016-42nd Annual Conference of the IEEE Industrial Electronics Society, pages 5119–5124. IEEE, 2016.",
+    "translation": [
+      "[11] Kazuaki Ito and Makoto Iwasaki. State feedback-based vibration suppression for multi-axis industrial robot with posture change. In IECON 2016-42nd Annual Conference of the IEEE Industrial Electronics Society, pages 5119–5124. IEEE, 2016."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-082",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib12"
+    ],
+    "translation_ids": [
+      "zh-082"
+    ],
+    "source": "[12] Bin Huang, Yahui Gan, Fang Fang, Bo Zhou, and Xianzhong Dai. Research on vibration suppression for industrial robots based on dynamic feedforward control. In 2024 43rd Chinese Control Conference (CCC), pages 4398–4403. IEEE, 2024.",
+    "translation": [
+      "[12] Bin Huang, Yahui Gan, Fang Fang, Bo Zhou, and Xianzhong Dai. Research on vibration suppression for industrial robots based on dynamic feedforward control. In 2024 43rd Chinese Control Conference (CCC), pages 4398–4403. IEEE, 2024."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-083",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib13"
+    ],
+    "translation_ids": [
+      "zh-083"
+    ],
+    "source": "[13] MA Ahmad, RMT Raja Ismail, MS Ramli, NM Abd Ghani, and N Hambali. Investigations of feed-forward techniques for anti-sway control of 3-d gantry crane system. In 2009 IEEE Symposium on Industrial Electronics &amp; Applications, volume 1, pages 265–270. IEEE, 2009.",
+    "translation": [
+      "[13] MA Ahmad, RMT Raja Ismail, MS Ramli, NM Abd Ghani, and N Hambali. Investigations of feed-forward techniques for anti-sway control of 3-d gantry crane system. In 2009 IEEE Symposium on Industrial Electronics &amp; Applications, volume 1, pages 265–270. IEEE, 2009."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-084",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib14"
+    ],
+    "translation_ids": [
+      "zh-084"
+    ],
+    "source": "[14] Thomas Solatges, Sébastien Rubrecht, Mathieu Rognant, and Philippe Bidaud. Adaptive input shaper design for flexible robot manipulators. In 2017 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pages 444–449, 2017.",
+    "translation": [
+      "[14] Thomas Solatges, Sébastien Rubrecht, Mathieu Rognant, and Philippe Bidaud. Adaptive input shaper design for flexible robot manipulators. In 2017 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), pages 444–449, 2017."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-085",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib15"
+    ],
+    "translation_ids": [
+      "zh-085"
+    ],
+    "source": "[15] Dan Kielsholm Thomsen, Rune Søe-Knudsen, Ole Balling, and Xuping Zhang. Vibration control of industrial robot arms by multi-mode time-varying input shaping. Mechanism and Machine Theory, 155:104072, 2021.",
+    "translation": [
+      "[15] Dan Kielsholm Thomsen, Rune Søe-Knudsen, Ole Balling, and Xuping Zhang. Vibration control of industrial robot arms by multi-mode time-varying input shaping. Mechanism and Machine Theory, 155:104072, 2021."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-086",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib16"
+    ],
+    "translation_ids": [
+      "zh-086"
+    ],
+    "source": "[16] Juyi Park, Pyung-Hun Chang, Hyung-Soon Park, and Eunjeong Lee. Design of learning input shaping technique for residual vibration suppression in an industrial robot. IEEE/ASME Transactions on Mechatronics, 11(1):55–65, 2006.",
+    "translation": [
+      "[16] Juyi Park, Pyung-Hun Chang, Hyung-Soon Park, and Eunjeong Lee. Design of learning input shaping technique for residual vibration suppression in an industrial robot. IEEE/ASME Transactions on Mechatronics, 11(1):55–65, 2006."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-087",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib17"
+    ],
+    "translation_ids": [
+      "zh-087"
+    ],
+    "source": "[17] Mehmet Mert İlman, Şahin Yavuz, and Pelin Yildirim Taser. Generalized input preshaping vibration control approach for multi-link flexible manipulators using machine intelligence. Mechatronics, 82:102735, 2022.",
+    "translation": [
+      "[17] Mehmet Mert İlman, Şahin Yavuz, and Pelin Yildirim Taser. Generalized input preshaping vibration control approach for multi-link flexible manipulators using machine intelligence. Mechatronics, 82:102735, 2022."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "reference-note-088",
+    "section": "VI Conclusion",
+    "type": "reference-note",
+    "source_ids": [
+      "bib.bib18"
+    ],
+    "translation_ids": [
+      "zh-088"
+    ],
+    "source": "[18] Michael Newman, Kaiyue Lu, and Matt Khoshdarregi. Suppression of robot vibrations using input shaping and learning-based structural models. Journal of Intelligent Material Systems and Structures, 32(9):1001–1012, 2021.",
+    "translation": [
+      "[18] Michael Newman, Kaiyue Lu, and Matt Khoshdarregi. Suppression of robot vibrations using input shaping and learning-based structural models. Journal of Intelligent Material Systems and Structures, 32(9):1001–1012, 2021."
+    ],
+    "notes": ""
+  },
+  {
+    "id": "paragraph-089",
+    "section": "VI Conclusion",
+    "type": "paragraph",
+    "source_ids": [
+      "dom-089"
+    ],
+    "translation_ids": [
+      "zh-089"
+    ],
+    "source": "†thanks: Part of the work has been carried out within the framework of the EUROfusion Consortium, funded by the European Union via the Euratom Research and Training Programme (Grant Agreement No 101052200 — EUROfusion).",
+    "translation": [
+      "部分研究在 EUROfusion 联盟框架内开展，由欧盟通过 Euratom 研究与培训计划资助（资助协议编号 101052200 — EUROfusion）。"
+    ],
+    "notes": ""
+  }
+]

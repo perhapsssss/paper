@@ -1,0 +1,169 @@
+6
+While error deviation alone is typically sufﬁcient for standard
+reaching tasks, the additional terms were introduced to han-
+dle the unique dynamics of ﬂexible manipulators. The ﬁrst
+term, We|eT(t)|, penalizes the deviation between the target
+and the current joint angle, which is common in reaching
+tasks. The second term, W˙θ| ˙θ(t)|, penalizes excessive joint
+velocity, a critical factor for ﬂexible manipulators as high
+velocities can lead to instability. The third term, W ˙ω| ˙ω(L,t)|,
+addresses tip vibration by penalizing excessive tip velocity,
+helping to reduce oscillations inherent in ﬂexible manipulators.
+Additionally, a positive reward, Rreach, is given when the
+agent successfully reaches the target under desired conditions,
+while R failure imposes a penalty if the manipulator exceeds its
+operational limits. These terms were manually tuned to ensure
+convergence and a balanced exploration-exploitation trade-off,
+with their combination tailored to the speciﬁc demands of our
+ﬂexible manipulator task.
+As shown in Algorithm 1, the proposed method combines
+high-level model-free motion planning using SAC with low-
+level model-based controller to achieve accurate motion track-
+ing for ﬂexible manipulators while suppressing the vibration.
+Algorithm 1 Motion Planning and Control for Flexible Ma-
+nipulators
+Input: Target trajectory θT (t), initial states
+Output: Input torque τ(t) applied to the ﬂexible manipulator
+1: Initialize: SAC policy π(st), PDE controller, initial con-
+ditions
+2: for each time step t do
+3:
+Motion Planning (High-Level):
+4:
+DRL State: st ←⟨eT (t),θ(t), ˙θ(t),τ(t),ω(L,t), ˙ω(L,t)⟩
+5:
+Generate desired velocity: ˙θd(t) ←π(st)
+6:
+Calculate the desired position: θd(t) ←
+R t
+0 ˙θddt
+7:
+Control (Low-Level):
+8:
+Compute input torque (from PDE controller in equation
+(17)): τ(t) ←fPDE(θd(t),θ(t),ω(L,t))
+9:
+Apply torque τ(t) to the manipulator
+10: end for
+IV. NUMERICAL SIMULATION
+Now, to evaluate the performance of the proposed high-
+level motion planner and low-level controller, a comparative
+analysis is conducted between traditional methods and the pro-
+posed hybrid method. The ﬂexible manipulator is simulated in
+MATLAB Simulink, considering three modes. The simulation
+results for the conventional PID controller, the proposed PDE
+controller, and the combined PDE controller with the DRL
+motion planner are presented. The parameters used in these
+simulations are based on the real robot and are detailed in
+Table I.
+A. Simulation Results Using the Conventional PID Controller
+To track the desired angular position (θd), based on the
+cubic polynomial trajectory (CPT) method, we consider the
+conventional PID controller deﬁned as:
+TABLE I
+PARAMETERS OF THE FLEXIBLE MANIPULATOR AND THEIR VALUES
+Symbol
+Deﬁnition
+Value (Unit)
+L
+Length of the Flexible Link
+4.5 (m)
+ρ
+Density of the Flexible Link
+7850 (Kg/m3)
+A
+Cross Area of the Flexible Link
+6.84×10−4 (m2)
+E
+Young’s Modulus of the Flexible Link
+200 (GPa)
+I
+Moment of Inertia of the Flexible Link
+3.71×10−7 (m4)
+M
+Payload Mass
+20 (Kg)
+τ(t) = Kpe(t)+ Ki
+Z t
+0 e(t)dt + Kd ˙e(t),
+(39)
+where, e(t) is the tracking error, deﬁned as e(t) = θd(t)−θ(t),
+and Kp, Ki, and Kd are the proportional, integral, and derivative
+gains, respectively. By implementing this PID controller with
+the selection of Kp = 150000, Ki = 100000, and Kd = 20000,
+the simulation results are presented in blue in Fig. 3.
+As observed in Fig. 3a, although the result of the PID con-
+troller for tracking is acceptable, the vibrations at the payload,
+shown in Fig. 3b, are signiﬁcant, especially when the ﬂexible
+manipulator starts to move between angles. Additionally, large
+jumps in the required torque are observed in in Fig. 3c, which
+could potentially harm the actuator in a real robot.
+B. Simulation Results Using the Proposed PDE Controller
+Now, by applying the proposed nonlinear PDE controller, as
+presented in equation (17), with Kp = 12000 and Kd = 15000,
+the system is simulated as in the previous section. These
+simulation results are also depicted in red in Fig. 3, where the
+system is expected to track the same desired angular position
+(θd) as the previous section, generated using the CPT method.
+0
+10
+20
+30
+40
+50
+Time (s)
+20
+25
+30
+(t) (deg)
+d Using the CPT Method
+ of the PID Controller
+ of the Proposed Controller
+20 21 22
+25
+30
+d Using the CPT Method
+ of the PID Controller
+ of the Proposed Controller
+(a)
+0
+10
+20
+30
+40
+50
+Time (s)
+-0.35
+-0.3
+-0.25
+-0.2
+-0.15
+(L, t) (m)
+ of the PID Controller
+ of the Proposed Controller
+(b)
+0
+10
+20
+30
+40
+50
+Time (s)
+2000
+3000
+4000
+(t) (N.m)
+ of the PID Controller
+ of the Proposed Controller
+(c)
+Fig. 3. Comparison of the PID Controller and the Proposed PDE Controller
+Using the CPT Method. (a) Angular Position. (b) Elastic Deviation of the
+Payload. (c) Control Input Torque.
+As observed in Fig. 3a, the tracking performance was
+signiﬁcantly improved compared to the PID controller. Fur-
+thermore, it is important to note that while the conventional
+PID controller cannot guarantee the stability of the closed-loop
+system, the proposed controller ensures stability.
+However, as shown in Fig. 3b, the proposed controller did
+not effectively suppress the vibrations. This can be attributed
+to two main reasons: First, the PDE controller focuses solely

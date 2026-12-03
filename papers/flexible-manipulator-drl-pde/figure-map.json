@@ -1,0 +1,114 @@
+[
+  {
+    "figure": 1,
+    "caption_id": "caption-015",
+    "paths": [
+      "assets/figures/fig-01-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.08639v1/Plant.png"
+    ],
+    "source_element": "S2.F1",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 1. 柔性机械臂示意图。",
+    "missing": []
+  },
+  {
+    "figure": 2,
+    "caption_id": "caption-047",
+    "paths": [
+      "assets/figures/fig-02-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.08639v1/Methodology3.png"
+    ],
+    "source_element": "S3.F2",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 2. 高层运动规划器和底层控制器示意图。",
+    "missing": []
+  },
+  {
+    "figure": 3,
+    "caption_id": "caption-127",
+    "paths": [
+      "assets/figures/fig-03-1.png",
+      "assets/figures/fig-03-2.png",
+      "assets/figures/fig-03-3.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.08639v1/Theta_PID_PDE_Simulation_Revised.png",
+      "https://arxiv.org/html/2506.08639v1/Omega_PID_PDE_Simulation_Revised.png",
+      "https://arxiv.org/html/2506.08639v1/Torque_PID_PDE_Simulation_Revised.png"
+    ],
+    "source_element": "S4.F3",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 3. 采用 CPT 轨迹时常规 PID 与所提 PDE 控制器的对比。（a）角位置。（b）载荷的弹性偏移。（c）控制输入力矩。",
+    "missing": []
+  },
+  {
+    "figure": 4,
+    "caption_id": "caption-137",
+    "paths": [
+      "assets/figures/fig-04-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.08639v1/Rewards.png"
+    ],
+    "source_element": "S4.F4",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 4. 训练过程中的奖励。",
+    "missing": []
+  },
+  {
+    "figure": 5,
+    "caption_id": "caption-139",
+    "paths": [
+      "assets/figures/fig-05-1.png",
+      "assets/figures/fig-05-2.png",
+      "assets/figures/fig-05-3.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.08639v1/Theta_DRL_Simulation_Revised.png",
+      "https://arxiv.org/html/2506.08639v1/Omega_DRL_Simlation_Revised.png",
+      "https://arxiv.org/html/2506.08639v1/Torque_DRL_Simulation_Revised.png"
+    ],
+    "source_element": "S4.F5",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 5. PDE 控制器跟踪 DRL 规划轨迹的仿真结果。（a）角位置。（b）载荷的弹性偏移。（c）控制输入力矩。",
+    "missing": []
+  },
+  {
+    "figure": 6,
+    "caption_id": "caption-147",
+    "paths": [
+      "assets/figures/fig-06-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.08639v1/Experimental.png"
+    ],
+    "source_element": "S5.F6",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 6. 柔性机械臂实验平台。",
+    "missing": []
+  },
+  {
+    "figure": 7,
+    "caption_id": "caption-168",
+    "paths": [
+      "assets/figures/fig-07-1.png",
+      "assets/figures/fig-07-2.png",
+      "assets/figures/fig-07-3.png",
+      "assets/figures/fig-07-4.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.08639v1/Theta_PDE_Experiment_Revised.png",
+      "https://arxiv.org/html/2506.08639v1/Theta_DRL_Experiment_Revised.png",
+      "https://arxiv.org/html/2506.08639v1/Omega_Comparison_Experiment_Revised.png",
+      "https://arxiv.org/html/2506.08639v1/Torque_Comparison_Experiment_Revised.png"
+    ],
+    "source_element": "S5.F7",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "(a) /(b)/(c)/(d)/图7:实验结果。 (a) 使用CPT方法的角位置。 (b) 使用DRL运动规划器的角位置。 (c) 有效载荷弹性偏移比较。 (d) 控制输入托盘比较。",
+    "missing": []
+  }
+]

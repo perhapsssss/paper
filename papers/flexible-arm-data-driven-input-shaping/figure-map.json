@@ -1,0 +1,160 @@
+[
+  {
+    "figure": 1,
+    "caption_id": "caption-019",
+    "paths": [
+      "assets/figures/fig-01-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/structure2.png"
+    ],
+    "source_element": "S3.F1",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 1. 输入整形实验所用的机械臂结构，标出了关节和连杆。",
+    "missing": []
+  },
+  {
+    "figure": 2,
+    "caption_id": "caption-035",
+    "paths": [
+      "assets/figures/fig-02-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/fig.png"
+    ],
+    "source_element": "S4.F2",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图2:装有<math alttext=\"k_{1}=\\frac{k_{0}}{1+k_{0}}\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mfrac><msub><mi>k</mi><mn>0</mn></msub><mrow><mn>1</mn><mo>+</mo><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">k_{1}=\\frac{k_{0}}{1+k_{0}}</annotation></semantics></math>,<math alttext=\"k_{2}=\\frac{1}{1+k_{0}}\" display=\"inline\" intent=\":literal\"><semantics><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msub><mi>k</mi><mn>0</mn></msub></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">k_{2}=\\frac{1}{1+k_{0}}</annotation></semantics></math>的输入整形器的执行区块图，以及震动期一半时间的延迟时间。",
+    "missing": []
+  },
+  {
+    "figure": 3,
+    "caption_id": "caption-037",
+    "paths": [
+      "assets/figures/fig-03-1.jpg"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/bode_1,7hz.jpg"
+    ],
+    "source_element": "S4.F3",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 3. 波特图显示在 1.7 Hz 处存在明显衰减。",
+    "missing": []
+  },
+  {
+    "figure": 4,
+    "caption_id": "caption-039",
+    "paths": [
+      "assets/figures/fig-04-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/bode_full.png"
+    ],
+    "source_element": "S4.F4",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 4. 较宽频率范围内的波特图，显示输入整形器频率响应中的谐波结构。",
+    "missing": []
+  },
+  {
+    "figure": 5,
+    "caption_id": "caption-053",
+    "paths": [
+      "assets/figures/fig-05-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/setup3.png"
+    ],
+    "source_element": "S5.F5",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 5. 实验装置。机械臂末端的橙色盒子是 IMU，右上方是激光跟踪仪。跟踪仪跟踪 IMU 下方的激光反射器。",
+    "missing": []
+  },
+  {
+    "figure": 6,
+    "caption_id": "caption-056",
+    "paths": [
+      "assets/figures/fig-06-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/frequency_spectrum_2_spikes.png"
+    ],
+    "source_element": "S5.F6",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 6. 频谱中的两个振动模态，一阶频率为 1.9 Hz，二阶为 3.8 Hz。第一、第二关节分别位于 45° 和 60°。",
+    "missing": []
+  },
+  {
+    "figure": 7,
+    "caption_id": "caption-058",
+    "paths": [
+      "assets/figures/fig-07-1.png",
+      "assets/figures/fig-07-2.png",
+      "assets/figures/fig-07-3.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/poseA_2.png",
+      "https://arxiv.org/html/2506.14405v1/figs/poseB_2.png",
+      "https://arxiv.org/html/2506.14405v1/figs/poseC_2.png"
+    ],
+    "source_element": "S5.F7",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 7. 机械臂测试姿态。（a）A 点两关节角为 45° 和 45°。（b）B 点为 15° 和 15°。（c）C 点为 75° 和 60°。",
+    "missing": []
+  },
+  {
+    "figure": 8,
+    "caption_id": "caption-059",
+    "paths": [
+      "assets/figures/fig-08-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/fmap1_2_annotate.png"
+    ],
+    "source_element": "S5.F8",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 8. 一阶振动模态频率随关节位置的变化，图中标出了 A、B、C 三个姿态。",
+    "missing": []
+  },
+  {
+    "figure": 9,
+    "caption_id": "caption-060",
+    "paths": [
+      "assets/figures/fig-09-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/fmap2_2_annotate.png"
+    ],
+    "source_element": "S5.F9",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 9. 二阶振动模态频率随关节位置的变化。为便于观察，关节 2 的数值方向与图 8 相反。图中标出了 A、B、C 三个姿态。",
+    "missing": []
+  },
+  {
+    "figure": 10,
+    "caption_id": "caption-063",
+    "paths": [
+      "assets/figures/fig-10-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/freq_change_2.png"
+    ],
+    "source_element": "S5.F10",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 10. 使用和不使用输入整形器时的频谱对比。两个关节均从 0° 移到 45°，即 A 点。",
+    "missing": []
+  },
+  {
+    "figure": 11,
+    "caption_id": "caption-065",
+    "paths": [
+      "assets/figures/fig-11-1.png"
+    ],
+    "source_urls": [
+      "https://arxiv.org/html/2506.14405v1/figs/laser_5.png"
+    ],
+    "source_element": "S5.F11",
+    "method": "publisher or arXiv figure assets",
+    "caption_zh": "图 11. 使用和不使用输入整形器时，激光跟踪仪测得的末端振幅时程。两关节均从 0° 移到 45°，即 A 点。",
+    "missing": []
+  }
+]

@@ -1,0 +1,153 @@
+8
+A. Experimental Platform
+The experimental setup of the ﬂexible robotic manipulator
+is shown in Fig. 6.
+Fig. 6. Experimental Platform of the Flexible Manipulator.
+In general, the robot consists of several components, each
+serving a speciﬁc role, as outlined below:
+1) Flexible Link: The ﬂexible link is constructed from
+OPTIM 700 MH Plus, a high-strength structural steel. With a
+length of 4.5 m and a cross-sectional area of 60 mm × 60 mm
+(thickness of 3 mm), the beam’s mass is approximately 22.5kg,
+while it carries an external load at the end of its length. The
+steel has a yield strength of 700 MPa, with a tensile strength
+ranging from 750 to 950 MPa.
+2) Hydraulic Valve and Cylinder: For controlling the link’s
+angular position, a hydraulic-actuated system consisting of a
+⊘35/25-300 mm single-acting hydraulic cylinder and a Bosch
+Rexroth 4WRPEH servo valve is used.
+3) Measurement of the Actual Force: For measuring the
+amplitude of the force applied by the hydraulic cylinder (F),
+an HBM U9B load cell is utilized. As the hydraulic cylinder
+is attached to the basement, 29 cm from the revolute joint
+(r = 29 cm), the torque of T = r×F is applied to the ﬂexible
+link that controls the angular position of the robot .
+4) Measurement of the Angular Position: To measure the
+angular position of the ﬂexible link (θ), a SICK DS460
+Encoder is used.
+5) Measurement of the Position of the Payload: For de-
+riving the position of the payload (y(L,t)), this project uses
+the Leica Absolute Laser Tracker AT960-LR, a cutting-
+edge portable measurement device designed for high-precision
+tracking of objects in three-dimensional space.
+By knowing the position of the endpoint, using the Laser
+Tracker, in conjunction with the angular position, using the
+Encoder, the elastic deviation of the endpoint (ω(L,t) =
+y(L,t)−Lθ(t)) is calculated.
+B. Experimental Results Using the Proposed PDE Controller
+In this section, the proposed PDE controller, given by equa-
+tion (17), is implemented on the ﬂexible robotic manipulator
+shown in Fig. 6. It should be noted that, in this section, the
+DRL motion planner is not used, and the desired angle (θd)
+is generated using the CPT method. The results are illustrated
+in Fig. 7, represented in red.
+As seen in Fig. 7a, the proposed controller effectively tracks
+the desired angle. However, the endpoint vibrations, as shown
+in Fig. 7c, are not acceptable, particularly during lowering.
+To evaluate the robustness of the proposed controller, para-
+metric uncertainty should be considered in this research. The
+main parameters that are used in the proposed controller (17)
+are [E, I, m, L, M]. Therefore, the Root Mean Squared Error
+(RMSE) of the angular position with uncertainties ranging
+from −40% to +40%, compared to the nominal parameters
+presented in Table I, are presented in Table III.
+TABLE III
+RSME OF THE ANGULAR POSITION, USING THE PROPOSED
+CONTROLLER, WITH DIFFERENT UNCERTAINTIES
+Uncertainties
+Root Mean Squared Error (Unit)
+−40% Uncertainty
+0.2934(deg)
+−20% Uncertainty
+0.2257(deg)
+Nominal Parameters
+0.1875(deg)
++20% Uncertainty
+0.2041(deg)
++40% Uncertainty
+0.2712(deg)
+It can be seen that although the controller with nominal
+parameters has the best performance in tracking the desired
+angle, with an RMSE of 0.1875(deg), the controllers under
+uncertainties still exhibit acceptable performance, with a max-
+imum RMSE of 0.2934(deg).
+C. Experimental Results Using the Proposed PDE Controller
+Combined With the Proposed DRL Motion Planner
+In this section, the proposed PDE controller is evaluated
+when the desired angle (θd) is generated using the proposed
+DRL motion planner. The proposed DRL motion planner is
+designed to suppress the vibrations and generate the optimal
+path between each pair of angles. The results are depicted in
+Fig. 7, using green coloring.
+0
+10
+20
+30
+40
+50
+Time (s)
+20
+25
+30
+(t) (deg)
+d Using the CPT Method
+ of the Proposed Controller
+(a)
+0
+10
+20
+30
+40
+50
+Time (s)
+20
+25
+30
+(t) (deg)
+d Using the DRL Motion Planner
+ of the Proposed Controller
+(b)
+0
+10
+20
+30
+40
+50
+Time (s)
+-0.26
+-0.24
+-0.22
+-0.2
+(L, t) (m)
+Using the CPT Method
+Using the DRL Motion Planner
+(c)
+0
+10
+20
+30
+40
+50
+Time (s)
+1100
+1200
+1300
+1400
+(t) (N.m)
+Using the CPT Method
+Using the DRL Motion Planner
+(d)
+Fig. 7. Experimental Results. (a) Angular Position Using the CPT Method.
+(b) Angular Position Using the DRL Motion Planner. (c) Comparison of the
+Elastic Deviation of the Payload. (d) Comparison of the Control Input Torque.
+As shown in Fig. 7b, the DRL motion planner produces
+smooth transitions between angles. Compared to CPT, it
+achieves superior vibration suppression (Fig. 7c), keeping am-
+plitudes below 3 mm when raising and 6 mm when lowering.
+Notably, unlike model-based methods such as model predictive
+control which are sensitive to modeling uncertainties, the
+model-free DRL approach adapts through interaction, enabling
+reliable trajectory generation despite uncertainties. Moreover,
+DRL offers superior real-time performance over ofﬂine algo-
+rithms like CPT, making it well-suited for the fast dynamics
+of ﬂexible systems.

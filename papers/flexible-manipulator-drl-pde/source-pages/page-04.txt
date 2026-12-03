@@ -1,0 +1,116 @@
+4
+z(x,t) = ω(x,t)+ ν(x,t).
+(9)
+ν(x,t) is chosen such that z(x,t) satisﬁes the following
+homogeneous boundary conditions:
+z(0,t) = z′(0,t) = z′′(L,t) = 0,
+(10)
+z′′′′(L,t)+ pz′′′(L,t) = 0.
+(11)
+As a result, for ν(x,t) we should have:
+ν(0,t) = ν′(0,t) = ν′′(L,t) = 0,
+(12)
+ν′′′′(L,t)+ pν′′′(L,t) = −f.
+(13)
+Solving equations (12) and (13) yields the following expres-
+sion for ν(x):
+ν(x,t) =
+
+−Γ1
+p4 e−px + 1
+6px3 + Γ2x2 −Γ1
+p3 x+ Γ1
+p4
+
+f
+(14)
+where Γ1 and Γ2 are deﬁned as:
+Γ1 =
+2p3L3
+(3p2L2 −6)e−pL + 6 −6pL,
+(15)
+Γ2 = Γ1
+2p2 e−pL −1
+2p.
+(16)
+Now, with ν(x,t) obtained from (14), the homogenized
+parameter z(x,t) can be solved using the Assumed Mode
+Method (AMM).
+III. PROPOSED METHODOLOGY
+In the previous chapter, it was shown that the ﬂexible
+manipulator is controlled using a single input torque, which
+is responsible for adjusting the angular position (θ) of the
+system. Therefore, due to the ﬂexibility of the robot, the sys-
+tem has inﬁnite degrees of freedom and is considered under-
+actuated. This makes it challenging to control all degrees of
+freedom using only one control input. For example, while
+the controller can effectively control the angular position (θ),
+it may still result in undesired vibrations (ω) during sharp
+motions. In fact, both the controller and the motion planner
+play critical roles in this system. To effectively suppress
+vibrations and reach the target as efﬁciently as possible, it is
+essential to derive an optimal trajectory between each angle.
+In this study, we propose a novel approach that combines a
+motion planner using DRL with a nonlinear PDE controller.
+In this high-level-low-level framework, the high-level motion
+planner ﬁrst generates the desired angular position (θd) to
+reach the target angle (θT), in a manner that minimizes
+vibrations. The low-level controller, consisting of the PDE
+nonlinear controller, then ensures the tracking of this desired
+angular position by producing the required input torque, as
+shown in Fig. 2.
+Fig. 2. Schematic View of the Proposed High-Level Motion Planner and the
+Low-Level Controller.
+A. Nonlinear PDE Controller
+As observed in the previous section, the input torque τ is
+applied to the system to control the angular position of the
+manipulator. In this section, a nonlinear PDE controller is
+proposed to control the ﬂexible manipulator, which guarantees
+the stability of the system. The primary motivation for using
+a PDE controller lies in its model-based nature, which is
+particularly beneﬁcial for systems with distributed parameters,
+such as ﬂexible links. Since the dynamics of ﬂexible structures
+are inherently described by partial differential equations, in-
+corporating PDEs into the controller design allows for a more
+accurate representation of the system behavior, as follows:
+τ(t) = Kpe(t)+ Kd ˙e(t)−H(t),
+(17)
+H(t) =EIω′′(0,t)−1
+2mgLcosθ(t)
++Mgω(L,t)sinθ(t)−Im ¨θd(t),
+(18)
+where e(t) = θd(t) −θ(t) represents the tracking error, and
+Kp, Kd, and α are positive parameters. Consider the following
+Candidate Lyapunov Function (CLF), deﬁned as:
+V = 1
+2Kpe2 + 1
+2Im ˙e2 + αIme˙e.
+(19)
+In this work, the Lyapunov function includes a coupling
+term (αIme˙e) to enable designing a controller with provable
+exponential stability. This term allows the derivative to satisfy
+˙V < −λV, ensuring exponential error decay.
+Lemma 1: By selecting appropriate parameters for α, Im,
+and Kp with the conditions αIm < Kp and α < 1, the proposed
+CLF in equation (19) is a positive function.
+Proof:
+We begin by considering the following inequality:
+(e± ˙e)2 = e2 + ˙e2 ± 2e˙e ≥0,
+(20)
+thus, if we multiply both sides of this inequality by the positive
+value αIm, we obtain:
+|αIme˙e| ≤1
+2αIm(e2 + ˙e2),
+(21)
+so, if we select α and Kp such that αIm < Kp and α < 1, we
+can conclude:
+|αIme˙e| ≤1
+2αIm(e2 + ˙e2) ≤1
+2Kpe2 + 1
+2Im ˙e2,
+(22)
+therefore, considering the proposed CLF (19) and the inequal-
+ity in (22), we conclude that V ≥0.
+Lemma 2: By assuming a condition for α, Im and Kd as
+αIm < Kd, the time derivative of the proposed CLF is upper
+bounded.

@@ -1,0 +1,71 @@
+Actuators 2025, 14, 14
+6 of 20
+where
+
+
+
+B1(x, t) = ˆwc(t),
+B2(x, t) = ˆw′
+c(t).
+(9)
+The collocation points are uniformly distributed across the spatiotemporal domain [0, l] ×
+[0, T], where T denotes the terminal time of the operation. During the training phase, Nr
+and Nt represent the number of collocation points used to evaluate the residuals of the
+PDEs, while Nb denotes the number of collocation points applied to enforce the boundary
+conditions. The sets {xi, ti}Nr
+i=1, {xi, ti}Nt
+i=1, and {xj, tj}Nb
+i=1 represent the training points
+for the PDEs given in Equation (1) and the boundary conditions given in Equation (2),
+respectively.
+In the PINN solver, the network parameter θw and the acceleration a(t) are the un-
+known variables that must be learned during the training phase by minimizing the loss
+function L.
+(θ∗
+w, a∗(t)) = arg min
+θw,a(t)
+L.
+(10)
+However, this is not easily solved because the unknown acceleration, a(t), is a continuous
+function of time. The conventional gradient descent method cannot be directly applied to
+find the minimum in this infinite-dimensional setting. To enable feasible optimization, we
+introduce the input-shaping technique in the next part to simplify the problem.
+3.2. Input-Shaping Technique
+The main idea behind the input-shaping technique is to plan an object’s motion by
+fine-tuning a given motion using a sequence of command impulses. In the input-shaping
+technique, the motion typically does not need to be pre-specified. The input impulse can
+be designed independently of a specific motion. However, this approach is only effective
+for simple motion tasks. When the motion function becomes complex, especially with
+high nonlinearity, the system dynamics can be significantly affected. In such cases, pre-
+specifying the motion and incorporating it into the design process is a better strategy to
+achieve optimal performance. Thus, in our design, we pre-specified the motion. In our
+flexible system, the cart’s acceleration, a(t), is determined by convolving a predefined
+acceleration profile, a0(t), with a command signal, u(t).
+a(t) = (u ∗a0)(t) =
+Z ∞
+−∞u(τ)a0(t −τ) dτ,
+(11)
+The command signal, u(t), is characterized by a sequence of impulses, u = [A, τ], where
+A = (A1, A2, . . . , An) represents the vector of specific impulse amplitudes, and τ =
+(τ1, τ2, . . . , τn) represents the vector of the delay intervals corresponding to these impulses.
+The sequence of impulses, u, is chosen to ensure that the cumulative residual vibrations
+from each impulse cancel each other out, resulting in a reference motion that deviates
+slightly from the initial motion but does not generate residual vibrations in the system.
+In conventional input command-shaping techniques, calculating the command se-
+quence, u, requires knowledge of the system’s natural frequency, ωn, and damping ratio, ζ.
+For instance, common input shapers, such as the zero vibration (ZV) shaper and the zero
+vibration derivative (ZVD) shaper, may use the frequency of the system’s first mode as ωn
+to calculate the impulse sequence as follows:
+3.2.1. ZV Shaper
+(
+A1
+=
+1
+1+K,
+τ1 = 0,
+A2
+=
+K
+1+K,
+τ2 = T
+(12)

@@ -1,0 +1,65 @@
+Actuators 2025, 14, 14
+11 of 20
+In this flexible link system, the cart with the drive unit is modeled as a rigid body
+with mass mc, capable of translational motion along the x0-axis of the inertial reference
+coordinate system CS0. The force, Fc(t), acting on the cart in the direction of the x0-axis of
+CS0 serves as the control input. Müller et al. [7] proposed a feed-forward control algorithm
+to calculate the force, Fc(t), acting on the cart as follows:
+Fc(t) = mca(t) −EIw′′′
+c (t) −βEI ˙w′′′
+c (t)
+(29)
+This feed-forward control algorithm requires knowledge of the cart’s acceleration, a(t), the
+beam deflection, ˆw(x, t), and its derivatives. In conventional methods, the acceleration is a
+pre-prescribed reference trajectory, while the deflection and its derivatives are estimated
+using the flexible system model. Finite-difference or finite-element methods are commonly
+employed for these estimations.
+An advantage of the proposed PINN method is that the knowledge required for the
+controller can be directly obtained from the network’s learning results. By leveraging
+the input-shaping commands, u, learned during the second phase of neural network
+training, the cart’s acceleration, a(t), can be computed using convolution methods, as
+described in Equation (11). Additionally, the output of the neural network, wNN, is an
+appropriate estimation of the deflection. Consequently, ˙w′′′
+c (t) and w′′′
+c (t) can be directly
+computed from the network’s output, wNN. Compared to conventional methods, our
+approach uses the PINN results to directly compute the control signal. This simplifies
+the process by leveraging the neural network’s ability to learn the underlying physics
+and dynamics, thereby reducing the reliance on state estimation through complex system
+discretization methods.
+5. Simulation Results
+In this simulation, we evaluate the vibration suppression performance of the proposed
+PINN method when the flexible system is in motion. We first compare the proposed
+PINN method, considering a single mode, with the traditional ZV and ZVD methods to
+demonstrate its efficiency. Next, the proposed PINN method is extended to incorporate
+multiple modes, and the effects of the multimode approach are analyzed. Finally, the
+PINN-based feed-forward control design is tested through experiments.
+In our simulation experiments, the parameters for the flexible beam are given as
+follows: l = 1.9 m, ρA = 0.86 kg/m, EI = 10 Nm, mt = 0.04 kg, Jt = 1.5 · 10−5 kg · m2,
+β = 5.38 · 10−4, and mc = 8.64 kg. The simulation model and these system parameters
+are based on real-world applications and experimental data [7]. The cart moves along the
+x0-axis of the inertial reference coordinate system, CS0, with a pre-planned acceleration, a0,
+given as follows:
+a0(t) =
+
+
+
+
+
+
+
+0
+m/s2,
+t ∈{[0, 2) ∪[4, 5) ∪[7, 10]} s,
+2
+m/s2,
+t ∈{[2, 3) ∪[6, 7)} s,
+−2
+m/s2,
+t ∈{[3, 4) ∪[5, 6)} s
+(30)
+The cart moves forward to the terminal with an acceleration phase of 2 m/s2 and a deceler-
+ation phase of −2 m/s2 and then returns to the origin in a similar manner. According to
+this setting, the cart returns to the origin at time t = 7 s.
+We propose two indices to evaluate the vibration suppression performance of the
+flexible system. The first is the maximum residual vibration, defined as the maximum

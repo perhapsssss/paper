@@ -1,0 +1,52 @@
+Actuators 2025, 14, 14
+2 of 20
+methods are crucial as vibrations can significantly impair the performance and precision of
+flexible robotic systems. Successful feedback strategies such as backstepping control [7],
+sliding-mode control [10], and filtered feedback linearization [11] allow for real-time adjust-
+ments to mitigate unwanted oscillations of the flexible arms. Intelligent control methods
+such as fuzzy neural networks [12] and reinforcement learning [13] can be leveraged for
+their ability to learn and adapt to new conditions, offering a robust solution to the vibration
+suppression problem in flexible robotic arms. Another promising approach to vibration
+suppression is input shaping, which preemptively modifies control inputs to counteract
+anticipated vibrations [14,15]. This can be used as a trajectory planner for controllers, mak-
+ing it compatible with other vibration suppression control methods. This method has been
+successfully applied for controlling the swing of an underactuated tower crane, effectively
+controlling vibrations under varying payload conditions [16]. Maghsoudi et al. [17,18]
+presented improved input-shaping techniques using particle swarm optimization for non-
+linear 3D crane models, which led to significant reductions in payload sway. The situation
+becomes more complex when this method is applied to a multimode vibration system.
+Traditional methods use multiple filters chained in series to address these issues. How-
+ever, the computational effort required would increase significantly with the number of
+modes considered. For effective implementation, Masoud and Alhazza [19] proposed a
+frequency modulation technique to tune the second-mode frequency to an odd multiple
+of the closed-loop first-mode frequency and solved the problem with the primary input
+shaper. Thomsen et al. [20] introduced a modified cascaded structure to account for two
+vibration modes in industrial robot arms.
+Recent advances in machine learning, particularly deep neural networks, have pro-
+vided new insights for solving complex computational problems in physics and engineer-
+ing. In particular, machine learning methods have demonstrated their versatility and
+effectiveness in optimizing mechanical processes, predicting system behaviors, and enhanc-
+ing control strategies [21–24]. Among these methods, physics-informed neural networks
+(PINNs) have emerged as a powerful framework for solving partial differential equations
+(PDEs), which can be used to describe complex spatiotemporal dynamics. By embedding
+physical laws directly into the neural network training process, PINNs combine data-driven
+insights with theoretical models. Raissi et al. [25] demonstrated the capability of PINNs
+in solving both forward and inverse problems by minimizing data and physical residuals.
+Subsequent developments, such as the fractional PINN developed by Pang et al. [26] and
+the physics-informed neural operators developed by Li et al. [27], have expanded the appli-
+cability of PINNs to more complex domains, including fractional differential equations and
+high-dimensional PDEs. Continued innovation in this area has enabled PINNs to address
+a wide range of complex phenomena and problems that could not be efficiently solved
+by traditional methods [28,29]. In particular, PINNs’ application to mechanical problems
+has achieved superior performance compared to conventional methods. The work in [30]
+has shown that PINNs are effective, robust, and accurate in predicting both displacement
+and stress fields in 2D and 3D solid mechanics. PINNs also demonstrate capabilities in the
+parameter identification and modeling of various mechanical systems [31–33]. Based on
+the PINN model, model predictive control was proposed in [34] to solve an optimal control
+problem for multilink manipulators. There have been few attempts to apply the PINN
+method to the control of flexible mechanical systems. Nevertheless, PINNs’ inherent ability
+to handle spatiotemporal dynamics and their powerful computational resources for solving
+PDEs make them a promising method for vibration suppression in flexible robotic systems.
+In this paper, we use a PINN as a solver for the input-shaping problem of a flexible
+single-link robot to achieve vibration suppression. The optimal impulse sequence in the
+input-shaping scheme is trained using a two-phase network learning approach based on

@@ -1,0 +1,27 @@
+Actuators 2025, 14, 14
+13 of 20
+(a)
+(b)
+(c)
+Figure 4. (a) Impulses of input shaper: (left) ZV, (middle) ZVD, and (right) PINN. (b) Planned
+accelerations of cart: (left) ZV, (middle) ZVD, and (right) PINN. (c) Planned trajectories of cart: (left)
+ZV, (middle) ZVD, and (right) PINN.
+Table 1. Comparison of maximum and total residual vibration for ZV, ZVD, and PINN solutions.
+Solution Type
+Max Residual Vibration
+(m)
+Total Residual Vibration
+(m2 · s)
+No Input Shaping
+0.1116
+1140.9643
+ZV
+0.0948
+669.7387
+ZVD
+0.0823
+537.7970
+PINN Solution
+(First Mode)
+0.0027
+17.9913

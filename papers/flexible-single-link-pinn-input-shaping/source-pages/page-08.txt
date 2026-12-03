@@ -1,0 +1,39 @@
+Actuators 2025, 14, 14
+8 of 20
+with the following boundary conditions:
+
+
+
+Wi(0) = 0
+W
+′
+i (0) = 0
+(16)
+where λi is the eigenvalue. The general solution for the mode shape, Wi(x), is given by
+Wi(x) = A cos κix + B sin κix + C cosh κix + D sinh κix
+(17)
+where κ4
+i = ρA
+EI λi, and A, B, C, and D are the constants to be determined.
+To solve for the eigenvalues λi, the general solution is substituted into the eigenvalue
+problem given in Equations (15) and (16). This results in a nonlinear characteristic equa-
+tion, the roots of which are the eigenvalues. The numerical solutions of the preceding
+eigenvalues, λi, for our system are given by
+λi =0.9641, 2.4175, 4.0507, 5.6771, . . .
+(i = 1, 2, 3, 4, . . . )
+(18)
+The mode shape, Wi(x), can be calculated accordingly, as illustrated in Figure 3.
+(a)
+(b)
+(c)
+(d)
+Figure 3. Mode shapes: (a) W1(x), (b) W2(x), (c) W3(x), and (d) W4(x).
+Each mode’s contribution to the overall response is weighted by the corresponding
+projection coefficient, qi(t), whose dynamics are given by
+¨qi(t) + βω2
+i ˙qi(t) + ω2
+i qi(t) = 0
+(19)
+where ωi = √λi is the natural frequency of the i-th mode. The projection coefficient, qi(t),
+on the mode with a larger eigenvalue decays more quickly. After an extremely short time,
+only the qi(t) corresponding to modes with smaller eigenvalues will remain, representing
