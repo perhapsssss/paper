@@ -4,10 +4,73 @@ const filters=document.getElementById('filters');
 let papers=[];
 let activeTag='全部';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function card(p,i){return `<article class="card"><a href="${esc(p.reader)}" aria-label="阅读：${esc(p.title)}"><div class="card-visual"><span class="card-number">NO. ${String(i+1).padStart(2,'0')}</span>${p.cover ? `<img src="${esc(p.cover)}" alt="论文图表预览" loading="lazy">` : '<span>arXiv</span>'}</div></a><div class="card-body"><div class="card-meta"><span>${esc(p.venue)}</span><span>${esc(p.year)}</span></div><h3>${esc(p.title)}</h3><p class="original-title">${esc(p.title_original)}</p><p class="card-abstract">${esc(p.abstract)}</p><div class="tag-row">${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div><div class="card-foot"><a href="${esc(p.reader)}"><span>${p.external ? '打开 arXiv 原文' : '打开阅读页 · '+esc(p.status)}</span><span>↗</span></a>${p.pdf?`<a href="${esc(p.pdf)}" target="_blank" rel="noopener">原文 PDF ↗</a>`:''}</div></article>`}
-function draw(){const q=search.value.trim().toLowerCase();const shown=papers.filter(p=>(activeTag==='全部'||p.tags.includes(activeTag))&&(!q||[p.title,p.title_original,p.authors.join(' '),p.abstract,...p.tags].join(' ').toLowerCase().includes(q)));grid.innerHTML=shown.map(p=>card(p,papers.indexOf(p))).join('');document.getElementById('empty').hidden=shown.length>0;document.getElementById('paperCount').textContent=String(papers.length).padStart(2,'0');document.getElementById('allCount').textContent=papers.length;}
-function makeFilters(){const tags=[...new Set(papers.flatMap(p=>p.tags||[]))];filters.innerHTML=`<button class="filter active" data-tag="全部">全部 <span>${papers.length}</span></button>`+tags.map(t=>`<button class="filter" data-tag="${esc(t)}">${esc(t)} <span>${papers.filter(p=>p.tags.includes(t)).length}</span></button>`).join('');filters.addEventListener('click',e=>{const b=e.target.closest('button[data-tag]');if(!b)return;activeTag=b.dataset.tag;filters.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));draw();});}
+function card(p,i){return `<article class="card"><a href="${esc(p.reader)}" aria-label="阅读：${esc(p.title)}"><div class="card-visual"><span class="card-number">NO. ${String(i+1).padStart(2,'0')}</span>${p.cover ? `<img src="${esc(p.cover)}" alt="论文图表预览" loading="lazy">` : '<span>arXiv</span>'}</div></a><div class="card-body"><div class="card-meta"><span>${esc(p.venue)}</span><span>${esc(p.year)}</span></div><h3>${esc(p.title)}</h3><p class="original-title">${esc(p.title_original)}</p><p class="card-abstract">${esc(p.abstract)}</p><div class="tag-row">${(p.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${quickRead(p)}</div><div class="card-foot"><a href="${esc(p.reader)}"><span>${p.external ? '打开 arXiv 原文' : '打开阅读页 · '+esc(p.status)}</span><span>↗</span></a>${p.pdf?`<a href="${esc(p.pdf)}" target="_blank" rel="noopener">原文 PDF ↗</a>`:''}</div></article>`}
+function draw(){setQuickRead(null);const q=search.value.trim().toLowerCase();const shown=papers.filter(p=>(activeTag==='全部'||p.tags.includes(activeTag))&&(!q||[p.title,p.title_original,p.authors.join(' '),p.abstract,...p.tags].join(' ').toLowerCase().includes(q)));grid.innerHTML=shown.map(p=>card(p,papers.indexOf(p))).join('');document.getElementById('empty').hidden=shown.length>0;document.getElementById('paperCount').textContent=String(papers.length).padStart(2,'0');document.getElementById('allCount').textContent=papers.length;}
+function makeFilters(){const tags=[...new Set(papers.flatMap(p=>p.tags||[]))];filters.innerHTML=`<button class="filter active" data-tag="全部">全部 <span id="allCount">${papers.length}</span></button>`+tags.map(t=>`<button class="filter" data-tag="${esc(t)}">${esc(t)} <span>${papers.filter(p=>p.tags.includes(t)).length}</span></button>`).join('');filters.addEventListener('click',e=>{const b=e.target.closest('button[data-tag]');if(!b)return;activeTag=b.dataset.tag;filters.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));draw();});}
 search.addEventListener('input',draw);
+
+function quickRead(paper) {
+  const summary = paperSummaries[paper.id];
+  if (!summary) return '';
+
+  const panelId = 'quick-read-' + esc(paper.id);
+  return '<div class="quick-read">'
+    + '<button type="button" class="quick-read-button" aria-expanded="false" aria-controls="' + panelId + '">论文速读</button>'
+    + '<dl class="quick-read-panel" id="' + panelId + '" hidden>'
+    + '<dt>研究问题</dt><dd>' + esc(summary.problem) + '</dd>'
+    + '<dt>采用方法</dt><dd>' + esc(summary.method) + '</dd>'
+    + '<dt>创新与结果</dt><dd>' + esc(summary.contribution) + '</dd>'
+    + '</dl></div>';
+}
+
+let openQuickRead = null;
+let pinnedQuickRead = false;
+
+function setQuickRead(next, pinned = false) {
+  if (openQuickRead && openQuickRead !== next) {
+    openQuickRead.querySelector('button').setAttribute('aria-expanded', 'false');
+    openQuickRead.querySelector('.quick-read-panel').hidden = true;
+  }
+  if (next) {
+    next.querySelector('button').setAttribute('aria-expanded', 'true');
+    next.querySelector('.quick-read-panel').hidden = false;
+  }
+  openQuickRead = next;
+  pinnedQuickRead = pinned;
+}
+
+grid.addEventListener('pointerover', event => {
+  if (event.pointerType !== 'mouse' || pinnedQuickRead) return;
+  const trigger = event.target.closest('.quick-read-button');
+  if (trigger) setQuickRead(trigger.closest('.quick-read'));
+});
+
+grid.addEventListener('pointerout', event => {
+  if (event.pointerType !== 'mouse' || pinnedQuickRead || !openQuickRead) return;
+  if (openQuickRead.contains(event.target) && !openQuickRead.contains(event.relatedTarget)) {
+    setQuickRead(null);
+  }
+});
+
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('.quick-read-button');
+  if (trigger) {
+    const widget = trigger.closest('.quick-read');
+    setQuickRead(openQuickRead === widget && pinnedQuickRead ? null : widget, true);
+  } else if (openQuickRead && !openQuickRead.contains(event.target)) {
+    setQuickRead(null);
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && openQuickRead) {
+    if (openQuickRead.contains(document.activeElement)) {
+      openQuickRead.querySelector('button').focus();
+    }
+    setQuickRead(null);
+  }
+});
+
 // Keep the directory available when index.html is opened directly from disk.
 // papers.json remains the canonical editable catalog for the local-server mode.
 const embeddedPapers=[
