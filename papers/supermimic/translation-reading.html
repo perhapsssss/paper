@@ -8,10 +8,24 @@
 svg.equation-svg{display:block;max-width:100%;height:auto;margin:.35em 0}main section[id], .pair[id]{scroll-margin-top:110px}figure{margin:1.6em 0}figcaption,.source-note{font-size:14px;color:var(--muted)}.source-note{border-left:3px solid var(--accent);padding-left:.85em}table th{text-align:left}@media print{a{color:inherit}}
 </style></head><body>
 <header><strong>SuperMimic｜中文解读</strong><button id="zhBtn" class="active" type="button" aria-pressed="true" onclick="setMode('zh')">中文阅读</button><button id="parallelBtn" type="button" aria-pressed="false" onclick="setMode('parallel')">中英对照要点</button><a class="tool" href="https://arxiv.org/pdf/2610.28480v3" target="_blank" rel="noopener">查看原文 PDF ↗</a><a class="tool" href="../../index.html">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
-<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a data-section="overview" href="#overview">摘要与阅读重点</a></li><li><a data-section="context" href="#context">1–2. 问题与已有路线</a></li><li><a data-section="method" href="#method">3. 方法：采样、建模、更新</a></li><li><a data-section="experiments" href="#experiments">4. 实验：怎么算快、怎么算失败</a></li><li><a data-section="limits" href="#limits">5–6. 结论、边界与复现切入点</a></li><li><a data-section="refs" href="#refs">原文与延伸阅读</a></li></ul></nav><main>
-<article class="chinese"><h1>SuperMimic：用一个可微世界模型扩展人形机器人全身控制</h1><p lang="en"><strong>SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model</strong></p><p>Qiayuan Liao · Yiyang Shao · Junfeng Long · Kevin Zakka · Roberto Horowitz · Pieter Abbeel · Koushil Sreenath</p><p>UC Berkeley · CoRL 2026（Oral） · arXiv:2610.28480v3 · 2026-11-19</p><p class="source-note">本站原创分章节解读，非全文翻译。原文、原图与参考文献表请见作者发布版本。</p><section id="overview"><h2>摘要与阅读重点</h2><p>SuperMimic 研究的是<strong>全身动作跟踪</strong>：参考动作已经给定，控制器要让人形机器人在接触、腾空或姿态突变时跟住目标。论文最值得看的不是「让机器人做翻滚」本身，而是怎样让同一个控制器覆盖很多动作，又不把训练都压在物理仿真采样上。</p><p>作者把两个问题拆开：仿真器继续负责生成可信的状态转移；可微模型负责快速预测并为训练提供梯度。部署时只运行训练后的策略，不在线调用可微模型求解动作。</p></section><section id="context"><h2>1–2. 问题与已有路线</h2><p>SONIC 代表一种路线：在大动作库上用无模型 PPO 训练通用跟踪器。PPO 不显式学习状态如何随动作变化，而是从采样轨迹的回报估计更新方向。SuperMimic 的出发点是：动作种类虽然不同，执行动作的仍是同一台机器人，惯性、关节和接触动力学可以共用。</p><p>从控制角度看，它学的是一个可求导的动力学代理，而不是给每条动作单独学一个模型。与在线 MPC 不同，这里的预测与反传主要发生在<strong>离线训练</strong>，输出是可以直接执行的策略。</p></section><section id="method"><h2>3. 方法：采样、建模、更新</h2><p><strong>① 采集：</strong>当前策略在 MuJoCo Warp 中追踪参考动作，记录状态、动作以及域随机化参数，放入回放缓冲区。<strong>② 建模：</strong>从缓冲区取连续窗口，用多步预测对照仿真轨迹拟合模型。模型与策略交替更新，不是先学好模型就永远冻结。<strong>③ 更新：</strong>在单次策略更新内固定模型参数，从仿真记录的状态出发做短时展开，对预测回报做时间反向传播（BPTT）。</p>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a data-section="overview" href="#overview">摘要</a></li><li><a data-section="context" href="#context">1–2. 引言与相关工作</a></li><li><a data-section="method" href="#method">3. 方法</a></li><li><a data-section="experiments" href="#experiments">4. 实验结果</a></li><li><a data-section="limits" href="#limits">5–6. 结论与局限</a></li><li><a data-section="refs" href="#refs">原文与延伸阅读</a></li></ul></nav><main>
+<article class="chinese"><h1>SuperMimic：用一个可微世界模型扩展人形机器人全身控制</h1><p lang="en"><strong>SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model</strong></p><p>Qiayuan Liao · Yiyang Shao · Junfeng Long · Kevin Zakka · Roberto Horowitz · Pieter Abbeel · Koushil Sreenath</p><p>UC Berkeley · CoRL 2026（Oral） · arXiv:2610.28480v3 · 2026-11-19</p><p class="source-note">本站原创分章节解读，非全文翻译。原文、原图与参考文献表请见作者发布版本。</p><section id="overview"><h2>摘要</h2><p class="source-note">对应原文：<a href="https://arxiv.org/pdf/2610.28480v3#page=1">Abstract ↗</a></p>
+<p>论文的任务是<strong>通用人形全身动作跟踪</strong>：给控制器一段参考动作，由同一个策略生成关节指令，而不是给每段动作单独训练控制器。参考动作可以是步行、跑跳，也可以涉及躯干和四肢共同接触地面。作者问的是，扩大参考动作库时，训练开销是否一定要跟着采样量一起增大。</p>
+<p>SuperMimic 用仿真转移数据拟合一个可微世界模型，并在这个模型中展开短轨迹，把目标函数的梯度反传到策略参数。世界模型和策略在同一个循环内交替更新。训练所得策略转移到 Unitree G1；部署不要求把训练用的世界模型也运行在机器人上。</p>
+</section><section id="context"><h2>1–2. 引言与相关工作</h2><p class="source-note">对应原文：<a href="https://arxiv.org/pdf/2610.28480v3#page=2">§1 Introduction；§2 Related Work ↗</a></p>
+<h3>1. 引言：动作库扩大时，训练为何变贵？</h3>
+<p>现有方法有两条典型路线：先为若干动作训练专门策略，再把它们蒸馏到通用控制器；或者直接在大型动作库上训练一个策略。前者会受到蒸馏损失影响，后者需要大量仿真采样。作者以 SONIC 为例：它采用无模型 PPO，在 128 张 L40 上训练约 168 小时。这里的重点不是动作之间有多相像，而是它们始终由同一个机器人执行，刚体、关节和足地接触的动力学可以在动作之间复用。</p>
+<h3>2. 相关工作：作者和哪几类方法比较？</h3>
+<p>在动作跟踪上，DeepMimic、PHC、BeyondMimic 和 SONIC 说明，参考动作和物理约束可以一起用来训练表现丰富的控制器。可微动力学也不是 SuperMimic 首创：SuperTrack 等工作已经用学习到的仿真代理改善仿真角色的控制。本文往前推进的地方，是把这一思路用于大型人形动作库，并把学到的跟踪策略部署到真机。</p>
+<p>在基于模型的策略优化上，DMO 用仿真器做前向展开、用学习模型做反向求导；SuperMimic 在更新策略时，前向和反向都走同一个学习模型。前者减少前向模型误差，后者让这部分训练不再受物理仿真器吞吐量限制。RWM 等方法也在模型轨迹上训练策略，但仍用 PPO；本文比较的关键是，策略更新是否直接使用模型提供的动作梯度。</p>
+</section><section id="method"><h2>3. 方法</h2><p class="source-note">对应原文：<a href="https://arxiv.org/pdf/2610.28480v3#page=4">§3 Method，图 2 与式 (1)–(3) ↗</a></p>
+<h3>3.1 训练循环：从哪里取数据，策略实际输出什么？</h3>
+<p>作者把任务写成带目标条件的部分可观测决策过程。策略接收本体观测和当前参考目标，输出归一化的关节位置设定值；它不直接观察仿真器的完整状态。采集时，可在策略动作上加入探索噪声。回放缓冲区记录的是<strong>仿真实际执行的加噪动作</strong>，所以世界模型拿到的动作与随后记录的状态转移能够对应。</p>
+<p>每轮先用当前策略刷新缓冲区，再抽取短窗口拟合模型，最后用这个模型更新策略。旧策略采到的数据仍可用于建模：在状态、动作和仿真参数已知的前提下，机器人动力学不因采样策略改变。</p>
 <figure><img src="assets/figures/training-loop.svg" alt="原创图：仿真采样、共享世界模型和策略/评论家更新"><figcaption>图 A｜训练闭环（本站原创示意，依据原论文 §3；不是原图）。</figcaption></figure>
-<p>用简化记号表示，模型让动作的影响能沿后续状态传回策略：</p>
+<h3>3.2 可微世界模型：学什么、不学什么？</h3>
+<p>作者把摩擦、标定偏差和躯干质心等量作为每个仿真回合的条件，而不是让模型把这些不同设置混成随机预测。模型提供四类输出：下一状态、奖励、无噪观测和终止信息。某些量如果可以直接由解析式计算，就没有必要再让网络去拟合对应输出。</p>
+<p>模型从缓冲区中的一个已记录状态出发，按记录的动作自回归预测 <strong>8 步</strong>。式 (1) 将状态和观测的预测误差、奖励误差及终止标签的二元交叉熵合起来；解析计算的输出不计入对应的拟合损失。这里不是每一步都把真实状态重新喂给模型，而是让它带着上一时刻的预测继续往前走，因此训练误差会包含早期预测对后续步骤的影响。</p>
 <div class="math"><svg class="equation-svg" role="img" aria-labelledby="eqtitle-1" xmlns:xlink="http://www.w3.org/1999/xlink" width="254pt" height="18pt" viewBox="0 0 254 18" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="eqtitle-1">动作由策略对观测与目标给出；模型根据当前状态、动作和仿真参数预测下一状态。</title>
  
  <defs>
@@ -529,8 +543,10 @@ z
   </g>
  </g>
 </svg></div>
-<p>这里 <var>g<sub>t</sub></var> 是参考目标，<var>ξ</var> 是仿真上下文。评论家 <var>V<sub>ψ</sub></var> 用来估计预测窗口之外的价值。下面只表示结构，不是原论文式 (2) 的逐项复写：</p>
-<div class="math"><svg class="equation-svg" role="img" aria-labelledby="eqtitle-2" xmlns:xlink="http://www.w3.org/1999/xlink" width="219pt" height="43pt" viewBox="0 0 219 43" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="eqtitle-2">目标函数近似等于短时折扣回报之和，加上折扣后的末端价值。</title>
+<h3>3.3 在模型里更新策略：为什么还需要评论家？</h3>
+<p>每次策略更新，从缓冲区中抽一个状态，并带上该状态对应的仿真参数。模型先预测无噪观测，再在模型外加入传感器噪声，策略据此作出动作。默认展开 <strong>32 步</strong>，这与建模用的 8 步训练窗口是两个参数。世界模型在这次更新期间固定，但梯度仍可穿过它回到策略。</p>
+<p>式 (2) 由预测窗口内的折扣奖励和窗口末端的价值组成。模型预测的终止概率会逐步降低后续回报的权重，这就是作者使用的<strong>软存活权重</strong>；它用可微的方式表达「轨迹可能已经失败」。下式保留原文的变量和结构，图为本站排版。</p>
+<div class="math"><svg class="equation-svg" role="img" aria-labelledby="eqtitle-2" xmlns:xlink="http://www.w3.org/1999/xlink" width="359pt" height="43pt" viewBox="0 0 359 43" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="eqtitle-2">论文式 2：对模型内折扣回报与终端价值求期望，逐步计入软存活权重。</title>
  
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
@@ -538,8 +554,8 @@ z
  <g id="eq2-figure_1">
   <g id="eq2-patch_1">
    <path d="M 0 43 
-L 219 43 
-L 219 0 
+L 359 43 
+L 359 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
@@ -548,6 +564,16 @@ z
    
    <g style="fill: #1e3038" transform="translate(0 26) scale(0.18 -0.18)">
     <defs>
+     <path id="eq2-STIXSizeOneSym-Regular-302" d="M -1024 3546 
+L -1434 3546 
+L -2816 4480 
+L -4198 3546 
+L -4608 3546 
+L -2970 4909 
+L -2662 4909 
+L -1024 3546 
+z
+" transform="scale(0.015625)"/>
      <path id="eq2-STIXGeneral-Italic-4a" d="M 3142 4179 
 L 3142 4077 
 Q 2867 4038 2784 3964 
@@ -627,39 +653,17 @@ Q 1274 2534 1059 3120
 Q 845 3706 186 4224 
 z
 " transform="scale(0.015625)"/>
-     <path id="eq2-STIXGeneral-Regular-2248" d="M 3866 3040 
-L 4077 3040 
-Q 4045 2566 3769 2150 
-Q 3494 1734 3066 1734 
-Q 2803 1734 2460 1939 
-Q 2118 2144 1804 2349 
-Q 1491 2554 1306 2554 
-Q 992 2554 800 2304 
-Q 608 2054 518 1670 
-L 307 1670 
-Q 333 2189 617 2582 
-Q 902 2976 1350 2976 
-Q 1613 2976 1955 2771 
-Q 2298 2566 2611 2361 
-Q 2925 2157 3117 2157 
-Q 3680 2157 3866 3040 
+     <path id="eq2-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
 z
-M 3866 1530 
-L 4077 1530 
-Q 4045 1056 3769 640 
-Q 3494 224 3066 224 
-Q 2803 224 2460 429 
-Q 2118 634 1804 838 
-Q 1491 1043 1306 1043 
-Q 992 1043 800 793 
-Q 608 544 518 160 
-L 307 160 
-Q 333 678 617 1072 
-Q 902 1466 1350 1466 
-Q 1613 1466 1955 1261 
-Q 2298 1056 2611 851 
-Q 2925 646 3117 646 
-Q 3680 646 3866 1530 
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
 z
 " transform="scale(0.015625)"/>
      <path id="eq2-STIXNonUnicode-Italic-e156" d="M 4250 4179 
@@ -681,6 +685,158 @@ L 1414 3942
 L 416 237 
 L 928 237 
 L 1914 3942 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-73" d="M 2342 2829 
+L 2214 1933 
+L 2112 1933 
+Q 2022 2675 1542 2675 
+Q 1370 2675 1267 2579 
+Q 1165 2483 1165 2310 
+Q 1165 2067 1510 1658 
+Q 1946 1152 1946 787 
+Q 1946 397 1686 163 
+Q 1427 -70 1024 -70 
+Q 838 -70 672 -6 
+Q 538 51 390 51 
+Q 262 51 205 -83 
+L 102 -83 
+L 230 934 
+L 333 934 
+Q 461 64 973 64 
+Q 1203 64 1331 192 
+Q 1459 320 1459 557 
+Q 1459 845 1101 1293 
+Q 698 1798 698 2131 
+Q 698 2451 909 2636 
+Q 1120 2822 1472 2822 
+Q 1600 2822 1830 2758 
+Q 1971 2714 2061 2714 
+Q 2189 2714 2253 2829 
+L 2342 2829 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-30" d="M 3046 2112 
+Q 3046 1683 2963 1302 
+Q 2880 922 2717 602 
+Q 2554 282 2266 96 
+Q 1978 -90 1600 -90 
+Q 1210 -90 915 108 
+Q 621 307 461 640 
+Q 301 973 227 1350 
+Q 154 1728 154 2150 
+Q 154 2746 301 3222 
+Q 448 3699 790 4012 
+Q 1133 4326 1626 4326 
+Q 2253 4326 2649 3712 
+Q 3046 3098 3046 2112 
+z
+M 2432 2080 
+Q 2432 3091 2217 3625 
+Q 2003 4160 1587 4160 
+Q 1190 4160 979 3622 
+Q 768 3085 768 2106 
+Q 768 1120 979 598 
+Q 1190 77 1600 77 
+Q 2003 77 2217 598 
+Q 2432 1120 2432 2080 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-223c" d="M 3866 2317 
+L 4077 2317 
+Q 4045 1843 3769 1427 
+Q 3494 1011 3066 1011 
+Q 2803 1011 2460 1216 
+Q 2118 1421 1804 1625 
+Q 1491 1830 1306 1830 
+Q 992 1830 800 1580 
+Q 608 1331 518 947 
+L 307 947 
+Q 333 1466 617 1859 
+Q 902 2253 1350 2253 
+Q 1613 2253 1955 2048 
+Q 2298 1843 2611 1638 
+Q 2925 1434 3117 1434 
+Q 3680 1434 3866 2317 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-3c1" d="M -58 -864 
+L 422 966 
+Q 640 1811 1081 2316 
+Q 1523 2822 2042 2822 
+Q 2189 2822 2278 2816 
+Q 2368 2810 2525 2765 
+Q 2682 2720 2774 2633 
+Q 2867 2547 2940 2371 
+Q 3014 2195 3014 1946 
+Q 3014 1210 2403 570 
+Q 1792 -70 1107 -70 
+Q 864 -70 672 38 
+L 442 -864 
+Q 378 -1126 243 -1312 
+L -256 -1312 
+Q -128 -1114 -58 -864 
+z
+M 2445 1997 
+Q 2445 2291 2333 2489 
+Q 2221 2688 2022 2688 
+Q 1747 2688 1472 2361 
+Q 1197 2035 1056 1530 
+Q 762 467 762 288 
+Q 762 186 851 118 
+Q 941 51 1075 51 
+Q 1472 58 1798 390 
+Q 2125 723 2285 1161 
+Q 2445 1600 2445 1997 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-2c" d="M 531 -902 
+L 467 -781 
+Q 998 -422 998 -96 
+Q 998 -13 909 -13 
+Q 883 -13 822 -25 
+Q 762 -38 723 -38 
+Q 352 -38 352 288 
+Q 352 454 457 553 
+Q 563 653 736 653 
+Q 954 653 1101 496 
+Q 1248 339 1248 96 
+Q 1248 -198 1053 -473 
+Q 858 -749 531 -902 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-3c0" d="M 3430 2739 
+L 3296 2266 
+L 2643 2266 
+Q 2624 2195 2502 1782 
+Q 2381 1370 2297 1072 
+Q 2214 774 2214 717 
+Q 2214 448 2413 448 
+Q 2694 448 2867 838 
+L 2970 838 
+Q 2886 486 2652 208 
+Q 2419 -70 2093 -70 
+Q 1901 -70 1808 67 
+Q 1715 205 1715 410 
+Q 1715 627 1824 922 
+L 2310 2266 
+L 1645 2266 
+Q 1568 2061 1401 1469 
+Q 1235 877 1068 512 
+Q 902 147 672 -38 
+Q 563 -115 442 -115 
+Q 314 -115 218 -32 
+Q 122 51 122 166 
+Q 122 429 314 480 
+Q 634 563 774 928 
+L 1299 2266 
+L 1261 2266 
+Q 973 2266 819 2208 
+Q 666 2150 474 1914 
+L 371 1914 
+Q 640 2362 931 2550 
+Q 1222 2739 1696 2739 
+L 3430 2739 
 z
 " transform="scale(0.015625)"/>
      <path id="eq2-STIXSizeThreeSym-Regular-5b" d="M 3142 12941 
@@ -807,45 +963,6 @@ L 1382 2739
 L 1894 2739 
 z
 " transform="scale(0.015625)"/>
-     <path id="eq2-STIXGeneral-Regular-3d" d="M 4077 2048 
-L 307 2048 
-L 307 2470 
-L 4077 2470 
-L 4077 2048 
-z
-M 4077 768 
-L 307 768 
-L 307 1190 
-L 4077 1190 
-L 4077 768 
-z
-" transform="scale(0.015625)"/>
-     <path id="eq2-STIXGeneral-Regular-30" d="M 3046 2112 
-Q 3046 1683 2963 1302 
-Q 2880 922 2717 602 
-Q 2554 282 2266 96 
-Q 1978 -90 1600 -90 
-Q 1210 -90 915 108 
-Q 621 307 461 640 
-Q 301 973 227 1350 
-Q 154 1728 154 2150 
-Q 154 2746 301 3222 
-Q 448 3699 790 4012 
-Q 1133 4326 1626 4326 
-Q 2253 4326 2649 3712 
-Q 3046 3098 3046 2112 
-z
-M 2432 2080 
-Q 2432 3091 2217 3625 
-Q 2003 4160 1587 4160 
-Q 1190 4160 979 3622 
-Q 768 3085 768 2106 
-Q 768 1120 979 598 
-Q 1190 77 1600 77 
-Q 2003 77 2217 598 
-Q 2432 1120 2432 2080 
-z
-" transform="scale(0.015625)"/>
      <path id="eq2-STIXGeneral-Italic-3b3" d="M 2803 2739 
 L 1050 250 
 Q 1037 32 1030 -73 
@@ -881,6 +998,32 @@ L -2470 3245
 L -1677 4314 
 L -1280 4314 
 L -480 3245 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-63" d="M 2240 685 
+L 2342 621 
+Q 2048 250 1769 90 
+Q 1491 -70 1133 -70 
+Q 678 -70 435 179 
+Q 192 429 192 915 
+Q 192 1344 409 1744 
+Q 627 2144 979 2432 
+Q 1472 2822 2048 2822 
+Q 2342 2822 2531 2675 
+Q 2720 2528 2720 2304 
+Q 2720 2176 2630 2086 
+Q 2541 1997 2413 1997 
+Q 2285 1997 2224 2070 
+Q 2163 2144 2163 2253 
+Q 2163 2310 2211 2403 
+Q 2259 2496 2259 2560 
+Q 2259 2688 2022 2688 
+Q 1619 2688 1325 2381 
+Q 742 1766 742 890 
+Q 742 544 889 352 
+Q 1037 160 1312 160 
+Q 1562 160 1766 281 
+Q 1971 403 2240 685 
 z
 " transform="scale(0.015625)"/>
      <path id="eq2-STIXGeneral-Italic-72" d="M 1126 1427 
@@ -981,33 +1124,103 @@ Q 3872 2822 4134 2822
 L 4275 2822 
 z
 " transform="scale(0.015625)"/>
-     <path id="eq2-STIXGeneral-Italic-73" d="M 2342 2829 
-L 2214 1933 
-L 2112 1933 
-Q 2022 2675 1542 2675 
-Q 1370 2675 1267 2579 
-Q 1165 2483 1165 2310 
-Q 1165 2067 1510 1658 
-Q 1946 1152 1946 787 
-Q 1946 397 1686 163 
-Q 1427 -70 1024 -70 
-Q 838 -70 672 -6 
-Q 538 51 390 51 
-Q 262 51 205 -83 
-L 102 -83 
-L 230 934 
-L 333 934 
-Q 461 64 973 64 
-Q 1203 64 1331 192 
-Q 1459 320 1459 557 
-Q 1459 845 1101 1293 
-Q 698 1798 698 2131 
-Q 698 2451 909 2636 
-Q 1120 2822 1472 2822 
-Q 1600 2822 1830 2758 
-Q 1971 2714 2061 2714 
-Q 2189 2714 2253 2829 
-L 2342 2829 
+     <path id="eq2-STIXGeneral-Italic-67" d="M 3014 2342 
+L 2701 2342 
+Q 2758 2227 2758 2016 
+Q 2758 1613 2390 1289 
+Q 2022 966 1574 966 
+Q 1459 966 1376 986 
+Q 1357 992 1331 992 
+Q 1248 992 1174 909 
+Q 1101 826 1101 730 
+Q 1101 576 1555 461 
+Q 2464 243 2464 -352 
+Q 2464 -781 2105 -1049 
+Q 1747 -1318 1120 -1318 
+Q 621 -1318 336 -1142 
+Q 51 -966 51 -627 
+Q 51 -378 195 -202 
+Q 339 -26 800 250 
+Q 627 352 627 499 
+Q 627 806 1120 1037 
+Q 614 1216 614 1728 
+Q 614 2202 1004 2512 
+Q 1395 2822 1901 2822 
+Q 2272 2822 2528 2643 
+Q 2598 2592 2630 2592 
+L 3014 2592 
+L 3014 2342 
+z
+M 2253 2227 
+Q 2253 2477 2166 2579 
+Q 2080 2682 1894 2682 
+Q 1587 2682 1350 2362 
+Q 1114 2042 1114 1581 
+Q 1114 1357 1216 1229 
+Q 1318 1101 1498 1101 
+Q 1818 1101 2042 1478 
+Q 2253 1837 2253 2227 
+z
+M 2080 -576 
+Q 2080 -352 1878 -201 
+Q 1677 -51 1165 109 
+Q 1011 154 947 179 
+Q 902 179 752 57 
+Q 602 -64 531 -154 
+Q 403 -314 403 -525 
+Q 403 -1178 1216 -1178 
+Q 1594 -1178 1837 -1002 
+Q 2080 -826 2080 -576 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-3be" d="M 1894 4371 
+L 1920 4269 
+Q 1453 4115 1453 3808 
+Q 1453 3654 1638 3622 
+Q 2221 4013 2554 4013 
+Q 2854 4013 2854 3814 
+Q 2854 3622 2601 3510 
+Q 2349 3398 1856 3398 
+Q 1619 3398 1465 3180 
+Q 1312 2963 1312 2790 
+Q 1312 2573 1478 2451 
+Q 1856 2714 2362 2714 
+Q 2701 2714 2701 2522 
+Q 2701 2406 2617 2326 
+Q 2534 2246 2406 2208 
+Q 2278 2170 2169 2154 
+Q 2061 2138 1965 2138 
+Q 1779 2138 1504 2221 
+Q 1158 2106 841 1741 
+Q 525 1376 518 1043 
+Q 518 730 694 589 
+Q 870 448 1216 448 
+Q 1261 448 1350 451 
+Q 1440 454 1459 454 
+Q 1862 454 2080 294 
+Q 2298 134 2298 -134 
+Q 2298 -422 2118 -678 
+Q 1978 -896 1728 -1040 
+Q 1478 -1184 1261 -1184 
+Q 1082 -1184 957 -1101 
+Q 832 -1018 832 -851 
+Q 832 -742 909 -662 
+Q 986 -582 1107 -582 
+Q 1210 -582 1328 -675 
+Q 1446 -768 1523 -768 
+Q 1734 -768 1888 -643 
+Q 2042 -518 2042 -326 
+Q 2042 -6 1555 -6 
+Q 1472 -6 1270 -38 
+Q 1069 -70 973 -70 
+Q 192 -70 192 685 
+Q 198 1210 508 1651 
+Q 819 2093 1312 2336 
+Q 1075 2496 1075 2739 
+Q 1075 3117 1446 3424 
+Q 1363 3424 1254 3510 
+Q 1146 3597 1146 3712 
+Q 1146 4179 1894 4371 
 z
 " transform="scale(0.015625)"/>
      <path id="eq2-STIXSizeThreeSym-Regular-5d" d="M 1811 -2522 
@@ -1021,59 +1234,87 @@ L 1811 13222
 L 1811 -2522 
 z
 " transform="scale(0.015625)"/>
-     <path id="eq2-STIXGeneral-Regular-2e" d="M 1158 275 
-Q 1158 134 1052 32 
-Q 947 -70 800 -70 
-Q 653 -70 550 32 
-Q 448 134 448 281 
-Q 448 429 553 534 
-Q 659 640 806 640 
-Q 947 640 1052 531 
-Q 1158 422 1158 275 
-z
-" transform="scale(0.015625)"/>
     </defs>
+    <use xlink:href="#eq2-STIXSizeOneSym-Regular-302" transform="translate(62.162498 34.83125) scale(0.792857)"/>
     <use xlink:href="#eq2-STIXGeneral-Italic-4a" transform="translate(0 0.8)"/>
     <use xlink:href="#eq2-STIXGeneral-Regular-28" transform="translate(44.399994 0.8)"/>
     <use xlink:href="#eq2-STIXGeneral-Italic-3b8" transform="translate(77.699982 0.8)"/>
     <use xlink:href="#eq2-STIXGeneral-Regular-29" transform="translate(125.699966 0.8)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-2248" transform="translate(173.439951 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-3d" transform="translate(173.439951 0.8)"/>
     <use xlink:href="#eq2-STIXNonUnicode-Italic-e156" transform="translate(256.379932 0.8)"/>
-    <use xlink:href="#eq2-STIXSizeThreeSym-Regular-5b" transform="translate(320.279926 -54.328125) scale(0.95658)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(368.857425 95.846875) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-2212" transform="translate(429.50541 95.846875) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-31" transform="translate(487.563396 95.846875) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-2211" transform="translate(405.857425 0.8)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-74" transform="translate(384.857425 -91.171875) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-3d" transform="translate(414.425414 -91.171875) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-30" transform="translate(472.483401 -91.171875) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-3b3" transform="translate(522.563386 0.8)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-74" transform="translate(569.611808 36.075) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-302" transform="translate(640.799923 6.690625)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-72" transform="translate(593.481174 0.8)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-74" transform="translate(633.924449 -12.428125) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-2b" transform="translate(672.233812 0.8)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-3b3" transform="translate(755.173793 0.8)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(802.222216 36.075) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-56" transform="translate(857.171578 0.8)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-3c8" transform="translate(918.271569 -12.428125) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-28" transform="translate(963.560939 0.8)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-302" transform="translate(1044.179676 6.8)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-73" transform="translate(996.860927 0.8)"/>
-    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(1037.304202 -12.428125) scale(0.7)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-29" transform="translate(1092.253564 0.8)"/>
-    <use xlink:href="#eq2-STIXSizeThreeSym-Regular-5d" transform="translate(1125.553552 -54.328125) scale(0.95658)"/>
-    <use xlink:href="#eq2-STIXGeneral-Regular-2e" transform="translate(1174.131052 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-73" transform="translate(321.823207 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-30" transform="translate(349.053203 -21.687812) scale(0.49)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-223c" transform="translate(386.747755 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3c1" transform="translate(444.805742 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-30" transform="translate(480.085737 -21.687812) scale(0.49)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2c" transform="translate(507.672292 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3c0" transform="translate(543.703779 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3b8" transform="translate(578.983775 -21.687812) scale(0.49)"/>
+    <use xlink:href="#eq2-STIXSizeThreeSym-Regular-5b" transform="translate(609.999705 -54.328125) scale(0.95658)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(670.610775 95.846875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2212" transform="translate(731.25876 95.846875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-31" transform="translate(789.316746 95.846875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2211" transform="translate(707.610775 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-74" transform="translate(686.610775 -91.171875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-3d" transform="translate(716.178764 -91.171875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-30" transform="translate(774.236751 -91.171875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3b3" transform="translate(824.316736 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-74" transform="translate(871.365158 36.075) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-302" transform="translate(945.928273 6.690625)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-63" transform="translate(895.234524 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-74" transform="translate(941.1778 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-302" transform="translate(1012.365914 6.690625)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-72" transform="translate(965.047166 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-74" transform="translate(1005.490441 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2b" transform="translate(1035.05843 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-31" transform="translate(1093.116417 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2b" transform="translate(1146.965777 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3b3" transform="translate(1229.905759 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(1276.954181 36.075) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-302" transform="translate(1382.597291 6.690625)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-63" transform="translate(1331.903543 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(1377.846818 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-56" transform="translate(1432.79618 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3c8" transform="translate(1493.896171 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-28" transform="translate(1539.185542 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-302" transform="translate(1619.804278 6.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-73" transform="translate(1572.48553 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(1612.928805 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2c" transform="translate(1667.878167 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-67" transform="translate(1707.318148 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(1757.318133 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2c" transform="translate(1812.267495 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3be" transform="translate(1851.707476 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-29" transform="translate(1897.10747 0.8)"/>
+    <use xlink:href="#eq2-STIXSizeThreeSym-Regular-5d" transform="translate(1942.441029 -54.328125) scale(0.95658)"/>
    </g>
   </g>
  </g>
 </svg></div>
-<p>反传穿过学习模型，不穿过 MuJoCo Warp 本身。因此即使物理仿真含非平滑接触，也不要求仿真器提供梯度。反过来，可微也不保证模型在碰撞和滑移附近给出的梯度总是可靠；短预测窗口与评论家的搭配因此很重要。</p></section><section id="experiments"><h2>4. 实验：怎么算快、怎么算失败</h2><p>对照是 SONIC 的<strong>公开检查点</strong>。论文在相同的 129,514 个基准动作上计算仿真回报与失败数。3 小时包含采集仿真转移、拟合模型和更新策略，不包括之后的检查点评估。</p>
+<p>评论家用模型内轨迹生成的目标回报拟合，按式 (3) 从末端价值向前递推。与 PPO 通过采样估计策略梯度不同，BPTT 利用模型对状态和动作的导数，把后续奖励的变化沿时间传回策略。作者认为这在短窗口内能降低梯度估计的方差。它仍是对学习模型中回报的求导，不能把它当作真实机器人动力学的精确梯度。</p>
+</section><section id="experiments"><h2>4. 实验结果</h2><p class="source-note">对应原文：<a href="https://arxiv.org/pdf/2610.28480v3#page=6">§4 Experimental Results，图 3–7 ↗</a></p>
+<h3>4.1 大动作库对照，以及更可比的 PPO-Sim 实验</h3>
+<p>主对照使用 SONIC 公开检查点。论文所说的归一化回报，是整段动作未折扣奖励之和除以可达到的最大值；轨迹若提前终止，后面的奖励拿不到，分数会受影响。两套策略在同一组 <strong>129,514 个训练库动作</strong>上测试。表中「失败」指触发仿真评测的终止条件，不是真机摔倒次数。</p>
 <table><thead><tr><th>策略</th><th>报告的训练配置</th><th>仿真失败动作数</th></tr></thead><tbody><tr><td>SONIC 公开检查点</td><td>128 张 L40，约 168 小时</td><td>179</td></tr><tr><td>SuperMimic</td><td>1 张 H100，3 小时</td><td>25</td></tr><tr><td>SuperMimic</td><td>2 张 H100，9.8 小时</td><td>0</td></tr></tbody></table>
-<p>更接近机制对照的是原论文图 5(b)：在 LAFAN1 的走、跑、冲刺动作上，双方都用学习模型生成轨迹。用反传的方案达到 PPO-WM 最好训练回报时，只用了约 <strong>1/64</strong> 的模型内预测步数。这比跨硬件的训练时长对比更能说明梯度本身带来的作用。</p>
-<p>实体 Unitree G1 上，同一个跟踪器演示了跳步、侧滚和两种翻转，未逐动作调参。速度指令接口也是独立的初步试验，不应与大动作库的跟踪成绩混为一谈。</p></section><section id="limits"><h2>5–6. 结论、边界与复现切入点</h2><p><strong>可信结论：</strong>一个共享的可微模型能减少大型动作库跟踪的训练开销，且策略可以迁移到同型号实体机器人。<strong>证据边界：</strong>两套系统的 GPU 和训练数据不同；129,514 条是基准里的训练动作，不代表 13 万个未见动作；论文仅平地训练，未验证复杂地形和物体交互；动力学模型也没有用真机数据训练。</p>
-<p>如果想复现思想，我会先固定机器人、奖励、动作数据和仿真设置，比较两项：仿真器中直接训练的 PPO，以及同一学习模型上用反传训练的策略。若还要区分「跑得快」和「梯度更有效」，加上 PPO-WM，再分别记录耗时、模型内步数和保留动作的跟踪表现。不要一开始就把动作库规模当成复现门槛。</p></section><section id="refs"><h2>原文与延伸阅读</h2><ul><li><a href="https://arxiv.org/abs/2610.28480v3">SuperMimic，arXiv:2610.28480v3</a>：方法见 §3，效率与消融见 §4.1–4.3，真机见 §4.4，局限见 §6。</li><li><a href="https://supermimic.github.io/">作者项目页</a>：真机视频、训练对照与交互演示。</li><li><a href="https://doi.org/10.1126/scirobotics.aed4592">SONIC</a>：论文使用的通用动作跟踪基线。</li><li><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a>：PPO 方法出处。</li></ul></section></article>
-<article class="parallel"><h1>SuperMimic｜中英对照要点</h1><p class="source-note">英文栏和中文栏均为本站的原创概述，不是论文逐段摘录。完整结构化解读请切回中文阅读。</p><section class="pair" id="parallel-overview"><div><small>Overview · English summary</small><div class="pair-content">The paper studies reference tracking rather than autonomous motion selection. Physics simulation supplies training transitions; a shared learned model supplies fast rollouts and gradients. Only the learned policy is needed for deployment.</div></div><div><small>摘要与阅读重点 · 中文解读</small><div class="pair-content">本文研究给定参考动作的跟踪，不负责自主选择动作。物理仿真供数据，共享模型提供预测和梯度；部署只需要策略。</div></div></section><section class="pair" id="parallel-context"><div><small>Problem and context · English summary</small><div class="pair-content">Many motions share the same robot dynamics. The learned model reuses that common structure across the motion library; it is a training tool, not an online MPC solver.</div></div><div><small>1–2. 问题与已有路线 · 中文解读</small><div class="pair-content">不同动作共享同一机器人动力学。模型在整个动作库之间复用这一结构，用于训练，不是在线 MPC 求解器。</div></div></section><section class="pair" id="parallel-method"><div><small>Training loop · English summary</small><div class="pair-content">Collect transitions with the current policy, fit the model on short replay windows, then freeze it inside each policy update. Backpropagate through imagined rollouts. The critic estimates return beyond the rollout horizon.</div></div><div><small>3. 方法：采样、建模、更新 · 中文解读</small><div class="pair-content">当前策略采数据，用短轨迹窗口拟合模型；每次更新策略时固定模型并对预测轨迹反传。评论家估计窗口以后的回报。</div></div></section><section class="pair" id="parallel-experiments"><div><small>Experiments and interpretation · English summary</small><div class="pair-content">On the same training-motion benchmark, the one-GPU checkpoint exceeds SONIC’s normalized return and fails fewer motions. The PPO-WM ablation isolates part of the gain from differentiating through dynamics. Hardware demonstrations are separate evidence.</div></div><div><small>4. 实验：怎么算快、怎么算失败 · 中文解读</small><div class="pair-content">单卡检查点在同一训练动作基准上超过 SONIC 的归一化回报，且失败更少。PPO-WM 消融检验可微梯度的作用；真机演示属于另一组证据。</div></div></section><section class="pair" id="parallel-limits"><div><small>Limits and takeaway · English summary</small><div class="pair-content">The benchmark shows training-motion coverage, not held-out generalization. The model uses simulator-only data and flat ground. Compare matched data and rewards before attributing gains to a single cause.</div></div><div><small>5–6. 结论、边界与复现切入点 · 中文解读</small><div class="pair-content">基准结果反映训练动作覆盖，而非未见动作泛化。模型只用仿真数据，训练仅限平地。归因前要对齐数据和奖励。</div></div></section><section class="pair" id="parallel-refs"><div><small>Sources · English summary</small><div class="pair-content">See the original paper for exact objectives, simulation protocol, and detailed results.</div></div><div><small>原文与延伸阅读 · 中文解读</small><div class="pair-content">精确目标函数、仿真协议和详细实验数据请查论文原文。</div></div></section></article>
+<p>单张 H100 的 3 小时包含仿真采集、模型拟合和策略更新，但不含随后对检查点的评估。SuperMimic 使用 264.56 小时的 BONES-SEED 动作数据，SONIC 报告使用 611 小时；GPU 型号也不同。因此这组数据是完整系统对照，不是只替换一种策略更新算法的等条件对照。</p>
+<p>作者另外在 LAFAN1 上做了更受控的比较：40 段动作，总计约 2.45 小时，固定观测、奖励、终止条件、域随机化、网络大小和评测方式，对比仿真器内训练的 <strong>PPO-Sim</strong>。SuperMimic 用一张 GPU，在 1.2 小时内达到 0.82 的评测回报；18 小时预算内，PPO-Sim 用一、四、八张 GPU 达到的最终回报分别是 0.60、0.70 和 0.72。</p>
+<h3>4.2 世界模型有哪三个实际作用？</h3>
+<p>第一，动作数据从 1 小时扩大到 264 小时时，模型的 8 步归一化状态预测误差仍在 0.007–0.011 之间。这个误差是归一化量，不是以米或弧度计的绝对误差。第二，在实际训练所用的并行规模下，模型展开速度比 MuJoCo Warp 快十倍以上；这里比的是展开吞吐，不是端到端训练时间。</p>
+<p>第三，作者用 <strong>PPO-WM</strong> 单独检验梯度的贡献：PPO-WM 和 SuperMimic 都在学习模型里生成轨迹。在 LAFAN1 的走、跑、冲刺动作上，反传方案达到 PPO-WM 最佳训练回报时，约用了其 <strong>1/64</strong> 的模型内预测步数。换句话说，这组实验比的既不是实机样本数，也不是显卡数量，而是在同类模型环境里，多少步预测能带来相近的训练回报。</p>
+<h3>4.3 评论家、预测窗口与受扰恢复</h3>
+<p>图 4 同时比较了不同预测步长和有无评论家。有评论家时，16 步可以达到无评论家、32 步的结果；默认 32 步在有评论家的设置中更快达到论文设定的训练回报阈值。预测窗口也不是越长越好：扩到 128 步后训练达到同一阈值的时间增加，最终回报反而降低。</p>
+<p>另一个对比是在<strong>仿真</strong>中给静态 T 姿态的机器人施加速度扰动。名义跟踪回报配平后，有评论家的策略仍能恢复稳定，无评论家的策略则持续踉跄或在强扰动下跌倒。作者用这个结果说明，窗口之后的价值不仅改变训练速度，也会影响受扰后的恢复行为。</p>
+<h3>4.4–4.5 真机、速度指令接口</h3>
+<p>真机部分用同一套跟踪策略在 Unitree G1 上演示跳步、侧滚和两种翻转，没有按动作分别调参。这个展示验证的是所选动作可以迁移，不是把仿真中的整套动作库逐一搬到真机复测。</p>
+<p>速度接口是初步实验。作者用共享世界模型分别训练直接以速度跟踪为目标的编码器，以及从参考动作读取速度命令、用跟踪奖励训练的对照编码器。672 组阶跃指令中，直接训练的编码器在 650 组里的稳态误差更低。该结果支持用任务本身的奖励训练速度接口，但不能据此认定任意下游接口都能获得同样收益。</p>
+</section><section id="limits"><h2>5–6. 结论与局限</h2><p class="source-note">对应原文：<a href="https://arxiv.org/pdf/2610.28480v3#page=9">§5 Conclusion；§6 Limitations and Future Work ↗</a></p>
+<h3>5. 结论</h3>
+<p>文章的中心结论是：在同一人形平台的大规模参考动作跟踪中，可以把动作之间共享的动力学交给一个可微模型，再用模型内反传训练通用策略。这样既降低重复使用物理仿真的时间成本，也减少为估计策略更新方向而消耗的模型内轨迹。单卡结果、大动作库覆盖和 G1 真机展示分别为这三个层面的主张提供证据，而不是同一个指标的三种说法。</p>
+<h3>6. 作者列出的限制</h3>
+<ul><li><strong>下游接口：</strong>速度奖励只更新速度编码器，不更新共享解码器。因此还有一个没有验证的问题：若两个接口的奖励都能修改解码器，联合训练是否真优于先后训练？</li><li><strong>模型训练数据：</strong>世界模型只见过仿真转移。论文提出可用实机数据进一步修正模型或做系统辨识，但未在本文完成。</li><li><strong>环境范围：</strong>训练仅平地。复杂地形及物体交互属于后续工作；训练动作库的评测结果也不能视为未见动作的泛化成绩。</li></ul>
+<div class="source-note"><strong>本站阅读提示：</strong>复现时可优先对照 PPO-Sim、PPO-WM 与模型内反传，分别记录整体耗时、模型预测步数及保留动作上的跟踪误差。这是复现实验建议，不是作者已经报告的结论。</div>
+</section><section id="refs"><h2>原文与延伸阅读</h2><ul><li><a href="https://arxiv.org/abs/2610.28480v3">SuperMimic，arXiv:2610.28480v3</a>：方法见 §3，效率与消融见 §4.1–4.3，真机见 §4.4，局限见 §6。</li><li><a href="https://supermimic.github.io/">作者项目页</a>：真机视频、训练对照与交互演示。</li><li><a href="https://doi.org/10.1126/scirobotics.aed4592">SONIC</a>：论文使用的通用动作跟踪基线。</li><li><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms</a>：PPO 方法出处。</li></ul></section></article>
+<article class="parallel"><h1>SuperMimic｜中英对照要点</h1><p class="source-note">英文栏和中文栏均为本站的原创概述，不是论文逐段摘录。完整结构化解读请切回中文阅读。</p><section class="pair" id="parallel-overview"><div><small>Overview · English summary</small><div class="pair-content">The paper studies reference tracking rather than autonomous motion selection. Physics simulation supplies training transitions; a shared learned model supplies fast rollouts and gradients. Only the learned policy is needed for deployment.</div></div><div><small>摘要与阅读重点 · 中文解读</small><div class="pair-content">本文研究给定参考动作的跟踪，不负责自主选择动作。物理仿真供数据，共享模型提供预测和梯度；部署只需要策略。</div></div></section><section class="pair" id="parallel-context"><div><small>Problem and context · English summary</small><div class="pair-content">Many motions share the same robot dynamics. The learned model reuses that common structure across the motion library; it is a training tool, not an online MPC solver.</div></div><div><small>1–2. 问题与已有路线 · 中文解读</small><div class="pair-content">不同动作共享同一机器人动力学。模型在整个动作库之间复用这一结构，用于训练，不是在线 MPC 求解器。</div></div></section><section class="pair" id="parallel-method"><div><small>Method · English summary</small><div class="pair-content">The state and executed action go into replay. The model fits eight-step windows and predicts dynamics, a noise-free observation, reward, and termination. The policy update uses 32 imagined steps, soft survival weights and a terminal critic; only the policy gradient, not an update to the model, flows through that rollout.</div></div><div><small>中文解读</small><div class="pair-content">回放保存实际执行的动作。模型用 8 步窗口训练，并预测动力学、无噪观测、奖励及终止；策略更新展开 32 步，计入软存活权重和末端评论家。在这一步，梯度穿过模型更新策略，不更新模型本身。</div></div></section><section class="pair" id="parallel-experiments"><div><small>Experiments · English summary</small><div class="pair-content">The study separates the SONIC checkpoint comparison, a controlled simulator PPO baseline and a PPO baseline inside the world model. It then tests the critic after simulated pushes and shows separate robot demonstrations.</div></div><div><small>中文解读</small><div class="pair-content">原文分别对比 SONIC 检查点、条件更接近的 PPO-Sim 和使用模型轨迹的 PPO-WM，另做仿真抗扰消融与独立的真机展示。</div></div></section><section class="pair" id="parallel-limits"><div><small>Limitations · English summary</small><div class="pair-content">The model was fitted on simulated flat-ground data. The main benchmark is drawn from the training library. Changes to downstream rewards do not train the shared decoder in the reported velocity experiment.</div></div><div><small>中文解读</small><div class="pair-content">模型在平地仿真数据上拟合；主基准来自训练动作库；速度实验中的下游奖励没有更新共享解码器。</div></div></section><section class="pair" id="parallel-refs"><div><small>Sources · English summary</small><div class="pair-content">See the original paper for exact objectives, simulation protocol, and detailed results.</div></div><div><small>原文与延伸阅读 · 中文解读</small><div class="pair-content">精确目标函数、仿真协议和详细实验数据请查论文原文。</div></div></section></article>
 </main><aside class="terms"><h3>术语注释</h3><details><summary>可微世界模型（Differentiable world model）</summary><p>用仿真状态转移学到的动态预测器，可对动作和输入状态求导。</p></details><details><summary>时间反向传播（Backpropagation through time（BPTT））</summary><p>把未来若干步预测回报的梯度传回产生动作的策略参数。</p></details><details><summary>模型内展开（Imagined rollout）</summary><p>不调用物理仿真器，直接在学习模型中向前预测。</p></details><details><summary>评论家（Critic）</summary><p>对预测窗口终点以后的回报做估计。</p></details><details><summary>训练动作覆盖（Training-motion coverage）</summary><p>在训练动作库基准上跟踪成功的范围，不等于未见动作上的表现。</p></details></aside></div>
 <script>
 function setMode(mode){
