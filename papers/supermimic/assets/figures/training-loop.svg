@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="t d">
+<title id="t">SuperMimic 训练闭环</title><desc id="d">策略在仿真器采样，拟合共享可微模型，模型内短预测用于策略与评论家更新，循环迭代。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#246b73"/></marker></defs>
+<rect width="900" height="420" rx="15" fill="#eef3f2"/><path d="M52 102h796" stroke="#b8cfcc"/>
+<g font-family="system-ui,sans-serif"><text x="52" y="64" font-size="33" font-weight="700" fill="#1e3038">SuperMimic</text><text x="53" y="88" font-size="16" fill="#39505b">一个动力学模型，重复用于整套参考动作</text>
+<g fill="#fff" stroke="#b8cfcc" stroke-width="2"><rect x="56" y="157" width="224" height="111" rx="11"/><rect x="338" y="157" width="224" height="111" rx="11"/><rect x="620" y="157" width="224" height="111" rx="11"/></g>
+<g text-anchor="middle"><g fill="#1e3038" font-weight="700" font-size="22"><text x="168" y="203">仿真采样</text><text x="450" y="203">拟合共享模型</text><text x="732" y="203">更新策略与评论家</text></g>
+<g fill="#39505b" font-size="15"><text x="168" y="235">MuJoCo Warp · 回放缓冲</text><text x="450" y="235">多步预测 · 同一套动力学</text><text x="732" y="235">短时展开 · 梯度反传</text><text x="450" y="326">下一轮用更新后的策略继续采样</text></g></g>
+<g stroke="#246b73" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M286 211h43"/><path d="M568 211h43"/><path d="M732 276v35q0 35-35 35H203q-35 0-35-35v-35"/></g>
+<text x="53" y="392" fill="#536b73" font-size="13">原创解读示意 · 论文译读室</text></g></svg>

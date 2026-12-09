@@ -281,5 +281,37 @@
     "cover": "papers/flexible-single-link-pinn-input-shaping/assets/figures/fig-01-1.jpg",
     "status": "中文译读",
     "external": false
+  },
+  {
+    "id": "supermimic",
+    "title": "SuperMimic：用一个可微世界模型扩展人形机器人全身控制",
+    "title_original": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+    "authors": [
+      "Qiayuan Liao",
+      "Yiyang Shao",
+      "Junfeng Long",
+      "Kevin Zakka",
+      "Roberto Horowitz",
+      "Pieter Abbeel",
+      "Koushil Sreenath"
+    ],
+    "year": 2026,
+    "venue": "CoRL 2026 · Oral",
+    "doi": "10.48550/arXiv.2610.28480",
+    "tags": [
+      "人形机器人",
+      "强化学习",
+      "全身控制",
+      "世界模型",
+      "动作跟踪",
+      "sim-to-real"
+    ],
+    "abstract": "用标准仿真采集数据，训练一个可微动力学模型；在模型中做短时预测并反传更新跟踪策略，以更少算力覆盖大型动作库，并迁移到 Unitree G1。",
+    "project": "papers/supermimic",
+    "reader": "papers/supermimic/translation-reading.html",
+    "pdf": "https://arxiv.org/pdf/2610.28480v3",
+    "cover": "papers/supermimic/assets/figures/training-loop.svg",
+    "status": "中文解读",
+    "external": false
   }
 ]
