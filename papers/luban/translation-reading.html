@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LuBan：融合对抗式自然步态先验的四足动力学反传控制｜中文详读</title><style>
+:root{--ink:#252a31;--muted:#66717f;--accent:#246b73;--paper:#fff;--bg:#f1f3f4;--line:#dce1e4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.82 system-ui,-apple-system,"Segoe UI",sans-serif}header{position:sticky;top:0;z-index:5;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(8px);padding:10px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}header strong{margin-right:auto;font-size:15px}button,.tool{border:1px solid #b9c5ca;background:white;border-radius:5px;padding:7px 12px;color:var(--ink);cursor:pointer;text-decoration:none;font:inherit;font-size:14px}button.active{background:var(--accent);color:white;border-color:var(--accent)}.layout{display:grid;grid-template-columns:220px minmax(0,860px) 220px;gap:26px;max-width:1400px;margin:24px auto;padding:0 20px;align-items:start}nav,.terms{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto;font-size:14px;line-height:1.55}nav a{display:block;color:#39505b;text-decoration:none;padding:3px 0}nav ul{padding-left:18px}main{background:var(--paper);padding:46px 56px;min-width:0;box-shadow:0 2px 12px #15202a0b}h1,h2,h3{line-height:1.35;color:#1e3038}h1{font-size:30px;margin-top:0}h2{font-size:24px;margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:8px}h3{font-size:20px;margin-top:1.7em}p{margin:1em 0}a{color:var(--accent)}img{max-width:100%;max-height:660px;object-fit:contain;display:block;margin:1.2em auto}.math{overflow-x:auto;padding:8px 0}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:14px}th,td{border:1px solid var(--line);padding:7px}.terms{background:white;padding:14px}.terms h3{margin-top:0}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;color:var(--accent)}.parallel{display:none}body.mode-parallel .chinese{display:none}body.mode-parallel .parallel{display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:14px 0;border-bottom:1px solid var(--line)}.pair>div{min-width:0;overflow-wrap:anywhere}.pair small{color:var(--muted);display:block;margin-bottom:6px}.pair-content{overflow-x:auto}.pair-content mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}@media(max-width:1100px){.layout{grid-template-columns:180px minmax(0,1fr)}.terms{display:none}}@media(max-width:720px){.layout{display:block;margin:0;padding:0}nav{display:none}main{padding:24px 18px;box-shadow:none;font-size:16px}header{position:static}.pair{grid-template-columns:1fr;gap:8px}}@media print{header,nav,.terms{display:none!important}body,.layout{background:white;margin:0;padding:0;display:block}main{box-shadow:none;padding:0;max-width:none}body.mode-parallel .chinese{display:block}body.mode-parallel .parallel{display:none}img{max-height:220mm}}
+
+svg.equation-svg{display:block;max-width:100%;height:auto;margin:.35em 0}main section[id], .pair[id]{scroll-margin-top:110px}figure{margin:1.6em 0}figcaption,.source-note{font-size:14px;color:var(--muted)}.source-note{border-left:3px solid var(--accent);padding-left:.85em}table th{text-align:left}@media print{a{color:inherit}}
+
+figcaption{font-size:14px;color:var(--muted)} @media(max-width:1100px){.terms{display:block;position:static;grid-column:2;max-height:none;overflow:visible}} @media(max-width:720px){.terms{margin:0 18px 20px}}
+</style></head><body>
+<header><strong>LuBan｜中文详读</strong><button id="zhBtn" class="active" type="button" aria-pressed="true" onclick="setMode('zh')">中文阅读</button><button id="parallelBtn" type="button" aria-pressed="false" onclick="setMode('parallel')">中英对照要点</button><a class="tool" href="https://arxiv.org/pdf/2612.08572v1" target="_blank" rel="noopener">查看原文 PDF ↗</a><a class="tool" href="../../index.html">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a data-section="s-1" href="#s-1">I–II. 问题与相关工作</a></li><li><a data-section="s-2" href="#s-2">III-A. 双模式策略与潜变量锚定</a></li><li><a data-section="s-3" href="#s-3">III-B. 在线拟合残差模型和判别器</a></li><li><a data-section="s-4" href="#s-4">III-C–D. 世界模型反传与连续梯度整形</a></li><li><a data-section="s-5" href="#s-5">IV. 训练设置与课程</a></li><li><a data-section="s-6" href="#s-6">V-A–B. 仿真对照与消融</a></li><li><a data-section="s-7" href="#s-7">V-C–VI. 真机迁移、结论与限度</a></li></ul></nav><main>
+<article class="chinese"><h1>LuBan：融合对抗式自然步态先验的四足动力学反传控制</h1><p lang="en"><strong>LuBan: Learned-Dynamics Unrolled Backpropagation with Adversarial Natural-Gait Priors for Quadruped Locomotion</strong></p><p>Leihong Xu · Kun Zhang · Zhaoyang Cai · Lei Zhang</p><p>arXiv 预印本 · cs.RO · arXiv:2612.08572v1</p><p class="source-note">按论文结构编写的本站中文详读，不是全文译本。论文原图、完整公式及参考文献请以原文为准。</p><section id="s-1"><h2>I–II. 问题与相关工作</h2><p class="source-note">原文定位：<a href="https://arxiv.org/pdf/2612.08572v1#page=1">PDF 第 1 页 ↗</a></p><p>LuBan 关注的是步态协调与运动尺度的分离：给定小跑时，机器人可以随速度改变步幅与频率，也可以降低躯干，但不应因此失去该步态的腿间关系。固定速度、固定高度的示范能教会协调方式，却覆盖不了矮姿态或复杂地面。无模型 PPO 能发现步态的基本模式，但采样回报较难指明哪一时刻的关节动作造成之后的落足冲击或航向漂移。</p><p>论文把 SuperMimic 等工作的模型内梯度用于另一个目标：不是复现时间对齐的关节序列，而是学习相邻状态转移是否符合该步态。难点随之变成梯度本身：风格截断和离散地形容易给出零梯度，标准高度示范与蹲伏目标可能相互牵制，突变接触又会使多步反传不稳定。</p></section><section id="s-2"><h2>III-A. 双模式策略与潜变量锚定</h2><p class="source-note">原文定位：<a href="https://arxiv.org/pdf/2612.08572v1#page=2">PDF 第 2 页 ↗</a></p><p>两种控制模式共用一个低层 actor。指令模式从步态相位、腿间相位差、频率、支撑比和目标高度偏移编码步态；自适应模式依据速度命令与当前本体观测生成步态潜变量。两种输出归一化到同一单位球面，低层 actor 结合五帧历史、基座速度估计和指令，输出 12 路 PD 关节位置目标。</p><p>自适应模式没有风格奖励，单靠任务回报可能漂到缺乏自然步态结构的区域。训练将其潜变量拉向同批中余弦最近的指令模式潜变量，并在指令端停止梯度。这个锚点只约束表示的邻近性，并不是把自适应模式强行改成固定步态；训练消融可用来判断它对潜变量结构的实际影响。</p></section><section id="s-3"><h2>III-B. 在线拟合残差模型和判别器</h2><p class="source-note">原文定位：<a href="https://arxiv.org/pdf/2612.08572v1#page=3">PDF 第 3 页 ↗</a></p><p>残差模型接收与航向无关的机器人特征、实际执行动作、物理随机化参数、外部基座扰动和局部地形高度，预测局部状态增量以及足力、电机力矩和连杆接触等辅助量。训练从实测的仿真初态出发，沿记录动作递归预测 8 步；重置或速度推扰后的无效转移不参与对应损失。</p><p>模型每批使用 2,048 个窗口，其中 50% 均匀抽取，25% 优先抽取接触变化等转移，25% 来自稀有事件档案。普通轨迹里飞行、跌倒和接触切换占比低，这种设计是为了让模型看够它日后必须提供梯度的状态。判别器则对比同一步态的 TOWR 示范和指令模式仿真转移，输入相邻两帧的关节与基座运动量，不要求与专家逐帧对齐。</p></section><section id="s-4"><h2>III-C–D. 世界模型反传与连续梯度整形</h2><p class="source-note">原文定位：<a href="https://arxiv.org/pdf/2612.08572v1#page=3">PDF 第 3 页 ↗</a></p><p>每条模型内轨迹展开 32 步，并模拟 20 ms 控制延迟：这一帧世界模型实际接收上一帧的动作。更新 actor 时冻结世界模型、判别器和终端价值网络的权重，但允许梯度经过它们的输入。软失败概率让后续回报按存活权重衰减，并保留显式失败代价；终端评论家补足视野之外的预期回报。之后再用分离梯度的模型内 TD(λ) 目标更新评论家。</p><p>连续梯度整形（CGC）先取消风格奖励下限截断，再按目标高度与标称高度的距离降低风格权重，衰减距离设为 0.10 m。接触侧用足力与滑移约束落足时序，以低净空下的下落速度约束冲击，并以 softplus 惩罚连杆净空不足。离散地形在前向仍返回网格高度，反传才借用平滑高度图的斜率；这个斜率是为优化提供的代理梯度，不是原离散地形的真实导数。</p><figure><img src="assets/figures/method-overview.svg" alt="本站原创方法流程示意"><figcaption>图 A｜本站原创方法导读图，非论文原图。</figcaption></figure><div class="math"><svg class="equation-svg" role="img" aria-label="公式示意" xmlns:xlink="http://www.w3.org/1999/xlink" width="186pt" height="17pt" viewBox="0 0 186 17" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="luban-equation-figure_1">
+  <g id="luban-equation-patch_1">
+   <path d="M 0 17 
+L 186 17 
+L 186 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="luban-equation-text_1">
+   
+   <g style="fill: #1e3038" transform="translate(0 13) scale(0.18 -0.18)">
+    <defs>
+     <path id="luban-equation-STIXGeneral-Italic-77" d="M 2579 2726 
+L 2784 474 
+Q 3418 1261 3629 1597 
+Q 3840 1933 3840 2138 
+Q 3840 2227 3699 2362 
+Q 3565 2490 3565 2624 
+Q 3565 2701 3638 2761 
+Q 3712 2822 3814 2822 
+Q 3955 2822 4051 2720 
+Q 4147 2618 4147 2464 
+Q 4147 1882 2790 230 
+L 2733 160 
+Q 2509 -115 2445 -115 
+Q 2394 -115 2374 109 
+L 2189 2093 
+L 1619 1120 
+Q 1472 877 1267 486 
+Q 954 -115 858 -115 
+Q 813 -115 800 -57 
+Q 787 0 774 186 
+L 749 768 
+Q 698 1818 576 2317 
+Q 531 2490 476 2538 
+Q 422 2586 275 2586 
+L 96 2586 
+L 96 2669 
+Q 602 2752 704 2778 
+Q 736 2784 777 2797 
+Q 819 2810 844 2816 
+Q 870 2822 890 2822 
+Q 941 2822 960 2790 
+Q 979 2758 1011 2605 
+Q 1171 1837 1216 806 
+L 2445 2752 
+Q 2483 2816 2528 2816 
+Q 2579 2816 2579 2726 
+z
+" transform="scale(0.015625)"/>
+     <path id="luban-equation-STIXGeneral-Italic-74" d="M 1894 2739 
+L 1862 2534 
+L 1325 2534 
+L 768 435 
+Q 755 384 755 346 
+Q 755 243 851 243 
+Q 928 243 1030 342 
+Q 1133 442 1370 749 
+L 1453 704 
+Q 1158 256 969 93 
+Q 781 -70 538 -70 
+Q 243 -70 243 166 
+Q 243 230 346 640 
+L 845 2534 
+L 365 2534 
+L 358 2573 
+Q 358 2688 570 2733 
+Q 730 2771 992 2979 
+Q 1254 3187 1421 3437 
+Q 1459 3494 1510 3494 
+Q 1568 3494 1568 3443 
+Q 1568 3411 1562 3398 
+L 1382 2739 
+L 1894 2739 
+z
+" transform="scale(0.015625)"/>
+     <path id="luban-equation-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path id="luban-equation-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="luban-equation-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path id="luban-equation-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path id="luban-equation-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path id="luban-equation-STIXGeneral-Italic-3b7" d="M 947 1459 
+L 960 1453 
+Q 1811 2822 2374 2822 
+Q 2573 2822 2701 2729 
+Q 2829 2637 2829 2458 
+Q 2829 2304 2765 2054 
+L 2208 0 
+Q 2016 -698 2016 -1094 
+Q 2016 -1190 2067 -1312 
+L 1600 -1312 
+Q 1530 -1229 1530 -1030 
+Q 1530 -710 1741 58 
+L 2221 1811 
+Q 2310 2112 2310 2272 
+Q 2310 2496 2150 2496 
+Q 1894 2496 1427 1897 
+Q 960 1299 774 678 
+L 570 0 
+L 90 0 
+L 614 1952 
+Q 704 2272 704 2349 
+Q 704 2458 614 2458 
+Q 589 2458 560 2445 
+Q 531 2432 499 2403 
+Q 467 2374 438 2348 
+Q 410 2323 374 2281 
+Q 339 2240 316 2211 
+Q 294 2182 259 2140 
+Q 224 2099 211 2086 
+L 134 2150 
+Q 218 2291 320 2413 
+Q 634 2803 941 2803 
+Q 1197 2803 1197 2515 
+Q 1197 2253 947 1459 
+z
+" transform="scale(0.015625)"/>
+     <path id="luban-equation-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path id="luban-equation-STIXGeneral-Regular-2c" d="M 531 -902 
+L 467 -781 
+Q 998 -422 998 -96 
+Q 998 -13 909 -13 
+Q 883 -13 822 -25 
+Q 762 -38 723 -38 
+Q 352 -38 352 288 
+Q 352 454 457 553 
+Q 563 653 736 653 
+Q 954 653 1101 496 
+Q 1248 339 1248 96 
+Q 1248 -198 1053 -473 
+Q 858 -749 531 -902 
+z
+" transform="scale(0.015625)"/>
+     <path id="luban-equation-STIXGeneral-Regular-30" d="M 3046 2112 
+Q 3046 1683 2963 1302 
+Q 2880 922 2717 602 
+Q 2554 282 2266 96 
+Q 1978 -90 1600 -90 
+Q 1210 -90 915 108 
+Q 621 307 461 640 
+Q 301 973 227 1350 
+Q 154 1728 154 2150 
+Q 154 2746 301 3222 
+Q 448 3699 790 4012 
+Q 1133 4326 1626 4326 
+Q 2253 4326 2649 3712 
+Q 3046 3098 3046 2112 
+z
+M 2432 2080 
+Q 2432 3091 2217 3625 
+Q 2003 4160 1587 4160 
+Q 1190 4160 979 3622 
+Q 768 3085 768 2106 
+Q 768 1120 979 598 
+Q 1190 77 1600 77 
+Q 2003 77 2217 598 
+Q 2432 1120 2432 2080 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#luban-equation-STIXGeneral-Italic-77" transform="translate(0 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Italic-74" transform="translate(66.699997 -12.821875) scale(0.7)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-2b" transform="translate(96.267986 -12.821875) scale(0.7)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-31" transform="translate(154.325973 -12.821875) scale(0.7)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-3d" transform="translate(208.175333 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Italic-77" transform="translate(291.115314 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Italic-74" transform="translate(357.815311 -12.821875) scale(0.7)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-28" transform="translate(381.684678 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-31" transform="translate(414.984666 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-2212" transform="translate(479.424647 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Italic-3b7" transform="translate(562.364628 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Italic-74" transform="translate(609.764622 -12.821875) scale(0.7)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-29" transform="translate(633.633988 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-2c" transform="translate(666.933976 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Italic-77" transform="translate(778.573939 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-30" transform="translate(845.273936 -12.821875) scale(0.7)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-3d" transform="translate(899.123296 0.40625)"/>
+    <use xlink:href="#luban-equation-STIXGeneral-Regular-31" transform="translate(982.063277 0.40625)"/>
+   </g>
+  </g>
+ </g>
+</svg>
+</div><p class="source-note">公式按本节记号排版；符号与算法细节见对应原文。</p></section><section id="s-5"><h2>IV. 训练设置与课程</h2><p class="source-note">原文定位：<a href="https://arxiv.org/pdf/2612.08572v1#page=4">PDF 第 4 页 ↗</a></p><p>训练在一张 RTX 2080 Ti 上用 Isaac Gym 并行运行 4,096 个环境。Qua 质量 13.9 kg，有 12 个驱动关节，策略和 PD 控制频率分别为 50 Hz、200 Hz。指令模式覆盖 1–4 Hz、0.15–0.30 m 和五种运动步态；自适应模式以标称 0.30 m 在多类地形训练。自然步态示范则只有 10 段：平地、2 或 4 Hz、0.30 m，不含蹲伏、转弯或粗糙地表。</p><p>作者沿用固定高度 PPO actor，重新初始化评论家，并让 80% 指令模式回合通过解析逆运动学直接在目标高度重置。先用 300 次迭代暖机拟合残差模型和判别器，再开始交替执行 BPTT 更新。不能把逆运动学重置理解成真机部署需解每一步的 IK，它的作用是让训练回放尽早覆盖姿态分布。</p></section><section id="s-6"><h2>V-A–B. 仿真对照与消融</h2><p class="source-note">原文定位：<a href="https://arxiv.org/pdf/2612.08572v1#page=6">PDF 第 6 页 ↗</a></p><p>表 IV 的统一仿真评测关闭域随机化，采用固定种子 42，每个条件 40 个并行环境，保留 20 ms 延迟。速度测试以 2 Hz 遍历 0.2–2.0 m/s 的六个速度点；高度测试从 0.15 到 0.30 m。LuBan 的有效速度 MAE 为 0.189 m/s，高度 MAE 为 2.73 cm；匹配主要设置的 PPO 分别为 0.359 m/s、5.97 cm，且 PPO 微调使用约四倍仿真步数。这两个 MAE 对失败轨迹赋惩罚，不是只平均成功案例。</p><p>自适应上楼梯成功率为 46.8%，PPO 为 27.5%，同预算的轨迹跟踪 BPTT 为 45.2%。参考跟踪在冲击惩罚等单项更优，因此应按速度、姿态和冲击的取舍读结果。反例来自消融：去掉接触梯度后速度误差反而降至 0.161 m/s，但触地速度从 1.06 升到 1.62 m/s；去掉潜空间锚定以后，余弦相似度从 0.91 降到 0.43。</p></section><section id="s-7"><h2>V-C–VI. 真机迁移、结论与限度</h2><p class="source-note">原文定位：<a href="https://arxiv.org/pdf/2612.08572v1#page=7">PDF 第 7 页 ↗</a></p><p>作者用同一检查点与固定增益在自研 Qua 上演示标称高度及低于 0.20 m 的五种步态、行进切换、横向推扰恢复，并以自适应模式下楼梯、上草坡和穿过落叶堆。部署端在板载 CPU 运行 TorchScript 网络，输入为 IMU 与关节编码器；地形图、仿真真值和世界模型不作为真机策略的在线输入。</p><p>证据应分开读：仿真表格提供统一指标与评测条件，真机部分主要展示单平台可行性，没有给出与 PPO 对照的同口径真机成功率或多机器统计。文章是 2026 年 12 月 5 日的 arXiv v1 预印本。其值得复现的是同一双模式策略内，能否通过可微训练把速度跟踪提高，同时不把落足冲击和姿态控制牺牲掉。</p></section></article>
+<article class="parallel"><h1>LuBan｜中英对照要点</h1><p class="source-note">以下为本站原创的双语要点，不是原文摘录。完整解读请切回中文阅读。</p><section class="pair" id="parallel-s-1"><div><small>I–II. 问题与相关工作 · English summary</small><div class="pair-content">The aim is to preserve gait coordination while changing speed, cadence and body height, not to reproduce a timestamped reference motion.</div></div><div><small>中文要点</small><div class="pair-content">核心是保持腿间协调，不照着示范逐帧模仿。</div></div></section><section class="pair" id="parallel-s-2"><div><small>III-A. 双模式策略与潜变量锚定 · English summary</small><div class="pair-content">One proprioceptive actor serves commanded and adaptive gait modes. Detached nearest-neighbor anchors regularize the adaptive latents.</div></div><div><small>中文要点</small><div class="pair-content">两种模式共用同一个本体策略，锚定损失只把自适应表征拉向指令表征。</div></div></section><section class="pair" id="parallel-s-3"><div><small>III-B. 在线拟合残差模型和判别器 · English summary</small><div class="pair-content">Eight-step residual-model fitting uses replay enriched with rare contact events; gait-conditioned discrimination scores pairs of states.</div></div><div><small>中文要点</small><div class="pair-content">8 步递归拟合注重稀有接触，判别器对相邻状态转移打分。</div></div></section><section class="pair" id="parallel-s-4"><div><small>III-C–D. 世界模型反传与连续梯度整形 · English summary</small><div class="pair-content">A delayed 32-step rollout combines survival weighting with height-dependent style, smooth contact objectives and surrogate terrain gradients.</div></div><div><small>中文要点</small><div class="pair-content">延迟感知的 32 步展开叠加软存活权重，分别处理风格、接触和地形的梯度问题。</div></div></section><section class="pair" id="parallel-s-5"><div><small>IV. 训练设置与课程 · English summary</small><div class="pair-content">The controller starts from fixed-height PPO and expands the replay distribution using inverse-kinematics height resets before BPTT fine-tuning.</div></div><div><small>中文要点</small><div class="pair-content">先建立低姿态训练覆盖，再由模型梯度微调 PPO 策略。</div></div></section><section class="pair" id="parallel-s-6"><div><small>V-A–B. 仿真对照与消融 · English summary</small><div class="pair-content">Matched simulation shows lower speed and height errors, while the ablations expose trade-offs between speed accuracy, touchdown and latent alignment.</div></div><div><small>中文要点</small><div class="pair-content">速度、高度和落足质量必须一起看，消融结果不能简化成所有单项都赢。</div></div></section><section class="pair" id="parallel-s-7"><div><small>V-C–VI. 真机迁移、结论与限度 · English summary</small><div class="pair-content">Qua demonstrations establish single-platform zero-shot transfer under proprioception; the paper does not establish quantitative cross-platform robustness.</div></div><div><small>中文要点</small><div class="pair-content">单平台零样本迁移有现场证据，但不是多机器定量泛化。</div></div></section></article>
+</main><aside class="terms"><h3>术语注释</h3><details><summary>时间反向传播（Backpropagation through time (BPTT)）</summary><p>将未来多步回报对当前动作的影响通过模型逐步传回策略。</p></details><details><summary>连续梯度整形（Continuous Gradient Conditioning (CGC)）</summary><p>处理风格梯度截断、高度目标冲突和接触—地形梯度不连续。</p></details><details><summary>残差世界模型（Residual world model）</summary><p>预测局部坐标下的状态增量，同时学习接触力等辅助输出。</p></details><details><summary>软存活加权（Soft survival weighting）</summary><p>用连续的估计失败概率逐步衰减后续回报。</p></details><details><summary>分离式潜变量锚定（Detached latent anchoring）</summary><p>只让自适应表示追随相近指令表示，不反向牵动锚点。</p></details></aside></div>
+<script>
+function setMode(mode){
+const paired=mode==='parallel';
+document.body.classList.toggle('mode-parallel',paired);
+for(const [id,on] of [['zhBtn',!paired],['parallelBtn',paired]]){let b=document.getElementById(id);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}
+for(const a of document.querySelectorAll('[data-section]'))a.href='#'+(paired?'parallel-':'')+a.dataset.section;
+let h=location.hash.slice(1).replace(/^parallel-/,'');let target=h&&document.getElementById((paired?'parallel-':'')+h);
+if(target){history.replaceState(null,'','#'+target.id);target.scrollIntoView();}
+}
+if(location.hash.startsWith('#parallel-'))setMode('parallel');
+</script></body></html>

@@ -313,5 +313,90 @@
     "cover": "papers/supermimic/assets/figures/training-loop.svg",
     "status": "中文解读",
     "external": false
+  },
+  {
+    "id": "terrain-grounded-imagination",
+    "title": "地形约束的想象训练：用世界模型训练感知式足式运动",
+    "title_original": "Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model",
+    "authors": [
+      "Matthias Heyrman",
+      "Marco Hutter"
+    ],
+    "year": 2026,
+    "venue": "arXiv 预印本 · cs.RO",
+    "tags": [
+      "强化学习",
+      "世界模型",
+      "人形机器人",
+      "四足机器人",
+      "地形感知",
+      "sim-to-real"
+    ],
+    "abstract": "让世界模型只学习机器人面对地形时的动态响应，用已知地形几何提供感知、奖励与终止信号；在支撑不足的落脚处停止回报反传，并与物理仿真中的 PPO 比较。",
+    "doi": "10.48550/arXiv.2611.41771",
+    "project": "papers/terrain-grounded-imagination",
+    "reader": "papers/terrain-grounded-imagination/translation-reading.html",
+    "pdf": "https://arxiv.org/pdf/2611.41771v1",
+    "cover": "papers/terrain-grounded-imagination/assets/figures/method-overview.svg",
+    "status": "中文详读",
+    "external": false
+  },
+  {
+    "id": "luban",
+    "title": "LuBan：融合对抗式自然步态先验的四足动力学反传控制",
+    "title_original": "LuBan: Learned-Dynamics Unrolled Backpropagation with Adversarial Natural-Gait Priors for Quadruped Locomotion",
+    "authors": [
+      "Leihong Xu",
+      "Kun Zhang",
+      "Zhaoyang Cai",
+      "Lei Zhang"
+    ],
+    "year": 2026,
+    "venue": "arXiv 预印本 · cs.RO",
+    "tags": [
+      "四足机器人",
+      "强化学习",
+      "世界模型",
+      "步态控制",
+      "Sim-to-Real"
+    ],
+    "abstract": "少量固定高度的步态示范如何约束协调性，又不锁死步幅和躯干高度？LuBan 在 PPO 初始化之上，以残差世界模型展开轨迹，并联合处理风格、接触和地形梯度。",
+    "doi": "10.48550/arXiv.2612.08572",
+    "project": "papers/luban",
+    "reader": "papers/luban/translation-reading.html",
+    "pdf": "https://arxiv.org/pdf/2612.08572v1",
+    "cover": "papers/luban/assets/figures/method-overview.svg",
+    "status": "中文详读",
+    "external": false
+  },
+  {
+    "id": "fastdsac",
+    "title": "FastDSAC：面向高维人形控制的最大熵强化学习",
+    "title_original": "FastDSAC: Unlocking the Potential of Maximum Entropy RL in High-Dimensional Humanoid Control",
+    "authors": [
+      "Jun Xue",
+      "Junze Wang",
+      "Shanze Wang",
+      "Xinming Zhang",
+      "Yanjun Chen",
+      "Wei Zhang"
+    ],
+    "year": 2026,
+    "venue": "NeurIPS 2026 · Poster",
+    "tags": [
+      "人形机器人",
+      "强化学习",
+      "最大熵强化学习",
+      "分布式价值估计",
+      "Sim-to-Real"
+    ],
+    "abstract": "FastDSAC 用逐维熵调节分配高维动作的探索噪声，用连续高斯评论家估计回报分布。在 35 项仿真任务中对照确定性与随机策略基线，并在 Unitree G1 上验证两类策略的零样本迁移。",
+    "doi": "10.48550/arXiv.2603.12612",
+    "project": "papers/fastdsac",
+    "reader": "papers/fastdsac/translation-reading.html",
+    "pdf": "https://arxiv.org/pdf/2603.12612v2",
+    "cover": "papers/fastdsac/assets/figures/method-overview.svg",
+    "status": "中文详读",
+    "external": false
   }
 ]
