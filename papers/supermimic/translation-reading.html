@@ -1,21 +1,1073 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f3f2ed"><title>SuperMimic：用一个可微世界模型扩展人形机器人全身控制｜中文解读</title>
-<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};</script>
-<script defer src="../../assets/mathjax/tex-svg-full.js"></script>
+
 <style>
 :root{--ink:#252a31;--muted:#66717f;--accent:#246b73;--paper:#fff;--bg:#f1f3f4;--line:#dce1e4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.82 system-ui,-apple-system,"Segoe UI",sans-serif}header{position:sticky;top:0;z-index:5;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(8px);padding:10px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}header strong{margin-right:auto;font-size:15px}button,.tool{border:1px solid #b9c5ca;background:white;border-radius:5px;padding:7px 12px;color:var(--ink);cursor:pointer;text-decoration:none;font:inherit;font-size:14px}button.active{background:var(--accent);color:white;border-color:var(--accent)}.layout{display:grid;grid-template-columns:220px minmax(0,860px) 220px;gap:26px;max-width:1400px;margin:24px auto;padding:0 20px;align-items:start}nav,.terms{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto;font-size:14px;line-height:1.55}nav a{display:block;color:#39505b;text-decoration:none;padding:3px 0}nav ul{padding-left:18px}main{background:var(--paper);padding:46px 56px;min-width:0;box-shadow:0 2px 12px #15202a0b}h1,h2,h3{line-height:1.35;color:#1e3038}h1{font-size:30px;margin-top:0}h2{font-size:24px;margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:8px}h3{font-size:20px;margin-top:1.7em}p{margin:1em 0}a{color:var(--accent)}img{max-width:100%;max-height:660px;object-fit:contain;display:block;margin:1.2em auto}.math{overflow-x:auto;padding:8px 0}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:14px}th,td{border:1px solid var(--line);padding:7px}.terms{background:white;padding:14px}.terms h3{margin-top:0}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;color:var(--accent)}.parallel{display:none}body.mode-parallel .chinese{display:none}body.mode-parallel .parallel{display:block}.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:14px 0;border-bottom:1px solid var(--line)}.pair>div{min-width:0;overflow-wrap:anywhere}.pair small{color:var(--muted);display:block;margin-bottom:6px}.pair-content{overflow-x:auto}.pair-content mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}@media(max-width:1100px){.layout{grid-template-columns:180px minmax(0,1fr)}.terms{display:none}}@media(max-width:720px){.layout{display:block;margin:0;padding:0}nav{display:none}main{padding:24px 18px;box-shadow:none;font-size:16px}header{position:static}.pair{grid-template-columns:1fr;gap:8px}}@media print{header,nav,.terms{display:none!important}body,.layout{background:white;margin:0;padding:0;display:block}main{box-shadow:none;padding:0;max-width:none}body.mode-parallel .chinese{display:block}body.mode-parallel .parallel{display:none}img{max-height:220mm}}
 
-main section[id], .pair[id]{scroll-margin-top:110px}figure{margin:1.6em 0}figcaption,.source-note{font-size:14px;color:var(--muted)}.source-note{border-left:3px solid var(--accent);padding-left:.85em}table th{text-align:left}@media print{a{color:inherit}}
+svg.equation-svg{display:block;max-width:100%;height:auto;margin:.35em 0}main section[id], .pair[id]{scroll-margin-top:110px}figure{margin:1.6em 0}figcaption,.source-note{font-size:14px;color:var(--muted)}.source-note{border-left:3px solid var(--accent);padding-left:.85em}table th{text-align:left}@media print{a{color:inherit}}
 </style></head><body>
 <header><strong>SuperMimic｜中文解读</strong><button id="zhBtn" class="active" type="button" aria-pressed="true" onclick="setMode('zh')">中文阅读</button><button id="parallelBtn" type="button" aria-pressed="false" onclick="setMode('parallel')">中英对照要点</button><a class="tool" href="https://arxiv.org/pdf/2610.28480v3" target="_blank" rel="noopener">查看原文 PDF ↗</a><a class="tool" href="../../index.html">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
 <div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a data-section="overview" href="#overview">摘要与阅读重点</a></li><li><a data-section="context" href="#context">1–2. 问题与已有路线</a></li><li><a data-section="method" href="#method">3. 方法：采样、建模、更新</a></li><li><a data-section="experiments" href="#experiments">4. 实验：怎么算快、怎么算失败</a></li><li><a data-section="limits" href="#limits">5–6. 结论、边界与复现切入点</a></li><li><a data-section="refs" href="#refs">原文与延伸阅读</a></li></ul></nav><main>
 <article class="chinese"><h1>SuperMimic：用一个可微世界模型扩展人形机器人全身控制</h1><p lang="en"><strong>SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model</strong></p><p>Qiayuan Liao · Yiyang Shao · Junfeng Long · Kevin Zakka · Roberto Horowitz · Pieter Abbeel · Koushil Sreenath</p><p>UC Berkeley · CoRL 2026（Oral） · arXiv:2610.28480v3 · 2026-11-19</p><p class="source-note">本站原创分章节解读，非全文翻译。原文、原图与参考文献表请见作者发布版本。</p><section id="overview"><h2>摘要与阅读重点</h2><p>SuperMimic 研究的是<strong>全身动作跟踪</strong>：参考动作已经给定，控制器要让人形机器人在接触、腾空或姿态突变时跟住目标。论文最值得看的不是「让机器人做翻滚」本身，而是怎样让同一个控制器覆盖很多动作，又不把训练都压在物理仿真采样上。</p><p>作者把两个问题拆开：仿真器继续负责生成可信的状态转移；可微模型负责快速预测并为训练提供梯度。部署时只运行训练后的策略，不在线调用可微模型求解动作。</p></section><section id="context"><h2>1–2. 问题与已有路线</h2><p>SONIC 代表一种路线：在大动作库上用无模型 PPO 训练通用跟踪器。PPO 不显式学习状态如何随动作变化，而是从采样轨迹的回报估计更新方向。SuperMimic 的出发点是：动作种类虽然不同，执行动作的仍是同一台机器人，惯性、关节和接触动力学可以共用。</p><p>从控制角度看，它学的是一个可求导的动力学代理，而不是给每条动作单独学一个模型。与在线 MPC 不同，这里的预测与反传主要发生在<strong>离线训练</strong>，输出是可以直接执行的策略。</p></section><section id="method"><h2>3. 方法：采样、建模、更新</h2><p><strong>① 采集：</strong>当前策略在 MuJoCo Warp 中追踪参考动作，记录状态、动作以及域随机化参数，放入回放缓冲区。<strong>② 建模：</strong>从缓冲区取连续窗口，用多步预测对照仿真轨迹拟合模型。模型与策略交替更新，不是先学好模型就永远冻结。<strong>③ 更新：</strong>在单次策略更新内固定模型参数，从仿真记录的状态出发做短时展开，对预测回报做时间反向传播（BPTT）。</p>
 <figure><img src="assets/figures/training-loop.svg" alt="原创图：仿真采样、共享世界模型和策略/评论家更新"><figcaption>图 A｜训练闭环（本站原创示意，依据原论文 §3；不是原图）。</figcaption></figure>
 <p>用简化记号表示，模型让动作的影响能沿后续状态传回策略：</p>
-<div class="math">$$a_t=\pi_\theta(o_t,g_t),\qquad \hat s_{t+1}=f_\omega(\hat s_t,a_t,\xi).$$</div>
-<p>这里 \(g_t\) 是参考目标，\(\xi\) 是仿真上下文。评论家 \(V_\psi\) 用来估计预测窗口之外的价值。下面只表示结构，不是原论文式 (2) 的逐项复写：</p>
-<div class="math">$$J(\theta)\approx\mathbb E\left[\sum_{t=0}^{H-1}\gamma^t\hat r_t+\gamma^H V_\psi(\hat s_H)\right].$$</div>
+<div class="math"><svg class="equation-svg" role="img" aria-labelledby="eqtitle-1" xmlns:xlink="http://www.w3.org/1999/xlink" width="254pt" height="18pt" viewBox="0 0 254 18" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="eqtitle-1">动作由策略对观测与目标给出；模型根据当前状态、动作和仿真参数预测下一状态。</title>
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="eq1-figure_1">
+  <g id="eq1-patch_1">
+   <path d="M 0 18 
+L 254 18 
+L 254 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="eq1-text_1">
+   
+   <g style="fill: #1e3038" transform="translate(0 14) scale(0.18 -0.18)">
+    <defs>
+     <path id="eq1-STIXGeneral-Italic-61" d="M 2963 710 
+L 3046 640 
+Q 2688 205 2518 70 
+Q 2349 -64 2157 -64 
+Q 1901 -64 1901 198 
+Q 1901 358 2048 934 
+Q 1690 397 1389 163 
+Q 1088 -70 749 -70 
+Q 467 -70 288 125 
+Q 109 320 109 672 
+Q 109 1158 387 1664 
+Q 666 2170 1094 2496 
+Q 1523 2822 1939 2822 
+Q 2368 2822 2451 2451 
+L 2522 2758 
+L 2541 2778 
+L 2931 2822 
+L 2976 2803 
+Q 2970 2778 2938 2669 
+Q 2368 595 2368 346 
+Q 2368 262 2458 262 
+Q 2554 262 2790 525 
+L 2963 710 
+z
+M 2336 2310 
+Q 2336 2477 2240 2579 
+Q 2144 2682 1978 2682 
+Q 1542 2682 1139 2093 
+Q 928 1779 787 1395 
+Q 646 1011 646 717 
+Q 646 243 1030 243 
+Q 1408 243 1843 870 
+Q 2336 1581 2336 2310 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Italic-74" d="M 1894 2739 
+L 1862 2534 
+L 1325 2534 
+L 768 435 
+Q 755 384 755 346 
+Q 755 243 851 243 
+Q 928 243 1030 342 
+Q 1133 442 1370 749 
+L 1453 704 
+Q 1158 256 969 93 
+Q 781 -70 538 -70 
+Q 243 -70 243 166 
+Q 243 230 346 640 
+L 845 2534 
+L 365 2534 
+L 358 2573 
+Q 358 2688 570 2733 
+Q 730 2771 992 2979 
+Q 1254 3187 1421 3437 
+Q 1459 3494 1510 3494 
+Q 1568 3494 1568 3443 
+Q 1568 3411 1562 3398 
+L 1382 2739 
+L 1894 2739 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Italic-3c0" d="M 3430 2739 
+L 3296 2266 
+L 2643 2266 
+Q 2624 2195 2502 1782 
+Q 2381 1370 2297 1072 
+Q 2214 774 2214 717 
+Q 2214 448 2413 448 
+Q 2694 448 2867 838 
+L 2970 838 
+Q 2886 486 2652 208 
+Q 2419 -70 2093 -70 
+Q 1901 -70 1808 67 
+Q 1715 205 1715 410 
+Q 1715 627 1824 922 
+L 2310 2266 
+L 1645 2266 
+Q 1568 2061 1401 1469 
+Q 1235 877 1068 512 
+Q 902 147 672 -38 
+Q 563 -115 442 -115 
+Q 314 -115 218 -32 
+Q 122 51 122 166 
+Q 122 429 314 480 
+Q 634 563 774 928 
+L 1299 2266 
+L 1261 2266 
+Q 973 2266 819 2208 
+Q 666 2150 474 1914 
+L 371 1914 
+Q 640 2362 931 2550 
+Q 1222 2739 1696 2739 
+L 3430 2739 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Italic-3b8" d="M 3162 3270 
+Q 3162 2534 2925 1862 
+Q 2688 1190 2304 678 
+Q 1741 -70 992 -70 
+Q 608 -70 390 224 
+Q 173 518 173 1030 
+Q 173 1997 592 2813 
+Q 1011 3629 1594 4070 
+Q 1952 4339 2374 4339 
+Q 2733 4339 2947 4076 
+Q 3162 3814 3162 3270 
+z
+M 941 2221 
+L 2432 2221 
+Q 2624 2874 2624 3533 
+Q 2624 4205 2285 4205 
+Q 2029 4205 1728 3814 
+Q 1427 3424 1232 2992 
+Q 1037 2560 941 2221 
+z
+M 2387 2016 
+L 896 2016 
+Q 710 1530 710 960 
+Q 710 64 1069 64 
+Q 1286 64 1510 275 
+Q 1734 486 1904 806 
+Q 2074 1126 2198 1440 
+Q 2323 1754 2387 2016 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Italic-6f" d="M 2995 1926 
+Q 2995 1562 2812 1168 
+Q 2630 774 2317 461 
+Q 1786 -70 1114 -70 
+Q 666 -70 419 163 
+Q 173 397 173 819 
+Q 173 1350 496 1856 
+Q 819 2362 1325 2630 
+Q 1683 2822 2093 2822 
+Q 2490 2822 2742 2582 
+Q 2995 2342 2995 1926 
+z
+M 2458 2086 
+Q 2458 2374 2336 2531 
+Q 2214 2688 2003 2688 
+Q 1574 2688 1184 2106 
+Q 710 1382 710 646 
+Q 710 365 844 214 
+Q 979 64 1210 64 
+Q 1600 64 1984 595 
+Q 2202 890 2330 1302 
+Q 2458 1715 2458 2086 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Regular-2c" d="M 531 -902 
+L 467 -781 
+Q 998 -422 998 -96 
+Q 998 -13 909 -13 
+Q 883 -13 822 -25 
+Q 762 -38 723 -38 
+Q 352 -38 352 288 
+Q 352 454 457 553 
+Q 563 653 736 653 
+Q 954 653 1101 496 
+Q 1248 339 1248 96 
+Q 1248 -198 1053 -473 
+Q 858 -749 531 -902 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Italic-67" d="M 3014 2342 
+L 2701 2342 
+Q 2758 2227 2758 2016 
+Q 2758 1613 2390 1289 
+Q 2022 966 1574 966 
+Q 1459 966 1376 986 
+Q 1357 992 1331 992 
+Q 1248 992 1174 909 
+Q 1101 826 1101 730 
+Q 1101 576 1555 461 
+Q 2464 243 2464 -352 
+Q 2464 -781 2105 -1049 
+Q 1747 -1318 1120 -1318 
+Q 621 -1318 336 -1142 
+Q 51 -966 51 -627 
+Q 51 -378 195 -202 
+Q 339 -26 800 250 
+Q 627 352 627 499 
+Q 627 806 1120 1037 
+Q 614 1216 614 1728 
+Q 614 2202 1004 2512 
+Q 1395 2822 1901 2822 
+Q 2272 2822 2528 2643 
+Q 2598 2592 2630 2592 
+L 3014 2592 
+L 3014 2342 
+z
+M 2253 2227 
+Q 2253 2477 2166 2579 
+Q 2080 2682 1894 2682 
+Q 1587 2682 1350 2362 
+Q 1114 2042 1114 1581 
+Q 1114 1357 1216 1229 
+Q 1318 1101 1498 1101 
+Q 1818 1101 2042 1478 
+Q 2253 1837 2253 2227 
+z
+M 2080 -576 
+Q 2080 -352 1878 -201 
+Q 1677 -51 1165 109 
+Q 1011 154 947 179 
+Q 902 179 752 57 
+Q 602 -64 531 -154 
+Q 403 -314 403 -525 
+Q 403 -1178 1216 -1178 
+Q 1594 -1178 1837 -1002 
+Q 2080 -826 2080 -576 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Regular-302" d="M -480 3245 
+L -698 3245 
+L -1478 3904 
+L -2253 3245 
+L -2470 3245 
+L -1677 4314 
+L -1280 4314 
+L -480 3245 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Italic-73" d="M 2342 2829 
+L 2214 1933 
+L 2112 1933 
+Q 2022 2675 1542 2675 
+Q 1370 2675 1267 2579 
+Q 1165 2483 1165 2310 
+Q 1165 2067 1510 1658 
+Q 1946 1152 1946 787 
+Q 1946 397 1686 163 
+Q 1427 -70 1024 -70 
+Q 838 -70 672 -6 
+Q 538 51 390 51 
+Q 262 51 205 -83 
+L 102 -83 
+L 230 934 
+L 333 934 
+Q 461 64 973 64 
+Q 1203 64 1331 192 
+Q 1459 320 1459 557 
+Q 1459 845 1101 1293 
+Q 698 1798 698 2131 
+Q 698 2451 909 2636 
+Q 1120 2822 1472 2822 
+Q 1600 2822 1830 2758 
+Q 1971 2714 2061 2714 
+Q 2189 2714 2253 2829 
+L 2342 2829 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Italic-66" d="M 262 2739 
+L 858 2739 
+Q 1107 3546 1318 3846 
+Q 1664 4339 2163 4339 
+Q 2400 4339 2557 4227 
+Q 2714 4115 2714 3942 
+Q 2714 3834 2634 3750 
+Q 2554 3667 2445 3667 
+Q 2355 3667 2281 3737 
+Q 2208 3808 2208 3917 
+Q 2208 3981 2240 4038 
+Q 2272 4096 2272 4115 
+Q 2272 4198 2131 4198 
+Q 1862 4198 1676 3849 
+Q 1491 3501 1350 2739 
+L 2035 2739 
+L 1997 2534 
+L 1306 2534 
+L 845 486 
+Q 435 -1325 -435 -1325 
+Q -653 -1325 -797 -1213 
+Q -941 -1101 -941 -934 
+Q -941 -826 -870 -746 
+Q -800 -666 -698 -666 
+Q -589 -666 -521 -733 
+Q -454 -800 -454 -902 
+Q -454 -947 -483 -1001 
+Q -512 -1056 -512 -1088 
+Q -512 -1190 -384 -1190 
+Q 13 -1190 237 -154 
+L 800 2534 
+L 218 2534 
+L 262 2739 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Italic-3c9" d="M 3021 2810 
+L 3136 2810 
+Q 3648 2810 3898 2598 
+Q 4186 2355 4186 1824 
+Q 4186 1357 3910 838 
+Q 3667 390 3334 160 
+Q 3002 -70 2669 -70 
+Q 2438 -70 2281 3 
+Q 2125 77 2064 160 
+Q 2003 243 1939 384 
+Q 1741 147 1533 38 
+Q 1325 -70 998 -70 
+Q 659 -70 416 160 
+Q 173 390 173 832 
+Q 173 1101 237 1350 
+Q 403 1965 883 2387 
+Q 1363 2810 2010 2810 
+L 2125 2810 
+L 2125 2707 
+Q 1606 2707 1267 2291 
+Q 1024 1990 867 1526 
+Q 710 1062 710 666 
+Q 710 64 1075 64 
+Q 1286 64 1523 285 
+Q 1760 506 1856 774 
+Q 1837 915 1837 1101 
+Q 1837 1363 1914 1651 
+Q 1984 1920 2125 2105 
+Q 2266 2291 2432 2291 
+Q 2656 2291 2656 1997 
+Q 2656 1530 2387 1062 
+Q 2272 864 2189 736 
+Q 2176 691 2176 602 
+Q 2176 384 2288 224 
+Q 2400 64 2592 64 
+Q 3040 64 3341 627 
+Q 3482 896 3565 1270 
+Q 3648 1645 3648 1971 
+Q 3648 2240 3616 2362 
+Q 3565 2566 3411 2636 
+Q 3258 2707 3021 2707 
+L 3021 2810 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Italic-3be" d="M 1894 4371 
+L 1920 4269 
+Q 1453 4115 1453 3808 
+Q 1453 3654 1638 3622 
+Q 2221 4013 2554 4013 
+Q 2854 4013 2854 3814 
+Q 2854 3622 2601 3510 
+Q 2349 3398 1856 3398 
+Q 1619 3398 1465 3180 
+Q 1312 2963 1312 2790 
+Q 1312 2573 1478 2451 
+Q 1856 2714 2362 2714 
+Q 2701 2714 2701 2522 
+Q 2701 2406 2617 2326 
+Q 2534 2246 2406 2208 
+Q 2278 2170 2169 2154 
+Q 2061 2138 1965 2138 
+Q 1779 2138 1504 2221 
+Q 1158 2106 841 1741 
+Q 525 1376 518 1043 
+Q 518 730 694 589 
+Q 870 448 1216 448 
+Q 1261 448 1350 451 
+Q 1440 454 1459 454 
+Q 1862 454 2080 294 
+Q 2298 134 2298 -134 
+Q 2298 -422 2118 -678 
+Q 1978 -896 1728 -1040 
+Q 1478 -1184 1261 -1184 
+Q 1082 -1184 957 -1101 
+Q 832 -1018 832 -851 
+Q 832 -742 909 -662 
+Q 986 -582 1107 -582 
+Q 1210 -582 1328 -675 
+Q 1446 -768 1523 -768 
+Q 1734 -768 1888 -643 
+Q 2042 -518 2042 -326 
+Q 2042 -6 1555 -6 
+Q 1472 -6 1270 -38 
+Q 1069 -70 973 -70 
+Q 192 -70 192 685 
+Q 198 1210 508 1651 
+Q 819 2093 1312 2336 
+Q 1075 2496 1075 2739 
+Q 1075 3117 1446 3424 
+Q 1363 3424 1254 3510 
+Q 1146 3597 1146 3712 
+Q 1146 4179 1894 4371 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq1-STIXGeneral-Regular-2e" d="M 1158 275 
+Q 1158 134 1052 32 
+Q 947 -70 800 -70 
+Q 653 -70 550 32 
+Q 448 134 448 281 
+Q 448 429 553 534 
+Q 659 640 806 640 
+Q 947 640 1052 531 
+Q 1158 422 1158 275 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#eq1-STIXGeneral-Italic-61" transform="translate(0 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-74" transform="translate(50.099991 -12.634375) scale(0.7)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-3d" transform="translate(88.409354 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-3c0" transform="translate(171.349335 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-3b8" transform="translate(221.749329 -12.634375) scale(0.7)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-28" transform="translate(259.758693 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-6f" transform="translate(293.058681 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-74" transform="translate(343.058665 -12.634375) scale(0.7)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-2c" transform="translate(366.928032 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-67" transform="translate(406.368013 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-74" transform="translate(456.367998 -12.634375) scale(0.7)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-29" transform="translate(480.237364 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-2c" transform="translate(513.537352 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-302" transform="translate(744.696045 6.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-73" transform="translate(697.377296 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-74" transform="translate(737.820572 -12.634375) scale(0.7)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-2b" transform="translate(767.38856 -12.634375) scale(0.7)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-31" transform="translate(825.446547 -12.634375) scale(0.7)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-3d" transform="translate(879.295908 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-66" transform="translate(962.235889 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-3c9" transform="translate(990.035877 -12.634375) scale(0.7)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-28" transform="translate(1042.465245 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-302" transform="translate(1123.083982 6.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-73" transform="translate(1075.765233 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-74" transform="translate(1116.208508 -12.634375) scale(0.7)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-2c" transform="translate(1140.077875 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-61" transform="translate(1179.517856 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-74" transform="translate(1229.617847 -12.634375) scale(0.7)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-2c" transform="translate(1253.487213 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Italic-3be" transform="translate(1292.927194 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-29" transform="translate(1338.327188 0.59375)"/>
+    <use xlink:href="#eq1-STIXGeneral-Regular-2e" transform="translate(1371.627176 0.59375)"/>
+   </g>
+  </g>
+ </g>
+</svg></div>
+<p>这里 <var>g<sub>t</sub></var> 是参考目标，<var>ξ</var> 是仿真上下文。评论家 <var>V<sub>ψ</sub></var> 用来估计预测窗口之外的价值。下面只表示结构，不是原论文式 (2) 的逐项复写：</p>
+<div class="math"><svg class="equation-svg" role="img" aria-labelledby="eqtitle-2" xmlns:xlink="http://www.w3.org/1999/xlink" width="219pt" height="43pt" viewBox="0 0 219 43" xmlns="http://www.w3.org/2000/svg" version="1.1"><title id="eqtitle-2">目标函数近似等于短时折扣回报之和，加上折扣后的末端价值。</title>
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="eq2-figure_1">
+  <g id="eq2-patch_1">
+   <path d="M 0 43 
+L 219 43 
+L 219 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="eq2-text_1">
+   
+   <g style="fill: #1e3038" transform="translate(0 26) scale(0.18 -0.18)">
+    <defs>
+     <path id="eq2-STIXGeneral-Italic-4a" d="M 3142 4179 
+L 3142 4077 
+Q 2867 4038 2784 3964 
+Q 2701 3891 2618 3603 
+L 1958 1254 
+Q 1773 589 1504 237 
+Q 1235 -115 710 -115 
+Q 371 -115 166 38 
+Q -38 192 -38 448 
+Q -38 602 42 704 
+Q 122 806 250 806 
+Q 378 806 477 720 
+Q 576 634 576 512 
+Q 576 474 566 419 
+Q 557 365 557 339 
+Q 557 90 781 90 
+Q 1005 90 1120 499 
+L 1933 3405 
+Q 2010 3686 2010 3814 
+Q 2010 3942 1914 3996 
+Q 1818 4051 1517 4077 
+L 1517 4179 
+L 3142 4179 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-28" d="M 1946 -1030 
+L 1869 -1133 
+Q 1126 -710 716 32 
+Q 307 774 307 1613 
+Q 307 3386 1888 4326 
+L 1946 4224 
+Q 1293 3667 1075 3126 
+Q 858 2586 858 1632 
+Q 858 685 1082 96 
+Q 1306 -493 1946 -1030 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-3b8" d="M 3162 3270 
+Q 3162 2534 2925 1862 
+Q 2688 1190 2304 678 
+Q 1741 -70 992 -70 
+Q 608 -70 390 224 
+Q 173 518 173 1030 
+Q 173 1997 592 2813 
+Q 1011 3629 1594 4070 
+Q 1952 4339 2374 4339 
+Q 2733 4339 2947 4076 
+Q 3162 3814 3162 3270 
+z
+M 941 2221 
+L 2432 2221 
+Q 2624 2874 2624 3533 
+Q 2624 4205 2285 4205 
+Q 2029 4205 1728 3814 
+Q 1427 3424 1232 2992 
+Q 1037 2560 941 2221 
+z
+M 2387 2016 
+L 896 2016 
+Q 710 1530 710 960 
+Q 710 64 1069 64 
+Q 1286 64 1510 275 
+Q 1734 486 1904 806 
+Q 2074 1126 2198 1440 
+Q 2323 1754 2387 2016 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-29" d="M 186 4224 
+L 262 4326 
+Q 992 3891 1408 3148 
+Q 1824 2406 1824 1581 
+Q 1824 -166 243 -1133 
+L 186 -1030 
+Q 845 -486 1059 54 
+Q 1274 595 1274 1562 
+Q 1274 2534 1059 3120 
+Q 845 3706 186 4224 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-2248" d="M 3866 3040 
+L 4077 3040 
+Q 4045 2566 3769 2150 
+Q 3494 1734 3066 1734 
+Q 2803 1734 2460 1939 
+Q 2118 2144 1804 2349 
+Q 1491 2554 1306 2554 
+Q 992 2554 800 2304 
+Q 608 2054 518 1670 
+L 307 1670 
+Q 333 2189 617 2582 
+Q 902 2976 1350 2976 
+Q 1613 2976 1955 2771 
+Q 2298 2566 2611 2361 
+Q 2925 2157 3117 2157 
+Q 3680 2157 3866 3040 
+z
+M 3866 1530 
+L 4077 1530 
+Q 4045 1056 3769 640 
+Q 3494 224 3066 224 
+Q 2803 224 2460 429 
+Q 2118 634 1804 838 
+Q 1491 1043 1306 1043 
+Q 992 1043 800 793 
+Q 608 544 518 160 
+L 307 160 
+Q 333 678 617 1072 
+Q 902 1466 1350 1466 
+Q 1613 1466 1955 1261 
+Q 2298 1056 2611 851 
+Q 2925 646 3117 646 
+Q 3680 646 3866 1530 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXNonUnicode-Italic-e156" d="M 4250 4179 
+L 4192 3942 
+L 2150 3942 
+L 1709 2266 
+L 3514 2266 
+L 3443 2029 
+L 1645 2029 
+L 1165 237 
+L 3443 237 
+L 3392 0 
+L 109 0 
+L 1229 4179 
+L 4250 4179 
+z
+M 1914 3942 
+L 1414 3942 
+L 416 237 
+L 928 237 
+L 1914 3942 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXSizeThreeSym-Regular-5b" d="M 3142 12941 
+L 2048 12941 
+L 2048 -2240 
+L 3136 -2240 
+L 3136 -2522 
+L 1440 -2522 
+L 1440 13222 
+L 3142 13222 
+L 3142 12941 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-48" d="M 4922 4179 
+L 4922 4077 
+Q 4640 4026 4550 3949 
+Q 4461 3872 4384 3603 
+L 3539 525 
+Q 3520 448 3520 371 
+Q 3520 237 3616 185 
+Q 3712 134 4026 102 
+L 4026 0 
+L 2272 0 
+L 2272 102 
+Q 2598 128 2729 237 
+Q 2861 346 2925 595 
+L 3334 2086 
+L 1510 2086 
+L 1088 525 
+Q 1069 461 1069 384 
+Q 1069 243 1149 192 
+Q 1229 141 1517 102 
+L 1517 0 
+L -51 0 
+L -51 102 
+Q 211 128 310 230 
+Q 410 333 499 653 
+L 1254 3405 
+Q 1331 3699 1331 3814 
+Q 1331 3949 1238 3997 
+Q 1146 4045 838 4077 
+L 838 4179 
+L 2573 4179 
+L 2573 4077 
+Q 2285 4058 2141 3955 
+Q 1997 3853 1933 3622 
+L 1587 2355 
+L 3411 2355 
+L 3706 3405 
+Q 3795 3738 3795 3808 
+Q 3795 3930 3692 3994 
+Q 3590 4058 3334 4077 
+L 3334 4179 
+L 4922 4179 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-2212" d="M 3974 1408 
+L 410 1408 
+L 410 1830 
+L 3974 1830 
+L 3974 1408 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-31" d="M 2522 0 
+L 755 0 
+L 755 96 
+Q 1107 115 1235 227 
+Q 1363 339 1363 608 
+L 1363 3482 
+Q 1363 3795 1171 3795 
+Q 1082 3795 883 3718 
+L 710 3654 
+L 710 3744 
+L 1856 4326 
+L 1914 4307 
+L 1914 486 
+Q 1914 275 2042 185 
+Q 2170 96 2522 96 
+L 2522 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-2211" d="M 5478 256 
+L 5139 -1658 
+L 371 -1658 
+L 2880 1606 
+L 531 4883 
+L 5312 4883 
+L 5312 3277 
+L 5120 3277 
+Q 5018 3949 4765 4205 
+Q 4512 4461 3891 4461 
+L 1843 4461 
+L 3699 1958 
+L 1549 -819 
+L 4198 -819 
+Q 4698 -819 4934 -550 
+Q 5171 -282 5286 256 
+L 5478 256 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-74" d="M 1894 2739 
+L 1862 2534 
+L 1325 2534 
+L 768 435 
+Q 755 384 755 346 
+Q 755 243 851 243 
+Q 928 243 1030 342 
+Q 1133 442 1370 749 
+L 1453 704 
+Q 1158 256 969 93 
+Q 781 -70 538 -70 
+Q 243 -70 243 166 
+Q 243 230 346 640 
+L 845 2534 
+L 365 2534 
+L 358 2573 
+Q 358 2688 570 2733 
+Q 730 2771 992 2979 
+Q 1254 3187 1421 3437 
+Q 1459 3494 1510 3494 
+Q 1568 3494 1568 3443 
+Q 1568 3411 1562 3398 
+L 1382 2739 
+L 1894 2739 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-3d" d="M 4077 2048 
+L 307 2048 
+L 307 2470 
+L 4077 2470 
+L 4077 2048 
+z
+M 4077 768 
+L 307 768 
+L 307 1190 
+L 4077 1190 
+L 4077 768 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-30" d="M 3046 2112 
+Q 3046 1683 2963 1302 
+Q 2880 922 2717 602 
+Q 2554 282 2266 96 
+Q 1978 -90 1600 -90 
+Q 1210 -90 915 108 
+Q 621 307 461 640 
+Q 301 973 227 1350 
+Q 154 1728 154 2150 
+Q 154 2746 301 3222 
+Q 448 3699 790 4012 
+Q 1133 4326 1626 4326 
+Q 2253 4326 2649 3712 
+Q 3046 3098 3046 2112 
+z
+M 2432 2080 
+Q 2432 3091 2217 3625 
+Q 2003 4160 1587 4160 
+Q 1190 4160 979 3622 
+Q 768 3085 768 2106 
+Q 768 1120 979 598 
+Q 1190 77 1600 77 
+Q 2003 77 2217 598 
+Q 2432 1120 2432 2080 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-3b3" d="M 2803 2739 
+L 1050 250 
+Q 1037 32 1030 -73 
+Q 1024 -179 998 -406 
+Q 973 -634 934 -758 
+Q 896 -883 835 -1033 
+Q 774 -1184 681 -1251 
+Q 589 -1318 467 -1318 
+Q 224 -1318 224 -998 
+Q 224 -845 329 -608 
+Q 435 -371 608 -57 
+Q 781 256 845 397 
+Q 941 1293 941 1555 
+Q 941 2381 634 2381 
+Q 538 2381 422 2259 
+Q 307 2138 224 1894 
+L 122 1894 
+Q 358 2784 755 2784 
+Q 986 2784 1075 2589 
+Q 1165 2394 1165 2029 
+Q 1165 1850 1145 1632 
+Q 1126 1414 1091 1148 
+Q 1056 883 1050 813 
+L 2189 2739 
+L 2803 2739 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-302" d="M -480 3245 
+L -698 3245 
+L -1478 3904 
+L -2253 3245 
+L -2470 3245 
+L -1677 4314 
+L -1280 4314 
+L -480 3245 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-72" d="M 1126 1427 
+L 1229 1651 
+Q 1446 2131 1830 2534 
+Q 2106 2822 2336 2822 
+Q 2470 2822 2553 2732 
+Q 2637 2643 2637 2496 
+Q 2637 2349 2557 2249 
+Q 2477 2150 2336 2150 
+Q 2214 2150 2112 2317 
+Q 2061 2406 2010 2406 
+Q 1837 2406 1485 1805 
+Q 1267 1434 1136 1104 
+Q 1005 774 774 0 
+L 288 0 
+L 806 1869 
+Q 909 2246 909 2394 
+Q 909 2560 666 2560 
+Q 614 2560 467 2541 
+L 467 2650 
+L 1459 2822 
+L 1478 2810 
+L 1126 1427 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-2b" d="M 4070 1408 
+L 2400 1408 
+L 2400 -262 
+L 1978 -262 
+L 1978 1408 
+L 307 1408 
+L 307 1830 
+L 1978 1830 
+L 1978 3501 
+L 2400 3501 
+L 2400 1830 
+L 4070 1830 
+L 4070 1408 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-56" d="M 4403 4179 
+L 4403 4077 
+Q 4198 4070 4045 3821 
+L 1658 -115 
+L 1536 -115 
+L 1011 3104 
+Q 902 3776 828 3910 
+Q 755 4045 486 4077 
+L 486 4179 
+L 2022 4179 
+L 2022 4077 
+Q 1722 4045 1629 3981 
+Q 1536 3917 1536 3750 
+Q 1536 3686 1542 3654 
+L 1958 819 
+L 3302 3123 
+Q 3616 3661 3616 3859 
+Q 3616 4032 3219 4077 
+L 3219 4179 
+L 4403 4179 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-3c8" d="M 4275 2822 
+L 4275 2720 
+Q 4096 2688 3955 2579 
+Q 3814 2470 3731 2355 
+Q 3648 2240 3571 2022 
+Q 3494 1805 3465 1689 
+Q 3437 1574 3379 1331 
+Q 3059 -70 1722 -70 
+L 1376 -1312 
+L 890 -1312 
+L 1235 -70 
+L 1178 -70 
+Q 736 -70 550 64 
+Q 211 307 211 864 
+Q 211 1101 332 1517 
+Q 454 1933 454 2144 
+Q 454 2682 96 2720 
+L 102 2822 
+L 442 2822 
+Q 973 2822 973 2170 
+Q 973 1990 861 1472 
+Q 749 954 749 768 
+Q 749 397 880 230 
+Q 1011 64 1274 64 
+L 2010 2739 
+L 2496 2739 
+L 1760 64 
+Q 1997 64 2195 198 
+Q 2675 538 2867 1395 
+Q 2931 1670 2976 1830 
+Q 3021 1990 3120 2204 
+Q 3219 2419 3340 2534 
+Q 3462 2650 3667 2736 
+Q 3872 2822 4134 2822 
+L 4275 2822 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Italic-73" d="M 2342 2829 
+L 2214 1933 
+L 2112 1933 
+Q 2022 2675 1542 2675 
+Q 1370 2675 1267 2579 
+Q 1165 2483 1165 2310 
+Q 1165 2067 1510 1658 
+Q 1946 1152 1946 787 
+Q 1946 397 1686 163 
+Q 1427 -70 1024 -70 
+Q 838 -70 672 -6 
+Q 538 51 390 51 
+Q 262 51 205 -83 
+L 102 -83 
+L 230 934 
+L 333 934 
+Q 461 64 973 64 
+Q 1203 64 1331 192 
+Q 1459 320 1459 557 
+Q 1459 845 1101 1293 
+Q 698 1798 698 2131 
+Q 698 2451 909 2636 
+Q 1120 2822 1472 2822 
+Q 1600 2822 1830 2758 
+Q 1971 2714 2061 2714 
+Q 2189 2714 2253 2829 
+L 2342 2829 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXSizeThreeSym-Regular-5d" d="M 1811 -2522 
+L 109 -2522 
+L 109 -2240 
+L 1203 -2240 
+L 1203 12941 
+L 109 12941 
+L 109 13222 
+L 1811 13222 
+L 1811 -2522 
+z
+" transform="scale(0.015625)"/>
+     <path id="eq2-STIXGeneral-Regular-2e" d="M 1158 275 
+Q 1158 134 1052 32 
+Q 947 -70 800 -70 
+Q 653 -70 550 32 
+Q 448 134 448 281 
+Q 448 429 553 534 
+Q 659 640 806 640 
+Q 947 640 1052 531 
+Q 1158 422 1158 275 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#eq2-STIXGeneral-Italic-4a" transform="translate(0 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-28" transform="translate(44.399994 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3b8" transform="translate(77.699982 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-29" transform="translate(125.699966 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2248" transform="translate(173.439951 0.8)"/>
+    <use xlink:href="#eq2-STIXNonUnicode-Italic-e156" transform="translate(256.379932 0.8)"/>
+    <use xlink:href="#eq2-STIXSizeThreeSym-Regular-5b" transform="translate(320.279926 -54.328125) scale(0.95658)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(368.857425 95.846875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2212" transform="translate(429.50541 95.846875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-31" transform="translate(487.563396 95.846875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2211" transform="translate(405.857425 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-74" transform="translate(384.857425 -91.171875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-3d" transform="translate(414.425414 -91.171875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-30" transform="translate(472.483401 -91.171875) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3b3" transform="translate(522.563386 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-74" transform="translate(569.611808 36.075) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-302" transform="translate(640.799923 6.690625)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-72" transform="translate(593.481174 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-74" transform="translate(633.924449 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2b" transform="translate(672.233812 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3b3" transform="translate(755.173793 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(802.222216 36.075) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-56" transform="translate(857.171578 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-3c8" transform="translate(918.271569 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-28" transform="translate(963.560939 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-302" transform="translate(1044.179676 6.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-73" transform="translate(996.860927 0.8)"/>
+    <use xlink:href="#eq2-STIXGeneral-Italic-48" transform="translate(1037.304202 -12.428125) scale(0.7)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-29" transform="translate(1092.253564 0.8)"/>
+    <use xlink:href="#eq2-STIXSizeThreeSym-Regular-5d" transform="translate(1125.553552 -54.328125) scale(0.95658)"/>
+    <use xlink:href="#eq2-STIXGeneral-Regular-2e" transform="translate(1174.131052 0.8)"/>
+   </g>
+  </g>
+ </g>
+</svg></div>
 <p>反传穿过学习模型，不穿过 MuJoCo Warp 本身。因此即使物理仿真含非平滑接触，也不要求仿真器提供梯度。反过来，可微也不保证模型在碰撞和滑移附近给出的梯度总是可靠；短预测窗口与评论家的搭配因此很重要。</p></section><section id="experiments"><h2>4. 实验：怎么算快、怎么算失败</h2><p>对照是 SONIC 的<strong>公开检查点</strong>。论文在相同的 129,514 个基准动作上计算仿真回报与失败数。3 小时包含采集仿真转移、拟合模型和更新策略，不包括之后的检查点评估。</p>
 <table><thead><tr><th>策略</th><th>报告的训练配置</th><th>仿真失败动作数</th></tr></thead><tbody><tr><td>SONIC 公开检查点</td><td>128 张 L40，约 168 小时</td><td>179</td></tr><tr><td>SuperMimic</td><td>1 张 H100，3 小时</td><td>25</td></tr><tr><td>SuperMimic</td><td>2 张 H100，9.8 小时</td><td>0</td></tr></tbody></table>
 <p>更接近机制对照的是原论文图 5(b)：在 LAFAN1 的走、跑、冲刺动作上，双方都用学习模型生成轨迹。用反传的方案达到 PPO-WM 最好训练回报时，只用了约 <strong>1/64</strong> 的模型内预测步数。这比跨硬件的训练时长对比更能说明梯度本身带来的作用。</p>
@@ -34,7 +1086,6 @@ function setMode(mode){
   const old=location.hash.slice(1).replace(/^parallel-/,'');
   const target=old&&document.getElementById((paired?'parallel-':'')+old);
   if(target){history.replaceState(null,'','#'+target.id);target.scrollIntoView();}
-  if(window.MathJax?.typesetPromise)window.MathJax.typesetPromise();
 }
 if(location.hash.startsWith('#parallel-'))setMode('parallel');
 </script></body></html>
