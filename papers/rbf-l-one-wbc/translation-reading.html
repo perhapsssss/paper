@@ -1,6 +1,59 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双轮足自适应控制：RBF 增益拟合与全身协调｜笔记与节译</title><link rel="stylesheet" href="../../assets/wheeled-reading.css"></head>
 <body><header><strong>P15｜笔记与节译</strong><a class="tool" href="original.pdf" target="_blank" rel="noopener">原文 PDF ↗</a><a class="tool" href="../../index.html?tag=双轮足#library">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
-<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a href="#s-0">摘要节译</a></li><li><a href="#s-1">研究问题</a></li><li><a href="#s-2">方法与约束</a></li><li><a href="#s-3">公式直觉 · 独立推导</a></li><li><a href="#s-4">作者报告 · 真机</a></li><li><a href="#s-5">复现分析与证据边界</a></li><li><a href="#s-6">来源与许可</a></li></ul></nav>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul>
+<li><a href="#s-0">摘要节译</a></li>
+<li><a href="#s-1">研究问题</a></li>
+<li><a href="#s-2">构型变化怎样传到控制增益</a></li>
+<li><a href="#s-3">补偿作用在哪一层</a></li>
+<li><a href="#s-4">公式直觉 · 据式（39）整理</a></li>
+<li><a href="#s-5">实验与结果 · 作者报告</a></li>
+<li><a href="#s-6">表 4 与正文为何不能混用</a></li>
+<li><a href="#s-7">复现分析与 TITA 迁移设想</a></li>
+<li><a href="#s-8">来源与许可</a></li>
+</ul></nav>
 <main><h1>双轮足自适应控制：RBF 增益拟合与全身协调</h1><p lang="en">An RBF-L1-WBC Approach for Bipedal Wheeled Robots</p><p>Renyi Zhou, Yisheng Guan, Xiaoqun Chen, Haobin Zhu, Qianwen Cao, Guangcai Ma, Tie Zhang, Shouyan Chen</p><p>Machines · 2026 · <a href="https://www.mdpi.com/2075-1702/14/2/229" target="_blank" rel="noopener">Machines 14(2), 229 ↗</a></p>
-<p class="source-note">已查阅全文的方法与实验部分。下文为专题笔记，未作逐段全译。</p><section id="s-0"><h2>摘要节译</h2><p>我们提出 RBF–L1–WBC 框架，借助 L1 自适应控制补偿模型偏差和扰动，以径向基函数网络近似线性二次调节器增益的非线性变化，再用全身控制协调多项任务，缓解控制冲突。</p><p class="source-note">据上述原作者摘要节译，许可与改动见文末。</p></section><section id="s-1"><h2>研究问题</h2><p>同一台机器人改变腿长并驶上单侧斜坡时，反馈增益、扰动和任务冲突应分别怎样处理？</p><p>径向基函数（RBF）网络拟合离线求得的 LQR 增益，L1 自适应控制补偿模型偏差，WBC 在全身层面协调任务。</p></section><section id="s-2"><h2>方法与约束</h2><figure><img src="assets/figures/method.svg" alt="增益拟合 扰动补偿 任务协调"><figcaption>本站绘制 · 增益拟合 → 扰动补偿 → 任务协调</figcaption></figure><p>增益拟合处理可预见的构型变化，自适应项处理剩余扰动。第 4 节先用 Gazebo 构造单侧坡，再比较真机上 L1-VMC、RBF-L1-VMC 与 RBF-L1-WBC 的表现。</p></section><section id="s-3"><h2>公式直觉 · 独立推导</h2><div class="math">ITAE = ∫₀ᵀ t ∣e(t)∣ dt</div><p>误差 e(t) 的绝对值乘以时间后积分。相同幅值的误差出现得越晚，贡献就越大。只有采样尺度、积分窗口 T 和速度指令一致时才适合横向比较。</p></section><section id="s-4"><h2>作者报告 · 真机</h2><p>表 4 的真机速度目标为 1.0 m/s 时，作者报告速度 ITAE 从 L1-VMC 的 121.30 降至 80.88，降幅约 33.3%。</p></section><section id="s-5"><h2>复现分析与证据边界</h2><p>这一对照同时改变增益拟合与任务协调。要估计 WBC 的边际贡献，优先比较同样包含 RBF 和 L1 的两组，并对齐计算周期。</p></section><section id="s-6"><h2>来源与许可</h2><p><a href="https://www.mdpi.com/2075-1702/14/2/229" target="_blank" rel="noopener">Machines 14(2), 229 ↗</a> · <a href="https://doi.org/10.3390/machines14020229" target="_blank" rel="noopener">DOI 10.3390/machines14020229 ↗</a></p><p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a>。原 PDF 未改动。本页摘要节译由本站译为中文并删节，保留原作者署名，节译沿用 CC BY 4.0。 方法图、公式说明与分析均为本站独立整理。</p></section></main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>时间加权绝对误差积分</summary><small lang="en">Integral of time-weighted absolute error</small><p>时间越晚权重越高，对长时间不消失的偏差尤其敏感。</p></details><details open><summary>本体结构</summary>六驱髋膝轮双轮足</details><details open><summary>控制方法</summary>RBF 拟合离线 LQR 增益，L1 自适应补偿与 WBC</details><details open><summary>证据范围</summary>Gazebo 与样机，正文第4节</details><details open><summary>阅读提示</summary>与查表调度比较，避免高估网络作用</details></aside></div></body></html>
+<p class="source-note">已查阅全文的方法与实验部分。下文依据论文论证顺序整理，原文结果、公式解释与迁移建议分列。</p>
+<section id="s-0">
+<h2>摘要节译</h2>
+<p>我们提出 RBF–L1–WBC 框架，借助 L1 自适应控制补偿模型偏差和扰动，以径向基函数网络近似线性二次调节器增益的非线性变化，再用全身控制协调多项任务，缓解控制冲突。</p><p class="source-note">据上述原作者摘要节译，许可与改动见文末。</p>
+</section>
+<section id="s-1">
+<h2>研究问题</h2>
+<p>同一台机器人改变腿长并驶上单侧斜坡时，反馈增益、扰动和任务冲突应分别怎样处理？</p><p>径向基函数（RBF）网络拟合离线求得的 LQR 增益，L1 自适应控制补偿模型偏差，WBC 在全身层面协调任务。</p>
+</section>
+<section id="s-2">
+<h2>构型变化怎样传到控制增益</h2>
+<figure><img src="assets/figures/method.svg" alt="增益拟合 扰动补偿 任务协调"><figcaption>本站绘制 · 增益拟合 → 扰动补偿 → 任务协调</figcaption></figure>
+<p>先读第 2 节的等效摆。髋、膝转动会改变等效质心到轮轴的距离 L(q)，也会改变质心连线与机身轴线的夹角。即使 IMU 读到完全相同的俯仰角，前后两次试验的重力力矩也可能不同。对每个构型重新线性化，系统矩阵 A、输入矩阵 B 会随之改变，解代数 Riccati 方程得到的反馈矩阵 K 自然也会变。</p>
+<p>第 3.1 节把计算分成离线和在线两段。离线在选定构型上计算平衡参数，训练径向基网络去逼近增益和等效质心倾角。在线根据构型取出近似值，组成名义反馈。这里有两类误差需要分开记录。增益插值误差会改变纠偏的力度，倾角偏差则会使控制器把原本平衡的姿态当成持续偏离目标。</p>
+</section>
+<section id="s-3">
+<h2>补偿作用在哪一层</h2>
+<p>作者用状态预测与实测之间的偏差更新不确定项，再对补偿信号做低通滤波。快速更新估计与允许电机快速改变力矩是两件事。前者关系到误差能否被及时发现，后者要受噪声、执行器带宽和未建模动力学限制。只调大学习速度而忽略滤波环节，不能据此推断整机响应也会变快。</p>
+<p>第 3.2 节讨论腿部虚拟模型控制，包括随腿形调整 PID 参数。第 3.3 节再把动力学、高度、腿端相对机体的水平位移、横滚、双腿前后错位和平衡放进分层求解。单侧上坡时，伸缩腿既影响横滚又改变等效摆长。这正是先看各局部回路、最后看联合分配的原因。</p>
+</section>
+<section id="s-4">
+<h2>公式直觉 · 据式（39）整理</h2>
+<div class="math">ITAE = ∫₀ᵀ t ∣e(t)∣ dt</div><p>将式（39）的单项指标写成有限时间窗的形式。误差 e(t) 的绝对值乘以时间后积分。相同幅值的误差出现得越晚，贡献就越大。只有采样尺度、积分窗口 T 和速度指令一致时才适合横向比较。</p>
+</section>
+<section id="s-5">
+<h2>实验与结果 · 作者报告</h2>
+<p>第 4.1.4 节用 Gazebo 仿真比较控制方案，结果列在表 3。第 4.1.5 节转入单侧斜坡真机实验，采样间隔为 2 ms，目标速度依次设为 0.5、1.0、1.5 m/s。图 20 给出中间速度档的三种控制曲线。</p>
+<p>真机目标速度 1.0 m/s 下，按式（39）–（40）及表 4，L1-VMC、RBF-L1-VMC、RBF-L1-WBC 的综合 ITAE 分别为 126.12、105.50、80.88。表后正文的基准值和指标名称与表格不一致。</p>
+</section>
+<section id="s-6">
+<h2>表 4 与正文为何不能混用</h2>
+<p>式（39）定义单项误差积分，式（40）将归一化后的横滚、俯仰、速度三项相加。表 4 每个速度组的 ITAE 单元格跨三行，超调和稳态误差则逐行填写。以 1.0 m/s 为例，三组速度稳态误差分别为 ±0.07、±0.02、±0.03 m/s。综合指标最低的一组在这一单项上并未取得最小误差。</p>
+<p>表后正文却把 80.88 称为速度 ITAE，并以 121.30 为基准写出降幅。该表对应格为 126.12，文中未给出足以重构这两个基准的分项序列。此处依公式及表格列出综合值，保留冲突，不引用正文降幅，也不据此反推速度分项。</p>
+<p class="source-note">核对实验与图表（PDF 页序）<br><a target="_blank" rel="noopener" href="original.pdf#page=19">第 19 页 ↗</a> · <a target="_blank" rel="noopener" href="original.pdf#page=20">第 20 页 ↗</a> · <a target="_blank" rel="noopener" href="original.pdf#page=21">第 21 页 ↗</a> · <a target="_blank" rel="noopener" href="original.pdf#page=22">第 22 页 ↗</a></p>
+</section>
+<section id="s-7">
+<h2>复现分析与 TITA 迁移设想</h2>
+<p>这一对照同时改变增益拟合与任务协调。要估计 WBC 的边际贡献，优先比较同样包含 RBF 和 L1 的两组，并对齐计算周期。</p><p>若 TITA 只能接收速度与高度命令，可以先复现评价协议。固定坡形、进入速度和时间窗，保存三条误差曲线及归一化尺度。只有在获得关节级控制与构型参数后，才有条件分别对比查表、网络增益和全身分配。</p><p class="source-note">以上迁移建议为本站分析，尚未在 TITA 上验证。</p>
+</section>
+<section id="s-8">
+<h2>来源与许可</h2>
+<p><a href="https://www.mdpi.com/2075-1702/14/2/229" target="_blank" rel="noopener">Machines 14(2), 229 ↗</a> · <a href="https://doi.org/10.3390/machines14020229" target="_blank" rel="noopener">DOI 10.3390/machines14020229 ↗</a></p><p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a>。原 PDF 未改动。本页摘要节译由本站译为中文并删节，保留原作者署名，节译沿用 CC BY 4.0。 方法图、公式说明与分析均为本站独立整理。</p>
+</section>
+</main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>时间加权绝对误差积分</summary><small lang="en">Integral of time-weighted absolute error</small><p>时间越晚权重越高，对长时间不消失的偏差尤其敏感。</p></details><details open><summary>本体结构</summary>六驱髋膝轮双轮足</details><details open><summary>控制方法</summary>RBF 拟合离线 LQR 增益，L1 自适应补偿与 WBC</details><details open><summary>证据范围</summary>Gazebo 与样机，正文第4节</details><details open><summary>阅读提示</summary>与查表调度比较，避免高估网络作用</details></aside></div></body></html>

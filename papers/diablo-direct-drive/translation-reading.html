@@ -1,6 +1,53 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DIABLO：六自由度全直驱双轮足的姿态控制｜研究笔记</title><link rel="stylesheet" href="../../assets/wheeled-reading.css"></head>
 <body><header><strong>P06｜研究笔记</strong><a class="tool" href="https://arxiv.org/pdf/2407.21500v3" target="_blank" rel="noopener">原文 PDF ↗</a><a class="tool" href="../../index.html?tag=双轮足#library">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
-<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a href="#s-0">研究问题</a></li><li><a href="#s-1">方法与约束</a></li><li><a href="#s-2">公式直觉 · 独立推导</a></li><li><a href="#s-3">作者报告 · 真机</a></li><li><a href="#s-4">复现分析与证据边界</a></li><li><a href="#s-5">来源与许可</a></li></ul></nav>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul>
+<li><a href="#s-0">研究问题</a></li>
+<li><a href="#s-1">先分清腿的摆角和头部的俯仰</a></li>
+<li><a href="#s-2">平面模型漏掉的运动</a></li>
+<li><a href="#s-3">公式直觉 · 独立推导</a></li>
+<li><a href="#s-4">实验与结果 · 作者报告</a></li>
+<li><a href="#s-5">每项试验究竟激励了什么</a></li>
+<li><a href="#s-6">复现分析与 TITA 迁移设想</a></li>
+<li><a href="#s-7">来源与许可</a></li>
+</ul></nav>
 <main><h1>DIABLO：六自由度全直驱双轮足的姿态控制</h1><p lang="en">DIABLO: A 6-DoF Wheeled Bipedal Robot Composed Entirely of Direct-Drive Joints</p><p>Dingchuan Liu, Fangfang Yang, Xuanhong Liao, Ximin Lyu</p><p>IROS · 2024 · <a href="https://arxiv.org/abs/2407.21500v3" target="_blank" rel="noopener">arXiv 2407.21500v3 ↗</a></p>
-<p class="source-note">已查阅全文的方法与实验部分。下文为专题笔记，未作逐段全译。</p><section id="s-0"><h2>研究问题</h2><p>底盘前进时，腿必须倾斜，头部是否也必须随之倾斜？</p><p>DIABLO 在平面模型中区分腿摆角与头部俯仰角，用 LQR 协调轮和髋的力矩，另设高度、横滚和两腿夹角控制。</p></section><section id="s-1"><h2>方法与约束</h2><figure><img src="assets/figures/method.svg" alt="速度与俯仰 轮髋力矩 腿长与横滚"><figcaption>本站绘制 · 速度与俯仰 → 轮髋力矩 → 腿长与横滚</figcaption></figure><p>同样的速度要求可以对应不同的头部朝向。直驱结构使关节力矩分配更直接，但各回路仍共用有限的电机能力。单侧轮上坡时，还要用两腿伸展差调平机体。</p></section><section id="s-2"><h2>公式直觉 · 独立推导</h2><div class="math">φ ≈ (Δz + Δℓ) / b</div><p>把左右轮接地点的高差记为 Δz，腿的竖直投影差记为 Δℓ，轮距为 b。小角度下，要使横滚 φ 接近零，两项应近似抵消。</p></section><section id="s-3"><h2>作者报告 · 真机</h2><p>图 8 是 2 m/s 指令下的仿真。图 9 真机在相同速度目标下把俯仰设为 1.0 rad，实测约 1.0 ± 0.15 rad。图 10 单独考察一侧腿通过 30° 斜坡。</p></section><section id="s-4"><h2>复现分析与证据边界</h2><p>1.0 rad 是设定值，不能当作误差。复现时应同时保存 IMU 安装偏置、腿摆角与轮电机力矩，并确认所用固件允许访问论文所需的控制接口。</p></section><section id="s-5"><h2>来源与许可</h2><p><a href="https://arxiv.org/abs/2407.21500v3" target="_blank" rel="noopener">arXiv 2407.21500v3 ↗</a> · <a href="https://doi.org/10.1109/IROS58592.2024.10801943" target="_blank" rel="noopener">DOI 10.1109/IROS58592.2024.10801943 ↗</a></p><p><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/" target="_blank" rel="noopener">arXiv 非独占分发许可 ↗</a>。未确认此版本允许本站公开再分发及翻译。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p></section></main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>直驱</summary><small lang="en">Direct drive</small><p>电机直接在关节上输出力矩，关节侧性能受电机本身的峰值与持续能力制约。</p></details><details open><summary>本体结构</summary>DIABLO 六驱直驱双轮足</details><details open><summary>控制方法</summary>平面简化模型 LQR，分配轮髋力矩，另控高度和横滚</details><details open><summary>证据范围</summary>简化仿真及原型，图8–10</details><details open><summary>阅读提示</summary>先标定 IMU 安装与腿机构映射</details></aside></div></body></html>
+<p class="source-note">已查阅全文的方法与实验部分。下文依据论文论证顺序整理，原文结果、公式解释与迁移建议分列。</p>
+<section id="s-0">
+<h2>研究问题</h2>
+<p>底盘前进时，腿必须倾斜，头部是否也必须随之倾斜？</p><p>DIABLO 在平面模型中区分腿摆角与头部俯仰角，用 LQR 协调轮和髋的力矩，另设高度、横滚和两腿夹角控制。</p>
+</section>
+<section id="s-1">
+<h2>先分清腿的摆角和头部的俯仰</h2>
+<figure><img src="assets/figures/method.svg" alt="速度与俯仰 轮髋力矩 腿长与横滚"><figcaption>本站绘制 · 速度与俯仰 → 轮髋力矩 → 腿长与横滚</figcaption></figure>
+<p>机械设计部分把直驱方案与关节布置联系起来。车轮负责沿地面推动机器人，腿部关节既能改变支撑长度，又能改变上部机体相对于腿的姿态。若把整个轮轴以上结构看成一根刚性摆，头部朝向就会跟腿一起变化，控制器也无法表达一边前进一边维持指定观察角度的要求。</p>
+<p>图 7 的做法是先在侧视平面合并左右结构，把腿机构化成等效摆，同时保留头部相对运动。由关节几何换算出的腿摆角和惯性测量得到的头部角度必须使用一致的符号和零点。两者相减能反映相对姿态，却无法替代各自相对重力方向的绝对角度。轮力矩改变支撑运动，髋力矩对上下部分产生一对反向作用。</p>
+</section>
+<section id="s-2">
+<h2>平面模型漏掉的运动</h2>
+<p>作者在平衡点附近建立状态空间模型，再由 LQR 权衡位置、速度和姿态偏差。文中对可控性的检查针对该线性化模型。将两腿合成一条等效腿之后，左右不对称的运动可能完全不出现在这个模型里。例如左腿前移、右腿后移，平均摆角几乎不动，但两轮已经错开。</p>
+<p>综合运动控制器因而增加腿间夹角反馈，用比例和微分作用限制偏差与变化速度。正常行驶时要求夹角接近零，转向则需要安排左右轮的差动。高度和横滚回路还要同时决定两腿各自伸缩多少。读图时应把共同行动的分量与左右相反的分量拆开，单看平均轮速会漏掉后者。</p>
+</section>
+<section id="s-3">
+<h2>公式直觉 · 独立推导</h2>
+<div class="math">φ ≈ (Δz + Δℓ) / b</div><p>把左右轮接地点的高差记为 Δz，腿的竖直投影差记为 Δℓ，轮距为 b。小角度下，要使横滚 φ 接近零，两项应近似抵消。</p>
+</section>
+<section id="s-4">
+<h2>实验与结果 · 作者报告</h2>
+<p>图 8 是 2 m/s 指令下的仿真。图 9 真机在相同速度目标下把俯仰设为 1.0 rad，实测约 1.0 ± 0.15 rad。图 10 单独考察一侧腿通过 30° 斜坡。</p>
+</section>
+<section id="s-5">
+<h2>每项试验究竟激励了什么</h2>
+<p>平地实验让头部保持有意设置的非零角度，可观察平衡与头部调姿能否并存。图 10 中作者报告单侧通过斜坡时横滚变化在 0.1 rad 以内，这一量描述横滚变化，不能拿来代替坡角。图 11 则主动将腿间夹角参考改成正弦信号，使平时不容易看清的差动通道显现出来。</p>
+<p>式（17）把腿长投影为高度，写作 H = L<sub>leg</sub> cos θ，其中 θ 是腿摆角。直立附近，小幅改变腿长几乎等量改变高度。腿已经倾斜时，即使电机保持同一伸展量，摆角变化也会带来高度变化。因而图 10 里应同时检查两侧的摆角和几何腿长，避免把投影变化误当成腿长跟踪误差。</p>
+<p class="source-note">核对实验与图表（PDF 页序）<br><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2407.21500v3#page=6">第 6 页 ↗</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2407.21500v3#page=7">第 7 页 ↗</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2407.21500v3#page=8">第 8 页 ↗</a></p>
+</section>
+<section id="s-6">
+<h2>复现分析与 TITA 迁移设想</h2>
+<p>1.0 rad 是设定值，不能当作误差。复现时应同时保存 IMU 安装偏置、腿摆角与轮电机力矩，并确认所用固件允许访问论文所需的控制接口。</p><p>在 TITA 上应先确认接口能否分别下发左右腿和轮子的指令。若只能给机身速度与高度，仍可分析两侧编码器的和与差，定位转向中的错腿现象，但无法据此验证 DIABLO 论文中的力矩分配律。</p><p class="source-note">以上迁移建议为本站分析，尚未在 TITA 上验证。</p>
+</section>
+<section id="s-7">
+<h2>来源与许可</h2>
+<p><a href="https://arxiv.org/abs/2407.21500v3" target="_blank" rel="noopener">arXiv 2407.21500v3 ↗</a> · <a href="https://doi.org/10.1109/IROS58592.2024.10801943" target="_blank" rel="noopener">DOI 10.1109/IROS58592.2024.10801943 ↗</a></p><p><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/" target="_blank" rel="noopener">arXiv 非独占分发许可 ↗</a>。未确认此版本允许本站公开再分发及翻译。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p>
+</section>
+</main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>直驱</summary><small lang="en">Direct drive</small><p>电机直接在关节上输出力矩，关节侧性能受电机本身的峰值与持续能力制约。</p></details><details open><summary>本体结构</summary>DIABLO 六驱直驱双轮足</details><details open><summary>控制方法</summary>平面简化模型 LQR，分配轮髋力矩，另控高度和横滚</details><details open><summary>证据范围</summary>简化仿真及原型，图8–10</details><details open><summary>阅读提示</summary>先标定 IMU 安装与腿机构映射</details></aside></div></body></html>

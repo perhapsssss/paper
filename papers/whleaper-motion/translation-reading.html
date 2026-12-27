@@ -1,6 +1,53 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Whleaper：十自由度双轮足的滑行与转向｜研究笔记</title><link rel="stylesheet" href="../../assets/wheeled-reading.css"></head>
 <body><header><strong>P07｜研究笔记</strong><a class="tool" href="https://arxiv.org/pdf/2504.21767v2" target="_blank" rel="noopener">原文 PDF ↗</a><a class="tool" href="../../index.html?tag=双轮足#library">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
-<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a href="#s-0">研究问题</a></li><li><a href="#s-1">方法与约束</a></li><li><a href="#s-2">公式直觉 · 独立推导</a></li><li><a href="#s-3">作者报告 · 部分真机</a></li><li><a href="#s-4">复现分析与证据边界</a></li><li><a href="#s-5">来源与许可</a></li></ul></nav>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul>
+<li><a href="#s-0">研究问题</a></li>
+<li><a href="#s-1">增加关节首先改变哪些几何条件</a></li>
+<li><a href="#s-2">滑行与迈步采用不同的控制问题</a></li>
+<li><a href="#s-3">公式直觉 · 独立推导</a></li>
+<li><a href="#s-4">实验与结果 · 作者报告</a></li>
+<li><a href="#s-5">图 7 和图 8 的对照不能互换</a></li>
+<li><a href="#s-6">复现分析与 TITA 迁移设想</a></li>
+<li><a href="#s-7">来源与许可</a></li>
+</ul></nav>
 <main><h1>Whleaper：十自由度双轮足的滑行与转向</h1><p lang="en">Whleaper: A 10-DOF Flexible Bipedal Wheeled Robot</p><p>Yinglei Zhu, Sixiao He, Yan Ning, Zhenghao Qi, Zhuoyuan Yong, Yihua Qin, Jianyu Chen</p><p>IROS · 2024 · <a href="https://arxiv.org/abs/2504.21767v2" target="_blank" rel="noopener">arXiv 2504.21767v2 ↗</a></p>
-<p class="source-note">已查阅全文的方法与实验部分。下文为专题笔记，未作逐段全译。</p><section id="s-0"><h2>研究问题</h2><p>增加髋部自由度后，哪些动作来自轮子朝向的改变，哪些依赖学习策略？</p><p>Whleaper 用 LQR 处理滑行平衡，在 Isaac Gym 中探索以 PPO 学习步行和跳跃。结构设计和策略迁移各有独立的验证条件。</p></section><section id="s-1"><h2>方法与约束</h2><figure><img src="assets/figures/method.svg" alt="髋部调姿 轮轨迹 滑行转向"><figcaption>本站绘制 · 髋部调姿 → 轮轨迹 → 滑行转向</figcaption></figure><p>轮子沿滚动方向运动的阻力通常小于横向拖动。髋部姿态改变轮平面方向，能让两腿张合时的轮轨迹更接近滚动方向。图 6–8 对比自由度配置与机体动作，图 9 给出多种机动形式。</p></section><section id="s-2"><h2>公式直觉 · 独立推导</h2><div class="math">v⊥ = v sin δ</div><p>令 δ 为期望运动方向与轮平面的夹角，v 为期望速度大小，则 v⊥ 是需要侧向滑移才能实现的分量。调小夹角能减轻侧向拖动需求。</p></section><section id="s-3"><h2>作者报告 · 部分真机</h2><p>作者的结论将真机范围限定于部分 LQR 试验，强化学习的实机迁移仍列为后续工作。</p></section><section id="s-4"><h2>复现分析与证据边界</h2><p>复现时先锁定轮胎、地面和转弯速度，测量髋关节解锁前后的侧滑与电耗。仿真策略的步行与跳跃应单列验收。</p></section><section id="s-5"><h2>来源与许可</h2><p><a href="https://arxiv.org/abs/2504.21767v2" target="_blank" rel="noopener">arXiv 2504.21767v2 ↗</a> · <a href="https://doi.org/10.1109/IROS58592.2024.10801355" target="_blank" rel="noopener">DOI 10.1109/IROS58592.2024.10801355 ↗</a></p><p><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/" target="_blank" rel="noopener">arXiv 非独占分发许可 ↗</a>。未确认此版本允许本站公开再分发及翻译。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p></section></main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>侧滑</summary><small lang="en">Lateral slip</small><p>轮胎接触区域相对地面沿轮轴方向发生滑动。</p></details><details open><summary>本体结构</summary>Whleaper 每腿三轴髋，双轮足</details><details open><summary>控制方法</summary>滑行用 LQR，探索 PPO 步行和跳跃</details><details open><summary>证据范围</summary>Isaac Gym，实验与结论</details><details open><summary>阅读提示</summary>分清构型优势与算法收益</details></aside></div></body></html>
+<p class="source-note">已查阅全文的方法与实验部分。下文依据论文论证顺序整理，原文结果、公式解释与迁移建议分列。</p>
+<section id="s-0">
+<h2>研究问题</h2>
+<p>增加髋部自由度后，哪些动作来自轮子朝向的改变，哪些依赖学习策略？</p><p>Whleaper 用 LQR 处理滑行平衡，在 Isaac Gym 中探索以 PPO 学习步行和跳跃。结构设计和策略迁移各有独立的验证条件。</p>
+</section>
+<section id="s-1">
+<h2>增加关节首先改变哪些几何条件</h2>
+<figure><img src="assets/figures/method.svg" alt="髋部调姿 轮轨迹 滑行转向"><figcaption>本站绘制 · 髋部调姿 → 轮轨迹 → 滑行转向</figcaption></figure>
+<p>Whleaper 每腿的髋部可绕多个轴转动。若只在侧视平面伸缩腿，轮轴朝向与机体朝向的关系较固定。希望机身原地转向时，左右轮的滚动距离必须产生足够差值。允许髋部偏航后，躯干能相对轮子转动，完成相近的机体姿态变化就多了一种关节组合。</p>
+<p>表 I 以关节活动范围讨论结构潜力。这里需要区分形状能否摆出与受力后能否维持。轮子压在地面上，横向摩擦会限制腿的张合。即便逆运动学存在解，关节力矩、轮胎侧滑和另一侧承担的载荷也可能阻止机器人按该轨迹运动。后续试验分别研究平衡与机动，原因就在这里。</p>
+</section>
+<section id="s-2">
+<h2>滑行与迈步采用不同的控制问题</h2>
+<p>滑行一节在直立工作点附近线性化倒立摆，使用离散动力学 xₖ₊₁ = Axₖ + Buₖ。代价矩阵 Q 给状态偏离分配权重，R 抑制过大的控制输入。腿部基本姿态通过位置控制调整，形态变化又会改变等效质量参数。若对比两种构型时沿用同一套模型，观察到的差异可能同时来自几何与整定。</p>
+<p>迈步部分引入 PPO。它通过限制更新时新旧动作概率比的有效范围，避免一次更新过分偏离已采集轨迹的策略。这里的研究问题是当髋关节活动范围受到不同限制时，策略还能否选择有利的落轮位置。要理解自由度的贡献，需要先确认用的是哪套控制器、哪一种动作以及哪个试验环境。</p>
+</section>
+<section id="s-3">
+<h2>公式直觉 · 独立推导</h2>
+<div class="math">v⊥ = v sin δ</div><p>令 δ 为期望运动方向与轮平面的夹角，v 为期望速度大小，则 v⊥ 是需要侧向滑移才能实现的分量。调小夹角能减轻侧向拖动需求。</p>
+</section>
+<section id="s-4">
+<h2>实验与结果 · 作者报告</h2>
+<p>作者的结论将真机范围限定于部分 LQR 试验，强化学习的实机迁移仍列为后续工作。</p>
+</section>
+<section id="s-5">
+<h2>图 7 和图 8 的对照不能互换</h2>
+<p>图 7 在仿真中限制部分髋部自由度，用学习策略前行，比较横滚、俯仰及角速度的均方根。作者指出髋俯仰自由度的影响最突出。图 8 改为真机 LQR 原地扭转，十自由度配置比八自由度配置表现出更快、更平顺的偏航变化。前者评价步行稳定，后者评价转身机动性。</p>
+<p>图 7 还同时显示了原始曲线和高斯平滑后的曲线。平滑便于观察慢变化，却会压低快速摆动的峰值。复算均方根时要注明选取的时间段，以及是否沿用同一滤波方式。比较不同构型还要把角度和角速度分别列出，否则缓慢偏向一侧与快速来回振荡可能得到相近的汇总印象。</p>
+<p class="source-note">核对实验与图表（PDF 页序）<br><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2504.21767v2#page=5">第 5 页 ↗</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2504.21767v2#page=6">第 6 页 ↗</a></p>
+</section>
+<section id="s-6">
+<h2>复现分析与 TITA 迁移设想</h2>
+<p>复现时先锁定轮胎、地面和转弯速度，测量髋关节解锁前后的侧滑与电耗。仿真策略的步行与跳跃应单列验收。</p><p>迁移到 TITA 时，可以先在仿真中按实际关节轴与限位屏蔽不可用动作。若缺少独立髋偏航，就把测试目标改为相同转向角下的轮速差、侧向位移和姿态峰值，避免让策略去追踪机构做不到的轮轴姿态。</p><p class="source-note">以上迁移建议为本站分析，尚未在 TITA 上验证。</p>
+</section>
+<section id="s-7">
+<h2>来源与许可</h2>
+<p><a href="https://arxiv.org/abs/2504.21767v2" target="_blank" rel="noopener">arXiv 2504.21767v2 ↗</a> · <a href="https://doi.org/10.1109/IROS58592.2024.10801355" target="_blank" rel="noopener">DOI 10.1109/IROS58592.2024.10801355 ↗</a></p><p><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/" target="_blank" rel="noopener">arXiv 非独占分发许可 ↗</a>。未确认此版本允许本站公开再分发及翻译。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p>
+</section>
+</main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>侧滑</summary><small lang="en">Lateral slip</small><p>轮胎接触区域相对地面沿轮轴方向发生滑动。</p></details><details open><summary>本体结构</summary>Whleaper 每腿三轴髋，双轮足</details><details open><summary>控制方法</summary>滑行用 LQR，探索 PPO 步行和跳跃</details><details open><summary>证据范围</summary>Isaac Gym，实验与结论</details><details open><summary>阅读提示</summary>分清构型优势与算法收益</details></aside></div></body></html>

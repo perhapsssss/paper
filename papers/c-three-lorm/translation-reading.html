@@ -1,6 +1,58 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C³-LoRM：用低秩调制统一滚行、迈步和跳跃｜笔记与节译</title><link rel="stylesheet" href="../../assets/wheeled-reading.css"></head>
 <body><header><strong>P21｜笔记与节译</strong><a class="tool" href="original.pdf" target="_blank" rel="noopener">原文 PDF ↗</a><a class="tool" href="../../index.html?tag=双轮足#library">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
-<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a href="#s-0">摘要节译</a></li><li><a href="#s-1">研究问题</a></li><li><a href="#s-2">方法与约束</a></li><li><a href="#s-3">公式直觉 · 独立推导</a></li><li><a href="#s-4">作者报告 · 真机</a></li><li><a href="#s-5">复现分析与证据边界</a></li><li><a href="#s-6">来源与许可</a></li></ul></nav>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul>
+<li><a href="#s-0">摘要节译</a></li>
+<li><a href="#s-1">研究问题</a></li>
+<li><a href="#s-2">一个动作网络怎样同时容纳多种接触方式</a></li>
+<li><a href="#s-3">只给出指令仍可能学到相似的调制</a></li>
+<li><a href="#s-4">公式直觉 · 独立推导</a></li>
+<li><a href="#s-5">实验与结果 · 作者报告</a></li>
+<li><a href="#s-6">读表 IV 时先选任务，再选分母</a></li>
+<li><a href="#s-7">复现分析与 TITA 迁移设想</a></li>
+<li><a href="#s-8">来源与许可</a></li>
+</ul></nav>
 <main><h1>C³-LoRM：用低秩调制统一滚行、迈步和跳跃</h1><p lang="en">C3-LoRM: Unified Multi-Skill Locomotion Control for Wheel-Legged Robots via Contrastive Command-Conditioned Low-Rank Modulation</p><p>Xing He, Jiatao Ding, Liang Hu</p><p>arXiv 预印本 · 2026 · <a href="https://arxiv.org/abs/2612.11178v1" target="_blank" rel="noopener">arXiv 2612.11178v1 ↗</a></p>
-<p class="source-note">已查阅全文的方法与实验部分。下文为专题笔记，未作逐段全译。</p><section id="s-0"><h2>摘要节译</h2><p>我们提出一种参数高效的结构，把各技能特有的行为表示为共享运动网络上由指令决定的低秩残差。与混合专家策略不同，共享骨干与受指令调制的低秩子空间在同一个策略中联合学习。</p><p class="source-note">据上述原作者摘要节译，许可与改动见文末。</p></section><section id="s-1"><h2>研究问题</h2><p>同一策略学习滚行、步行和跳跃时，怎样避免一种技能的更新破坏另一种技能？</p><p>C³-LoRM 在共享网络上加入由技能指令调制的低秩残差，并用对比学习约束指令与调制参数之间的对应关系。</p></section><section id="s-2"><h2>方法与约束</h2><figure><img src="assets/figures/method.svg" alt="技能指令 低秩残差 共享策略"><figcaption>本站绘制 · 技能指令 → 低秩残差 → 共享策略</figcaption></figure><p>共享部分承担跨技能的平衡需求，低秩分支为不同指令保留有限的变化方向。作者同时训练两部分。对照组包括多层感知机、混合专家模型与移除对比项的版本。</p></section><section id="s-3"><h2>公式直觉 · 独立推导</h2><div class="math">Δy = B diag(s) A x</div><p>示意中 A 将输入 x 压缩到低维空间，向量 s 按指令调整每个方向的强度，B 再投回输出空间。低秩限制的是残差的自由度。</p></section><section id="s-4"><h2>作者报告 · 真机</h2><p>表 IV 的 TRON-1 真机在 7.2 m 路段按每 2.4 m 换一次技能，全程 16 s。完整方案连续上三级 12–15 cm 楼梯为 5/5，去对比项为 0/5。</p></section><section id="s-5"><h2>复现分析与证据边界</h2><p>每种方法只部署一个代表性训练种子。重复五次测试能说明该策略在该场景的表现，不能估计更换训练种子后的方差。16 s 是全程用时。</p></section><section id="s-6"><h2>来源与许可</h2><p><a href="https://arxiv.org/abs/2612.11178v1" target="_blank" rel="noopener">arXiv 2612.11178v1 ↗</a> · <a href="https://doi.org/10.48550/arXiv.2612.11178" target="_blank" rel="noopener">DOI 10.48550/arXiv.2612.11178 ↗</a></p><p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a>。原 PDF 未改动。本页摘要节译由本站译为中文并删节，保留原作者署名，节译沿用 CC BY 4.0。 方法图、公式说明与分析均为本站独立整理。</p></section></main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>低秩调制</summary><small lang="en">Low-rank modulation</small><p>用少数几个可调方向改变共享网络的响应，控制每项技能增加的参数量。</p></details><details open><summary>本体结构</summary>TRON-1 双轮六腿关节，仅研究对照</details><details open><summary>控制方法</summary>共享骨干、指令条件低秩残差与对比学习</details><details open><summary>证据范围</summary>Isaac Gym PPO，实机图7–9、表IV</details><details open><summary>阅读提示</summary>在相同训练预算下评测技能干扰</details></aside></div></body></html>
+<p class="source-note">已查阅全文的方法与实验部分。下文依据论文论证顺序整理，原文结果、公式解释与迁移建议分列。</p>
+<section id="s-0">
+<h2>摘要节译</h2>
+<p>我们提出一种参数高效的结构，把各技能特有的行为表示为共享运动网络上由指令决定的低秩残差。与混合专家策略不同，共享骨干与受指令调制的低秩子空间在同一个策略中联合学习。</p><p class="source-note">据上述原作者摘要节译，许可与改动见文末。</p>
+</section>
+<section id="s-1">
+<h2>研究问题</h2>
+<p>同一策略学习滚行、步行和跳跃时，怎样避免一种技能的更新破坏另一种技能？</p><p>C³-LoRM 在共享网络上加入由技能指令调制的低秩残差，并用对比学习约束指令与调制参数之间的对应关系。</p>
+</section>
+<section id="s-2">
+<h2>一个动作网络怎样同时容纳多种接触方式</h2>
+<figure><img src="assets/figures/method.svg" alt="技能指令 低秩残差 共享策略"><figcaption>本站绘制 · 技能指令 → 低秩残差 → 共享策略</figcaption></figure>
+<p>在轮行指令下，稳定而持续的轮地接触有利于跟踪速度。换成双足步行，需要主动打断一侧接触。跳跃又要求两侧在合适时间同时离地。即便目标前进速度相同，来自三种任务的更新也可能把共享策略推向不同方向。论文先把技能指令明确放进训练任务，再考虑应当让哪些网络参数随技能而变。</p>
+<p>图示中的共享骨干继续处理姿态、平衡和速度等共通因素。技能编码器把指令转换成特征，用这些特征调制低秩支路。输入先降维，在窄的中间层逐元素改变权重，再升维并加到共享输出上。共享部分和支路一起训练，因而不需要先得到一套单技能策略再冻结它。</p>
+</section>
+<section id="s-3">
+<h2>只给出指令仍可能学到相似的调制</h2>
+<p>若所有技能产生几乎一样的调制向量，低秩支路仍可能退化成普通共享层。图 4 采用 Barlow Twins 思路，让两套投影网络分别处理技能指令与实际调制参数，计算它们在一批数据上的交叉相关矩阵。对角项接近 1，要求对应特征一致。非对角项趋近零，抑制不同维度重复携带同一信号。</p>
+<p>这也解释了本文所说的对比学习为何不需要为每条指令手工寻找负样本。训练时还有读取额外仿真状态的价值网络。部署移除价值网络与对比损失分支，保留历史编码、技能编码以及实际生成动作的网络。估算板端负载时应按这条部署路径计时。</p>
+</section>
+<section id="s-4">
+<h2>公式直觉 · 独立推导</h2>
+<div class="math">Δy = B diag(s) A x</div><p>示意中 A 将输入 x 压缩到低维空间，向量 s 按指令调整每个方向的强度，B 再投回输出空间。低秩限制的是残差的自由度。</p>
+</section>
+<section id="s-5">
+<h2>实验与结果 · 作者报告</h2>
+<p>表 IV 的 TRON-1 真机在 7.2 m 路段按每 2.4 m 换一次技能，全程 16 s。完整方案连续上三级 12–15 cm 楼梯为 5/5，去对比项为 0/5。</p>
+</section>
+<section id="s-6">
+<h2>读表 IV 时先选任务，再选分母</h2>
+<p>平地任务依次执行滚行、迈步与跳跃，完整方法和去掉对比项的版本分别用时 16 s 与 18 s。混合地形任务则分轮行、步行两列。混合专家策略在轮行列为 5/5，步行列为 0/5，完整方法两列都是 5/5。连续楼梯另做五次。若把各列加总，容易遗漏某个基线在特定模式下完全失效的现象。</p>
+<p>表 VI 单独研究模型容量。五个随机种子的仿真比较中，秩为 8 的方案有约 166 万参数，四专家方案约有 253.7 万。参数量能说明存储规模，却不能直接代表每个控制周期的运算时间。技能编码、矩阵运算和专家路由的开销仍要在目标处理器上分别测量。</p>
+<p class="source-note">核对实验与图表（PDF 页序）<br><a target="_blank" rel="noopener" href="original.pdf#page=7">第 7 页 ↗</a> · <a target="_blank" rel="noopener" href="original.pdf#page=8">第 8 页 ↗</a> · <a target="_blank" rel="noopener" href="original.pdf#page=9">第 9 页 ↗</a></p>
+</section>
+<section id="s-7">
+<h2>复现分析与 TITA 迁移设想</h2>
+<p>每种方法只部署一个代表性训练种子。重复五次测试能说明该策略在该场景的表现，不能估计更换训练种子后的方差。16 s 是全程用时。</p><p>对 TITA 可先在相同仿真预算下固定观测与动作接口，依次测试纯共享网络、加入调制、再加入对比项。切换前后分别记录轮速、机身俯仰和关节限幅。多种子训练的分布应与单个策略的重复部署数据分开保存。</p><p class="source-note">以上迁移建议为本站分析，尚未在 TITA 上验证。</p>
+</section>
+<section id="s-8">
+<h2>来源与许可</h2>
+<p><a href="https://arxiv.org/abs/2612.11178v1" target="_blank" rel="noopener">arXiv 2612.11178v1 ↗</a> · <a href="https://doi.org/10.48550/arXiv.2612.11178" target="_blank" rel="noopener">DOI 10.48550/arXiv.2612.11178 ↗</a></p><p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a>。原 PDF 未改动。本页摘要节译由本站译为中文并删节，保留原作者署名，节译沿用 CC BY 4.0。 方法图、公式说明与分析均为本站独立整理。</p>
+</section>
+</main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>低秩调制</summary><small lang="en">Low-rank modulation</small><p>用少数几个可调方向改变共享网络的响应，控制每项技能增加的参数量。</p></details><details open><summary>本体结构</summary>TRON-1 双轮六腿关节，仅研究对照</details><details open><summary>控制方法</summary>共享骨干、指令条件低秩残差与对比学习</details><details open><summary>证据范围</summary>Isaac Gym PPO，实机图7–9、表IV</details><details open><summary>阅读提示</summary>在相同训练预算下评测技能干扰</details></aside></div></body></html>

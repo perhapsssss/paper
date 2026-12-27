@@ -1,6 +1,53 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>盲爬台阶：以位置目标训练腿式与轮足机器人｜研究笔记</title><link rel="stylesheet" href="../../assets/wheeled-reading.css"></head>
 <body><header><strong>P09｜研究笔记</strong><a class="tool" href="https://arxiv.org/pdf/2402.06143v1" target="_blank" rel="noopener">原文 PDF ↗</a><a class="tool" href="../../index.html?tag=双轮足#library">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
-<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a href="#s-0">研究问题</a></li><li><a href="#s-1">方法与约束</a></li><li><a href="#s-2">公式直觉 · 独立推导</a></li><li><a href="#s-3">作者报告 · 真机</a></li><li><a href="#s-4">复现分析与证据边界</a></li><li><a href="#s-5">来源与许可</a></li></ul></nav>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul>
+<li><a href="#s-0">研究问题</a></li>
+<li><a href="#s-1">给终点奖励留出动作探索空间</a></li>
+<li><a href="#s-2">盲爬仍可能需要一个地形提示</a></li>
+<li><a href="#s-3">公式直觉 · 独立推导</a></li>
+<li><a href="#s-4">实验与结果 · 作者报告</a></li>
+<li><a href="#s-5">表 III 中的三种布尔量设置</a></li>
+<li><a href="#s-6">复现分析与 TITA 迁移设想</a></li>
+<li><a href="#s-7">来源与许可</a></li>
+</ul></nav>
 <main><h1>盲爬台阶：以位置目标训练腿式与轮足机器人</h1><p lang="en">Reinforcement Learning for Blind Stair Climbing With Legged and Wheeled-Legged Robots</p><p>Simon Chamorro, Victor Klemm, Miguel de la Iglesia Valls, Christopher Pal, Roland Siegwart</p><p>ICRA · 2024 · <a href="https://arxiv.org/abs/2402.06143v1" target="_blank" rel="noopener">arXiv 2402.06143v1 ↗</a></p>
-<p class="source-note">已查阅全文的方法与实验部分。下文为专题笔记，未作逐段全译。</p><section id="s-0"><h2>研究问题</h2><p>持续奖励前进速度，会不会使机器人不愿为越障短暂停顿或后退？</p><p>作者以到达目标位置为任务，用近端策略优化（PPO）训练非对称 actor–critic。训练时价值网络可读取额外地形信息。</p></section><section id="s-1"><h2>方法与约束</h2><figure><img src="assets/figures/method.svg" alt="目标位置 非对称训练 本体反馈"><figcaption>本站绘制 · 目标位置 → 非对称训练 → 本体反馈</figcaption></figure><p>策略负责选动作，价值网络估计长期收益。训练可以利用仿真地形改善收益估计，而部署时策略从可用观测中学习受阻后的动作。训练中还随机采用上一时刻的数据以模拟 20 ms 延迟。</p></section><section id="s-2"><h2>公式直觉 · 独立推导</h2><div class="math">dₜ = ‖pₜ − p*‖₂</div><p>以 pₜ 表示当前位置，p* 表示目标。短时间内距离 dₜ 增大，仍可能换来最终到达。这是位置任务与逐帧速度跟踪在探索阶段的重要区别。</p></section><section id="s-3"><h2>作者报告 · 真机</h2><p>表 III 汇总多平台仿真。图 6 给出 Ascento 真机越过 15 cm 单级台阶的序列，图片以 4 Hz 取样，该频率描述的是画面。</p></section><section id="s-4"><h2>复现分析与证据边界</h2><p>比较不同轮径时同时报告台阶高度与轮半径之比。把接近、受阻后再起步和完全越过分开计时，避免把一张成功序列当成重复试验统计。</p></section><section id="s-5"><h2>来源与许可</h2><p><a href="https://arxiv.org/abs/2402.06143v1" target="_blank" rel="noopener">arXiv 2402.06143v1 ↗</a> · <a href="https://doi.org/10.1109/ICRA57147.2024.10610069" target="_blank" rel="noopener">DOI 10.1109/ICRA57147.2024.10610069 ↗</a></p><p><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/" target="_blank" rel="noopener">arXiv 非独占分发许可 ↗</a>。未确认此版本允许本站公开再分发及翻译。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p></section></main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>非对称训练</summary><small lang="en">Asymmetric actor–critic</small><p>价值网络在训练时可用策略部署后得不到的仿真信息。</p></details><details open><summary>本体结构</summary>Ascento 双轮足，另有多构型仿真</details><details open><summary>控制方法</summary>位置任务、非对称 actor–critic 与 PPO</details><details open><summary>证据范围</summary>Isaac Gym 训练，真机图6</details><details open><summary>阅读提示</summary>把目标位置与速度奖励作对照</details></aside></div></body></html>
+<p class="source-note">已查阅全文的方法与实验部分。下文依据论文论证顺序整理，原文结果、公式解释与迁移建议分列。</p>
+<section id="s-0">
+<h2>研究问题</h2>
+<p>持续奖励前进速度，会不会使机器人不愿为越障短暂停顿或后退？</p><p>作者以到达目标位置为任务，用近端策略优化（PPO）训练非对称 actor–critic。训练时价值网络可读取额外地形信息。</p>
+</section>
+<section id="s-1">
+<h2>给终点奖励留出动作探索空间</h2>
+<figure><img src="assets/figures/method.svg" alt="目标位置 非对称训练 本体反馈"><figcaption>本站绘制 · 目标位置 → 非对称训练 → 本体反馈</figcaption></figure>
+<p>作者注意到，轮子遇到台阶立面之后常会短暂失速。如果每个时刻都按指定速度支付奖励，后退蓄势或者停下来换重都会立即失分。表 II 把主要的位置奖励留到回合最后 2 s。前期提供向目标靠近的临时奖励，随着表现改善再撤去，同时对远离目标时的停滞施加惩罚，并鼓励机体朝向目标。</p>
+<p>这种安排允许路径弯曲和速度起伏，但它也引入一个需要留心的评价差异。两次试验可能都在截止前到达目标，其中一次却经历很长的试探。若实际任务对通行时间有要求，应同时查看到达时刻、停滞时长和运动平顺性，而不能只看训练收益。</p>
+</section>
+<section id="s-2">
+<h2>盲爬仍可能需要一个地形提示</h2>
+<p>表 I 中要分清两条信息通道。价值网络可以在训练中看到较丰富的环境状态，为策略更新提供更好的收益估计。另一个通道是策略端的地形布尔量，提示当前是否处于台阶任务。它没有直接告诉机器人台阶的高度、边缘位置或接触时间，却可以帮助同一策略在普通地面和楼梯之间选择不同反应。</p>
+<p>因此，论文所说的盲爬要结合部署输入理解。给定任务提示仍然允许机器人凭本体反馈决定何时抬腿，但不能由此声称它能自主辨识全部地形。训练还要处理从仿真直接读取状态到实机依赖估计的差异，尤其是轮子受阻时，轮速和真实机身速度可能明显偏离。</p>
+</section>
+<section id="s-3">
+<h2>公式直觉 · 独立推导</h2>
+<div class="math">dₜ = ‖pₜ − p*‖₂</div><p>以 pₜ 表示当前位置，p* 表示目标。短时间内距离 dₜ 增大，仍可能换来最终到达。这是位置任务与逐帧速度跟踪在探索阶段的重要区别。</p>
+</section>
+<section id="s-4">
+<h2>实验与结果 · 作者报告</h2>
+<p>表 III 汇总多平台仿真。图 6 给出 Ascento 真机越过 15 cm 单级台阶的序列，图片以 4 Hz 取样，该频率描述的是画面。</p>
+</section>
+<section id="s-5">
+<h2>表 III 中的三种布尔量设置</h2>
+<p>只看 Ascento 的 22 cm 仿真列，提供开启提示时成功率为 69.4%，将同一提示关闭时为 9.6%，训练时就不设置这一输入的策略为 47.9%。关闭一个已经学会利用的输入与训练一个没有该输入的策略，检验的是不同问题。论文说明每种实验每台机器人进行 2000 次试验，不能把这一总数直接填成每个高度的分母。</p>
+<p>表 III 的另一列给出了普通地形上的结果。Ascento 开启提示这一行记录 97.7%，无布尔量训练的策略为 62.5%。从同一行横向看过去，研究目标也包括在多种地形之间切换时保留原有的行驶能力。这些百分比都来自仿真，实机图像并不提供相同的样本统计。</p>
+<p class="source-note">核对实验与图表（PDF 页序）<br><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2402.06143v1#page=4">第 4 页 ↗</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2402.06143v1#page=5">第 5 页 ↗</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2402.06143v1#page=6">第 6 页 ↗</a></p>
+</section>
+<section id="s-6">
+<h2>复现分析与 TITA 迁移设想</h2>
+<p>比较不同轮径时同时报告台阶高度与轮半径之比。把接近、受阻后再起步和完全越过分开计时，避免把一张成功序列当成重复试验统计。</p><p>对 TITA 可先用人工标注的台阶区间提供提示，再做提前、延后和漏报三种扰动。若性能只在提示时刻非常准确时才成立，下一步应先解决任务识别。若无提示也能越障，再考察速度回报是否值得恢复。</p><p class="source-note">以上迁移建议为本站分析，尚未在 TITA 上验证。</p>
+</section>
+<section id="s-7">
+<h2>来源与许可</h2>
+<p><a href="https://arxiv.org/abs/2402.06143v1" target="_blank" rel="noopener">arXiv 2402.06143v1 ↗</a> · <a href="https://doi.org/10.1109/ICRA57147.2024.10610069" target="_blank" rel="noopener">DOI 10.1109/ICRA57147.2024.10610069 ↗</a></p><p><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/" target="_blank" rel="noopener">arXiv 非独占分发许可 ↗</a>。未确认此版本允许本站公开再分发及翻译。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p>
+</section>
+</main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>非对称训练</summary><small lang="en">Asymmetric actor–critic</small><p>价值网络在训练时可用策略部署后得不到的仿真信息。</p></details><details open><summary>本体结构</summary>Ascento 双轮足，另有多构型仿真</details><details open><summary>控制方法</summary>位置任务、非对称 actor–critic 与 PPO</details><details open><summary>证据范围</summary>Isaac Gym 训练，真机图6</details><details open><summary>阅读提示</summary>把目标位置与速度奖励作对照</details></aside></div></body></html>

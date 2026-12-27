@@ -1,6 +1,53 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仿生双轮足：变高过程中的质心速度与姿态控制｜研究笔记</title><link rel="stylesheet" href="../../assets/wheeled-reading.css"></head>
 <body><header><strong>P10｜研究笔记</strong><a class="tool" href="https://arxiv.org/pdf/2308.13205v3" target="_blank" rel="noopener">原文 PDF ↗</a><a class="tool" href="../../index.html?tag=双轮足#library">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
-<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a href="#s-0">研究问题</a></li><li><a href="#s-1">方法与约束</a></li><li><a href="#s-2">公式直觉 · 独立推导</a></li><li><a href="#s-3">作者报告 · 真机</a></li><li><a href="#s-4">复现分析与证据边界</a></li><li><a href="#s-5">来源与许可</a></li></ul></nav>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul>
+<li><a href="#s-0">研究问题</a></li>
+<li><a href="#s-1">从深蹲几何到变高模型</a></li>
+<li><a href="#s-2">稳定性条件怎样进入全身任务</a></li>
+<li><a href="#s-3">公式直觉 · 独立推导</a></li>
+<li><a href="#s-4">实验与结果 · 作者报告</a></li>
+<li><a href="#s-5">把图 6 的恢复和图 7 的深蹲分开</a></li>
+<li><a href="#s-6">复现分析与 TITA 迁移设想</a></li>
+<li><a href="#s-7">来源与许可</a></li>
+</ul></nav>
 <main><h1>仿生双轮足：变高过程中的质心速度与姿态控制</h1><p lang="en">Design and Control of a Bio-Inspired Wheeled Bipedal Robot</p><p>Haizhou Zhao, Lei Yu, Siying Qin, Gumin Jin, Yuqing Chen</p><p>IEEE T-Mech · 2025 · <a href="https://arxiv.org/abs/2308.13205v3" target="_blank" rel="noopener">arXiv 2308.13205v3 ↗</a></p>
-<p class="source-note">已查阅全文的方法与实验部分。下文为专题笔记，未作逐段全译。</p><section id="s-0"><h2>研究问题</h2><p>深蹲时轮子仍在滚，固定摆长模型会怎样误判平衡所需的水平加速度？</p><p>作者以变高轮式线性倒立摆（HV-wLIP）描述质心运动，用控制李雅普诺夫函数（CLF）表达误差收敛要求，再与全身动力学联合求解。</p></section><section id="s-1"><h2>方法与约束</h2><figure><img src="assets/figures/method.svg" alt="变高质心 稳定性条件 全身任务"><figcaption>本站绘制 · 变高质心 → 稳定性条件 → 全身任务</figcaption></figure><p>质心高度与竖向加速度都会影响轮地支撑力。深蹲改变几何位置，起身加速又改变载荷，因此姿态任务和水平速度任务要共享同一组动力学可行条件。论文另以轮式倒立摆 WBC 作对照。</p></section><section id="s-2"><h2>公式直觉 · 独立推导</h2><div class="math">ẍ ≈ (g + z̈)(x − p) / z</div><p>简化为无质心角动量变化的点质量，x、z 为质心坐标，p 为支撑点横坐标，g 为重力加速度。即便水平偏移相同，降低 z 也会改变反馈尺度。</p></section><section id="s-3"><h2>作者报告 · 真机</h2><p>原型测试包括深蹲时控速。图 9 分开记录横向摇动和踢击，图 10 展示未知对称斜坡上的质心速度、偏航与基座高度。</p></section><section id="s-4"><h2>复现分析与证据边界</h2><p>区分基座高度和相对地面的质心高度。还要核对轮胎是否打滑、法向力是否保持为正，才能讨论简化模型下的稳定性结论能否沿用。</p></section><section id="s-5"><h2>来源与许可</h2><p><a href="https://arxiv.org/abs/2308.13205v3" target="_blank" rel="noopener">arXiv 2308.13205v3 ↗</a> · <a href="https://doi.org/10.1109/TMECH.2024.3449397" target="_blank" rel="noopener">DOI 10.1109/TMECH.2024.3449397 ↗</a></p><p><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0 ↗</a>。该版本禁止公开分发改编作品。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p></section></main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>控制李雅普诺夫函数</summary><small lang="en">Control Lyapunov function</small><p>用标量刻画误差，并寻找能让该量沿系统运动下降的控制输入。</p></details><details open><summary>本体结构</summary>仿深蹲髋膝布局双轮足</details><details open><summary>控制方法</summary>变高轮式线性倒立摆、CLF 与全身动力学</details><details open><summary>证据范围</summary>原型，图9–10</details><details open><summary>阅读提示</summary>检查变高时质心和躯干状态的区别</details></aside></div></body></html>
+<p class="source-note">已查阅全文的方法与实验部分。下文依据论文论证顺序整理，原文结果、公式解释与迁移建议分列。</p>
+<section id="s-0">
+<h2>研究问题</h2>
+<p>深蹲时轮子仍在滚，固定摆长模型会怎样误判平衡所需的水平加速度？</p><p>作者以变高轮式线性倒立摆（HV-wLIP）描述质心运动，用控制李雅普诺夫函数（CLF）表达误差收敛要求，再与全身动力学联合求解。</p>
+</section>
+<section id="s-1">
+<h2>从深蹲几何到变高模型</h2>
+<figure><img src="assets/figures/method.svg" alt="变高质心 稳定性条件 全身任务"><figcaption>本站绘制 · 变高质心 → 稳定性条件 → 全身任务</figcaption></figure>
+<p>作者先研究人做深蹲时髋、膝怎样配合，再讨论机器人连杆长度、质量和关节负载的分配。对轮足机构，降低机体并不意味着质心只会竖直下降。若躯干姿态保持不动，大腿与小腿折叠就可能把质心推向轮轴一侧，平衡器随后需要用车轮运动去补偿这一水平位移。</p>
+<p>普通轮式倒立摆把上部作为刚体。HV-wLIP 则将质心高度变化纳入水平运动方程，同时需要约束绕质心的角动量。第 IV 节特别讨论模型一致性。腿与基座都贡献矢状面角动量，当可用关节有限时，严格要求质心角动量和机身俯仰分别跟踪两个任意参考，往往会争用同一个运动方向。</p>
+</section>
+<section id="s-2">
+<h2>稳定性条件怎样进入全身任务</h2>
+<p>论文从无限时域调节问题构造平衡反馈，并利用 CLF 研究误差能否衰减。可将其理解为先给偏离目标的状态赋予一个非负代价 V，再检查候选控制下 V 的变化率。这个检验针对所选模型及其假设。当关节受限或接触条件改变时，实际可执行的加速度可能已经离开理想反馈要求的集合。</p>
+<p>加权全身控制把简化模型给出的平衡目标映射到关节空间，同时安排高度与躯干任务。理解权重时，可以设想深蹲过程中优先保住哪一个量。若严格锁住躯干角，髋膝负担可能很不均衡。若只追求力矩分配均匀，又要检查相应的姿态是否损害控速。这解释了论文为何单独评估关节负荷。</p>
+</section>
+<section id="s-3">
+<h2>公式直觉 · 独立推导</h2>
+<div class="math">ẍ ≈ (g + z̈)(x − p) / z</div><p>简化为无质心角动量变化的点质量，x、z 为质心坐标，p 为支撑点横坐标，g 为重力加速度。即便水平偏移相同，降低 z 也会改变反馈尺度。</p>
+</section>
+<section id="s-4">
+<h2>实验与结果 · 作者报告</h2>
+<p>原型测试包括深蹲时控速。图 9 分开记录横向摇动和踢击，图 10 展示未知对称斜坡上的质心速度、偏航与基座高度。</p>
+</section>
+<section id="s-5">
+<h2>把图 6 的恢复和图 7 的深蹲分开</h2>
+<p>图 6 的冲击后调节仿真中，HV-wLIP 与 WIP 的停车距离分别为 0.38 m 与 0.60 m。图 6(e,f) 的硬件试验通过踢击引入初速度，作者报告趋势相同，前两个距离仅属于仿真。作为对照的 WIP 方案还增加保持关节构型的任务。图 7 检查髋膝力矩比，以接近 1 作为均衡参照，另画出固定姿态以及忽略小腿惯量的结果。后者使读者能判断惯性参数误差如何传到关节分配。</p>
+<p>若要重画深蹲的力矩比曲线，应先检查双方力矩是否都接近零。分母很小时，极小的电流估计误差就能让比值突然变大。把髋、膝力矩的原始时间序列和比值并排保留，更容易区分负载确实转移与除法放大的噪声。</p>
+<p class="source-note">核对实验与图表（PDF 页序）<br><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2308.13205v3#page=8">第 8 页 ↗</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2308.13205v3#page=9">第 9 页 ↗</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2308.13205v3#page=10">第 10 页 ↗</a></p>
+</section>
+<section id="s-6">
+<h2>复现分析与 TITA 迁移设想</h2>
+<p>区分基座高度和相对地面的质心高度。还要核对轮胎是否打滑、法向力是否保持为正，才能讨论简化模型下的稳定性结论能否沿用。</p><p>在 TITA 上可先用缓慢深蹲核对质心估计，再逐渐加快相同幅度的动作。若慢速准确而快速偏差增大，应同时检查竖直加速度、关节惯量与力矩限幅，不宜立即归咎于速度反馈增益。</p><p class="source-note">以上迁移建议为本站分析，尚未在 TITA 上验证。</p>
+</section>
+<section id="s-7">
+<h2>来源与许可</h2>
+<p><a href="https://arxiv.org/abs/2308.13205v3" target="_blank" rel="noopener">arXiv 2308.13205v3 ↗</a> · <a href="https://doi.org/10.1109/TMECH.2024.3449397" target="_blank" rel="noopener">DOI 10.1109/TMECH.2024.3449397 ↗</a></p><p><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0 ↗</a>。该版本禁止公开分发改编作品。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p>
+</section>
+</main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>控制李雅普诺夫函数</summary><small lang="en">Control Lyapunov function</small><p>用标量刻画误差，并寻找能让该量沿系统运动下降的控制输入。</p></details><details open><summary>本体结构</summary>仿深蹲髋膝布局双轮足</details><details open><summary>控制方法</summary>变高轮式线性倒立摆、CLF 与全身动力学</details><details open><summary>证据范围</summary>原型，图9–10</details><details open><summary>阅读提示</summary>检查变高时质心和躯干状态的区别</details></aside></div></body></html>

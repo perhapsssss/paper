@@ -1,6 +1,58 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FTSR：无臂双轮足如何从倒地恢复到行驶｜笔记与节译</title><link rel="stylesheet" href="../../assets/wheeled-reading.css"></head>
 <body><header><strong>P16｜笔记与节译</strong><a class="tool" href="original.pdf" target="_blank" rel="noopener">原文 PDF ↗</a><a class="tool" href="../../index.html?tag=双轮足#library">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
-<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a href="#s-0">摘要节译</a></li><li><a href="#s-1">研究问题</a></li><li><a href="#s-2">方法与约束</a></li><li><a href="#s-3">公式直觉 · 独立推导</a></li><li><a href="#s-4">作者报告 · 真机</a></li><li><a href="#s-5">复现分析与证据边界</a></li><li><a href="#s-6">来源与许可</a></li></ul></nav>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul>
+<li><a href="#s-0">摘要节译</a></li>
+<li><a href="#s-1">研究问题</a></li>
+<li><a href="#s-2">把辅助力的使用纳入训练目标</a></li>
+<li><a href="#s-3">教师看得见什么，学生怎样补足</a></li>
+<li><a href="#s-4">公式直觉 · 独立推导</a></li>
+<li><a href="#s-5">实验与结果 · 作者报告</a></li>
+<li><a href="#s-6">成功起身之外还要看动作质量</a></li>
+<li><a href="#s-7">复现分析与 TITA 迁移设想</a></li>
+<li><a href="#s-8">来源与许可</a></li>
+</ul></nav>
 <main><h1>FTSR：无臂双轮足如何从倒地恢复到行驶</h1><p lang="en">Robust Fall Recovery for Armless Bipedal-Wheeled Robots Via Force-Guided Learning</p><p>Haidong Hou, Zhangguo Yu, Tao Han, Hengbo Qi, Khaleel Ghazal, Yu Zhang, Yidong Du, Xuechao Chen, Fei Meng</p><p>RA-L · 2026 · <a href="https://arxiv.org/abs/2606.14270v1" target="_blank" rel="noopener">arXiv 2606.14270v1 ↗</a></p>
-<p class="source-note">已查阅全文的方法与实验部分。下文为专题笔记，未作逐段全译。</p><section id="s-0"><h2>摘要节译</h2><p>在仿真训练中，我们构造一种随机器人实时高度变化的外部辅助力，把它明确表述为可以优化的约束。通过约束强化学习，引导策略在抬高机身的同时逐渐减少对辅助力的依赖，从而在没有手臂支撑时形成自身的恢复策略。</p><p class="source-note">据上述原作者摘要节译，许可与改动见文末。</p></section><section id="s-1"><h2>研究问题</h2><p>双臂缺席、车轮又容易滚开，训练初期怎样获得足够多的成功起身样本？</p><p>FTSR 用与实时高度相关的辅助力帮助仿真探索，将对辅助的依赖写成约束，再用分阶段奖励衔接抬高、稳姿与行驶。</p></section><section id="s-2"><h2>方法与约束</h2><figure><img src="assets/figures/method.svg" alt="辅助起身 约束学习 自主恢复"><figcaption>本站绘制 · 辅助起身 → 约束学习 → 自主恢复</figcaption></figure><p>教师可利用训练中的力和恢复状态，学生学习在实机可用观测下行动。辅助力的使用受学习目标约束，其意义在于让策略逐步找到靠自身关节做功的起身方式。</p></section><section id="s-3"><h2>公式直觉 · 独立推导</h2><div class="math">ΔU = mg(h₂ − h₁)</div><p>若质心从 h₁ 上升到 h₂，至少要补充重力势能 ΔU。辅助力做功越多，仅凭最终身高就越难判断关节是否学会独立起身。</p></section><section id="s-4"><h2>作者报告 · 真机</h2><p>图 6–7 展示户外恢复与继续运动。表 V 按草地、坡面、楼梯分组，每组 5/5，共 15/15。</p></section><section id="s-5"><h2>复现分析与证据边界</h2><p>表 V 的样本量有限。移植前应对照机身可接触面、关节限位和轮胎摩擦，并把站稳后的持续行驶作为单独指标。</p></section><section id="s-6"><h2>来源与许可</h2><p><a href="https://arxiv.org/abs/2606.14270v1" target="_blank" rel="noopener">arXiv 2606.14270v1 ↗</a> · <a href="https://doi.org/10.1109/LRA.2026.3701481" target="_blank" rel="noopener">DOI 10.1109/LRA.2026.3701481 ↗</a></p><p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a>。原 PDF 未改动。本页摘要节译由本站译为中文并删节，保留原作者署名，节译沿用 CC BY 4.0。 方法图、公式说明与分析均为本站独立整理。</p></section></main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>特权信息</summary><small lang="en">Privileged information</small><p>仅训练阶段可用的额外状态，例如仿真器施加的辅助力。</p></details><details open><summary>本体结构</summary>JiaRan 无臂双轮足</details><details open><summary>控制方法</summary>训练辅助力、约束、教师学生与分阶段奖励</details><details open><summary>证据范围</summary>仿真训练，真机图6–7及表V</details><details open><summary>阅读提示</summary>按初姿和地面分层报告失败</details></aside></div></body></html>
+<p class="source-note">已查阅全文的方法与实验部分。下文依据论文论证顺序整理，原文结果、公式解释与迁移建议分列。</p>
+<section id="s-0">
+<h2>摘要节译</h2>
+<p>在仿真训练中，我们构造一种随机器人实时高度变化的外部辅助力，把它明确表述为可以优化的约束。通过约束强化学习，引导策略在抬高机身的同时逐渐减少对辅助力的依赖，从而在没有手臂支撑时形成自身的恢复策略。</p><p class="source-note">据上述原作者摘要节译，许可与改动见文末。</p>
+</section>
+<section id="s-1">
+<h2>研究问题</h2>
+<p>双臂缺席、车轮又容易滚开，训练初期怎样获得足够多的成功起身样本？</p><p>FTSR 用与实时高度相关的辅助力帮助仿真探索，将对辅助的依赖写成约束，再用分阶段奖励衔接抬高、稳姿与行驶。</p>
+</section>
+<section id="s-2">
+<h2>把辅助力的使用纳入训练目标</h2>
+<figure><img src="assets/figures/method.svg" alt="辅助起身 约束学习 自主恢复"><figcaption>本站绘制 · 辅助起身 → 约束学习 → 自主恢复</figcaption></figure>
+<p>无臂平台倒地后，躯干可能紧贴地面，轮子又会在蹬伸时滚开。若奖励只在站稳后才出现，大量探索都会结束在很低的位置。仿真人为向上施力能让机器人看见较高的状态，但也会产生另一种捷径，即保持被动姿态等外力把机身托起来。论文从这两个相反的失败模式开始设计训练。</p>
+<p>式（4）为外力 F 和辅助力矩 T 引入与目标高度、当前高度及时间有关的系数。作者进一步在约束策略优化中限制辅助的使用。由此，策略既要获得起身收益，又要逐步降低对外力的依赖。观察图 3 时应把辅助力与高度回报放在一起看。只有外力减小而高度仍能维持，才说明策略开始接管动作。</p>
+</section>
+<section id="s-3">
+<h2>教师看得见什么，学生怎样补足</h2>
+<p>图 2 中教师编码器能够利用仿真接触力、高度等额外状态，学生编码器读取近期本体观测。两者产生的隐变量送入共享策略，训练时用隐变量之间的均方误差指导学生。学生需要从动作后的机身响应推断支撑情况，例如轮子是在空转还是已经对地面产生有效推力。</p>
+<p>分阶段奖励先鼓励上身立起，再逐步提高高度与稳姿要求，最终衔接站立后的运动。阶段转换参考并行环境中达到高度阈值的个体比例。图 2 标注的触发条件为三分之二。这个比例决定训练进度，和部署时单台机器人是否起身成功属于不同层次的判定。</p>
+</section>
+<section id="s-4">
+<h2>公式直觉 · 独立推导</h2>
+<div class="math">ΔU = mg(h₂ − h₁)</div><p>若质心从 h₁ 上升到 h₂，至少要补充重力势能 ΔU。辅助力做功越多，仅凭最终身高就越难判断关节是否学会独立起身。</p>
+</section>
+<section id="s-5">
+<h2>实验与结果 · 作者报告</h2>
+<p>图 6–8 展示真机恢复与继续运动。表 V 按草地、坡面、楼梯分组，每组 5/5，共 15/15。</p>
+</section>
+<section id="s-6">
+<h2>成功起身之外还要看动作质量</h2>
+<p>表 IV 的地面仿真消融中，去掉分阶段奖励后成功指标为零，而去掉显式力引导的变体仍可起身，但平滑性代价均值从完整方案的 5.80 升到 12.4。由此可见，分析辅助方式时还要比较动作是否剧烈。表 V 另列真机户外试验，不能将仿真消融的均值和实机次数拼成同一个统计量。</p>
+<p>真机部分还有一处分类差异需要保留。图 7 附近的叙述举了草地、斜坡和碎石路等户外场景，表 V 第三列的列名却是楼梯。这里按表头记录次数，不能给碎石路另配一个五次全成功的数字。图 8 记录的是受踢倒地后重新站起并继续按指令运动的过程。</p>
+<p class="source-note">核对实验与图表（PDF 页序）<br><a target="_blank" rel="noopener" href="original.pdf#page=6">第 6 页 ↗</a> · <a target="_blank" rel="noopener" href="original.pdf#page=7">第 7 页 ↗</a> · <a target="_blank" rel="noopener" href="original.pdf#page=8">第 8 页 ↗</a></p>
+</section>
+<section id="s-7">
+<h2>复现分析与 TITA 迁移设想</h2>
+<p>表 V 的样本量有限。移植前应对照机身可接触面、关节限位和轮胎摩擦，并把站稳后的持续行驶作为单独指标。</p><p>迁移到 TITA 应先在模型中检查躯干哪些位置允许承重，分别从俯卧、侧倒和不同关节折叠角启动。除是否站起，还应保存关节峰值力矩、起身后是否二次跌倒以及继续执行速度指令的时间。</p><p class="source-note">以上迁移建议为本站分析，尚未在 TITA 上验证。</p>
+</section>
+<section id="s-8">
+<h2>来源与许可</h2>
+<p><a href="https://arxiv.org/abs/2606.14270v1" target="_blank" rel="noopener">arXiv 2606.14270v1 ↗</a> · <a href="https://doi.org/10.1109/LRA.2026.3701481" target="_blank" rel="noopener">DOI 10.1109/LRA.2026.3701481 ↗</a></p><p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0 ↗</a>。原 PDF 未改动。本页摘要节译由本站译为中文并删节，保留原作者署名，节译沿用 CC BY 4.0。 方法图、公式说明与分析均为本站独立整理。</p>
+</section>
+</main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>特权信息</summary><small lang="en">Privileged information</small><p>仅训练阶段可用的额外状态，例如仿真器施加的辅助力。</p></details><details open><summary>本体结构</summary>JiaRan 无臂双轮足</details><details open><summary>控制方法</summary>训练辅助力、约束、教师学生与分阶段奖励</details><details open><summary>证据范围</summary>仿真训练，真机图6–7及表V</details><details open><summary>阅读提示</summary>按初姿和地面分层报告失败</details></aside></div></body></html>

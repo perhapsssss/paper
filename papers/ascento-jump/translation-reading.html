@@ -1,6 +1,53 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ascento：双轮跳跃机器人的平衡与起身｜研究笔记</title><link rel="stylesheet" href="../../assets/wheeled-reading.css"></head>
 <body><header><strong>P01｜研究笔记</strong><a class="tool" href="https://arxiv.org/pdf/2005.11435v1" target="_blank" rel="noopener">原文 PDF ↗</a><a class="tool" href="../../index.html?tag=双轮足#library">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
-<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul><li><a href="#s-0">研究问题</a></li><li><a href="#s-1">方法与约束</a></li><li><a href="#s-2">公式直觉 · 独立推导</a></li><li><a href="#s-3">作者报告 · 真机</a></li><li><a href="#s-4">复现分析与证据边界</a></li><li><a href="#s-5">来源与许可</a></li></ul></nav>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul>
+<li><a href="#s-0">研究问题</a></li>
+<li><a href="#s-1">把会变形的腿暂时固定</a></li>
+<li><a href="#s-2">从高度估计到跳跃时序</a></li>
+<li><a href="#s-3">公式直觉 · 独立推导</a></li>
+<li><a href="#s-4">实验与结果 · 作者报告</a></li>
+<li><a href="#s-5">怎样分辨越障与自起身</a></li>
+<li><a href="#s-6">复现分析与 TITA 迁移设想</a></li>
+<li><a href="#s-7">来源与许可</a></li>
+</ul></nav>
 <main><h1>Ascento：双轮跳跃机器人的平衡与起身</h1><p lang="en">Ascento: A Two-Wheeled Jumping Robot</p><p>Victor Klemm, Alessandro Morra, Ciro Salzmann, Florian Tschopp, Karen Bodie, Lionel Gulich, Nicola Küng, Dominik Mannhart, Corentin Pfister, Marcus Vierneisel, Florian Weber, Robin Deuber, Roland Siegwart</p><p>ICRA · 2019 · <a href="https://arxiv.org/abs/2005.11435v1" target="_blank" rel="noopener">arXiv 2005.11435v1 ↗</a></p>
-<p class="source-note">已查阅全文的方法与实验部分。下文为专题笔记，未作逐段全译。</p><section id="s-0"><h2>研究问题</h2><p>为什么双轮平台明明能平衡，却不能在看见台阶的一刻就伸腿起跳？</p><p>Ascento 先缩腿并恢复滚行平衡，再按与台阶的距离启动伸腿。腿长改变摆体惯量，控制器在多个工作点之间插值反馈增益。</p></section><section id="s-1"><h2>方法与约束</h2><figure><img src="assets/figures/method.svg" alt="缩腿助跑 蹬伸腾空 着陆缓冲"><figcaption>本站绘制 · 缩腿助跑 → 蹬伸腾空 → 着陆缓冲</figcaption></figure><p>图 5 的五个阶段分别解决蓄势、选时、蹬地、腾空和缓冲。空中髋关节用 PID 调姿，触地时用虚拟弹簧与阻尼吸收冲击。失去轮地作用力后，轮速反馈无法直接改变质心的水平动量。</p></section><section id="s-2"><h2>公式直觉 · 独立推导</h2><div class="math">Δx ≈ v Δt</div><p>若触发附近前进速度 v 近似不变，时序误差 Δt 会转化为起跳位置偏差 Δx。即使跳高一致，轮缘也可能撞到台阶立面。</p></section><section id="s-3"><h2>作者报告 · 真机</h2><p>图 10 的真机登上 10 cm 台阶，作者指出台阶前后各需要至少 90 cm 的加速与着陆空间。图 11 另示倒地起身。</p></section><section id="s-4"><h2>复现分析与证据边界</h2><p>评测时把进入速度、触发距离和落地后恢复距离列在一起。连续楼梯没有同样的缓冲区，单级演示不足以推断连续通过率。</p></section><section id="s-5"><h2>来源与许可</h2><p><a href="https://arxiv.org/abs/2005.11435v1" target="_blank" rel="noopener">arXiv 2005.11435v1 ↗</a> · <a href="https://doi.org/10.1109/ICRA.2019.8793792" target="_blank" rel="noopener">DOI 10.1109/ICRA.2019.8793792 ↗</a></p><p><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/" target="_blank" rel="noopener">arXiv 非独占分发许可 ↗</a>。未确认此版本允许本站公开再分发及翻译。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p></section></main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>增益调度</summary><small lang="en">Gain scheduling</small><p>按腿长选取或插值反馈增益，避免让同一组参数覆盖所有姿态。</p></details><details open><summary>本体结构</summary>Ascento 闭链双轮足</details><details open><summary>控制方法</summary>分阶段跳跃与 LQR 平衡</details><details open><summary>证据范围</summary>原型，图10–11</details><details open><summary>阅读提示</summary>先画出每阶段的可控量</details></aside></div></body></html>
+<p class="source-note">已查阅全文的方法与实验部分。下文依据论文论证顺序整理，原文结果、公式解释与迁移建议分列。</p>
+<section id="s-0">
+<h2>研究问题</h2>
+<p>为什么双轮平台明明能平衡，却不能在看见台阶的一刻就伸腿起跳？</p><p>Ascento 先缩腿并恢复滚行平衡，再按与台阶的距离启动伸腿。腿长改变摆体惯量，控制器在多个工作点之间插值反馈增益。</p>
+</section>
+<section id="s-1">
+<h2>把会变形的腿暂时固定</h2>
+<figure><img src="assets/figures/method.svg" alt="缩腿助跑 蹬伸腾空 着陆缓冲"><figcaption>本站绘制 · 缩腿助跑 → 蹬伸腾空 → 着陆缓冲</figcaption></figure>
+<p>作者先从机械结构解释为什么轮子和腿要分工。轮电机承担连续滚行，髋电机通过连杆改变轮轴与机体的相对位置。两侧同步伸缩可以调高机身，也能在短时间内向地面施力。问题在于，伸腿同时改变质心高度和惯量，所以把所有动作都交给按单一站高整定的平衡器会偏离设计工况。</p>
+<p>第 III 节为滚行做了有意的简化。计算一个工作点时固定髋关节，忽略腿连杆的动态贡献，假设构件刚性、关节理想、轮地纯滚，并省略电机快动态与系统延迟。这样可以在直立附近得到适合反馈设计的线性系统。腿正在快速蹬伸时，这些前提最薄弱，后面的分阶段控制正好把这段动作单独拿出来。</p>
+</section>
+<section id="s-2">
+<h2>从高度估计到跳跃时序</h2>
+<p>式（6）可读为 u = −K(ĥ)x̂。状态观测器给出平衡状态估计 x̂ 及当前高度 ĥ，控制器按高度插值相邻增益矩阵，再将状态偏差映射为轮端控制量。选择增益时已经隐含了对未来状态偏差和控制代价的权衡。实际落地若出现轮胎滑动或电机饱和，线性模型中的稳定性论证就不能直接覆盖这一瞬间。</p>
+<p>图 5 中，缩腿期间仍保持平衡。高度变化后的姿态稳定下来，机器人才开始加速。飞行时间测距传感器检测台阶距离，达到预定位置后，两个髋电机同步伸腿。伸展完成后停用滚行稳定器。空中收腿有助于轮缘避开台阶棱角，髋部力矩越过阈值则提示轮子已触地，控制任务切回稳定与缓冲。</p>
+</section>
+<section id="s-3">
+<h2>公式直觉 · 独立推导</h2>
+<div class="math">Δx ≈ v Δt</div><p>若触发附近前进速度 v 近似不变，时序误差 Δt 会转化为起跳位置偏差 Δx。即使跳高一致，轮缘也可能撞到台阶立面。</p>
+</section>
+<section id="s-4">
+<h2>实验与结果 · 作者报告</h2>
+<p>图 10 的真机登上 10 cm 台阶，作者指出台阶前后各需要至少 90 cm 的加速与着陆空间。图 11 另示倒地起身。</p>
+</section>
+<section id="s-5">
+<h2>怎样分辨越障与自起身</h2>
+<p>图 10 应沿时间轴对照髋部动作和轮子位置。即使质心达到足够高度，若收腿过晚，前轮廓仍可能碰到棱边。图 11 面对的是另一类初始条件，机器人要从倒地静止姿态进入可由平衡器接管的状态。两项展示不宜合并成一次越障能力评估。</p>
+<p>论文先用来自 CAD 的质量和惯量参数在 Gazebo 中测试控制逻辑，再用样机检查事件时序。读这类对照时，可以把测距触发、髋关节伸展完成和重新接触地面的时间戳作为对齐点。若仅按试验开始时刻叠图，助跑速度的微小差异就可能被误读为落地控制滞后。</p>
+<p class="source-note">核对实验与图表（PDF 页序）<br><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2005.11435v1#page=5">第 5 页 ↗</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2005.11435v1#page=6">第 6 页 ↗</a></p>
+</section>
+<section id="s-6">
+<h2>复现分析与 TITA 迁移设想</h2>
+<p>评测时把进入速度、触发距离和落地后恢复距离列在一起。连续楼梯没有同样的缓冲区，单级演示不足以推断连续通过率。</p><p>在 TITA 上先记录高度指令到实际腿长变化的滞后，再核对测距时间戳和触地信号。若没有髋力矩反馈，可先离线标注视频中的触地帧，检验现有传感量能否可靠识别它，避免直接移用 Ascento 的事件阈值。</p><p class="source-note">以上迁移建议为本站分析，尚未在 TITA 上验证。</p>
+</section>
+<section id="s-7">
+<h2>来源与许可</h2>
+<p><a href="https://arxiv.org/abs/2005.11435v1" target="_blank" rel="noopener">arXiv 2005.11435v1 ↗</a> · <a href="https://doi.org/10.1109/ICRA.2019.8793792" target="_blank" rel="noopener">DOI 10.1109/ICRA.2019.8793792 ↗</a></p><p><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/" target="_blank" rel="noopener">arXiv 非独占分发许可 ↗</a>。未确认此版本允许本站公开再分发及翻译。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p>
+</section>
+</main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>增益调度</summary><small lang="en">Gain scheduling</small><p>按腿长选取或插值反馈增益，避免让同一组参数覆盖所有姿态。</p></details><details open><summary>本体结构</summary>Ascento 闭链双轮足</details><details open><summary>控制方法</summary>分阶段跳跃与 LQR 平衡</details><details open><summary>证据范围</summary>原型，图10–11</details><details open><summary>阅读提示</summary>先画出每阶段的可控量</details></aside></div></body></html>
