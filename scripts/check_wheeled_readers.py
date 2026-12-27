@@ -14,6 +14,7 @@ assert set(papers) == {f"P{i:02}" for i in [*range(1, 18), 21]}
 for key, paper in papers.items():
     local_pdf = root / paper["project"] / "original.pdf"
     allowed = key in {"P03", "P15", "P16", "P21"}
+    assert allowed == (paper["status"] == "全文翻译"), key
     assert allowed == local_pdf.exists() == paper["pdf"].startswith("papers/"), key
     assert allowed == (paper["license_url"] == "https://creativecommons.org/licenses/by/4.0/"), key
     assert (paper["status"] == "摘要笔记") == (key in {"P05", "P08", "P11", "P14"}), key
@@ -46,6 +47,38 @@ with sync_playwright() as pw:
         page.locator(".card").first.wait_for()
         assert page.locator(".card").count() == 18
         for key, paper in papers.items():
+            if paper["status"] == "全文翻译":
+                page.goto(base + "?tag=双轮足#library")
+                page.fill("#search", key)
+                assert page.locator(".card").count() == 1
+                page.locator(".card-foot a").first.click()
+                assert page.url.endswith(paper["reader"])
+                assert page.locator(".chinese h1").inner_text() == paper["title"]
+                assert page.locator("header a").first.get_attribute("href") == "original.pdf"
+                assert page.locator(".chinese .credit a").first.get_attribute("href") == paper["source"]
+                assert page.evaluate("""[...document.querySelectorAll('nav a')].every(a =>
+                    document.getElementById(a.hash.slice(1)))""")
+                for selector in (".chinese", ".parallel"):
+                    if selector == ".parallel":
+                        page.click("#parallelBtn")
+                    article = page.locator(selector)
+                    assert article.is_visible()
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (key, width)
+                    assert article.locator("img").evaluate_all("""async imgs => {
+                        await Promise.all(imgs.map(img => {
+                            img.loading = 'eager';
+                            return img.decode();
+                        }));
+                        return imgs.every(img => img.naturalWidth > 0 &&
+                            img.clientWidth <= img.parentElement.clientWidth + 1);
+                    }"""), (key, width)
+                    assert article.locator(".equation").count() > 0
+                    assert article.locator(".equation").evaluate_all("""els => els.every(el =>
+                        el.scrollWidth <= el.clientWidth &&
+                        el.getBoundingClientRect().height <= el.firstChild.height + 2)"""), key
+                page.click("#zhBtn")
+                assert page.locator(".chinese").is_visible()
+                continue
             page.goto(base + paper["reader"])
             assert page.locator("h1").inner_text() == paper["title"]
             assert page.locator("figure img").evaluate("img => img.naturalWidth > 0")

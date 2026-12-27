@@ -425,7 +425,7 @@ embeddedPapers.push(...[
   },
   {
     "id": "cart-lipm-wheel",
-    "title": "滚行中迈步：双轮足在线混合运动规划",
+    "title": "双轮足机器人的在线动态运动规划与控制",
     "title_original": "Online Dynamic Motion Planning and Control for Wheeled Biped Robots",
     "authors": [
       "Songyan Xin",
@@ -445,7 +445,7 @@ embeddedPapers.push(...[
     "reader": "papers/cart-lipm-wheel/translation-reading.html",
     "pdf": "papers/cart-lipm-wheel/original.pdf",
     "cover": "papers/cart-lipm-wheel/assets/figures/method.svg",
-    "status": "笔记与节译",
+    "status": "全文翻译",
     "review_id": "P03",
     "source": "https://arxiv.org/abs/2003.03678v1",
     "version": "arXiv 2003.03678v1",
@@ -578,7 +578,7 @@ embeddedPapers.push(...[
   },
   {
     "id": "rbf-l-one-wbc",
-    "title": "双轮足自适应控制：RBF 增益拟合与全身协调",
+    "title": "面向双轮足机器人的 RBF-L1-WBC 方法",
     "title_original": "An RBF-L1-WBC Approach for Bipedal Wheeled Robots",
     "authors": [
       "Renyi Zhou",
@@ -604,7 +604,7 @@ embeddedPapers.push(...[
     "reader": "papers/rbf-l-one-wbc/translation-reading.html",
     "pdf": "papers/rbf-l-one-wbc/original.pdf",
     "cover": "papers/rbf-l-one-wbc/assets/figures/method.svg",
-    "status": "笔记与节译",
+    "status": "全文翻译",
     "review_id": "P15",
     "source": "https://www.mdpi.com/2075-1702/14/2/229",
     "version": "Machines 14(2), 229",
@@ -612,7 +612,7 @@ embeddedPapers.push(...[
   },
   {
     "id": "ftsr-recovery",
-    "title": "FTSR：无臂双轮足如何从倒地恢复到行驶",
+    "title": "基于力引导学习的无臂双轮足机器人鲁棒跌倒恢复",
     "title_original": "Robust Fall Recovery for Armless Bipedal-Wheeled Robots Via Force-Guided Learning",
     "authors": [
       "Haidong Hou",
@@ -639,7 +639,7 @@ embeddedPapers.push(...[
     "reader": "papers/ftsr-recovery/translation-reading.html",
     "pdf": "papers/ftsr-recovery/original.pdf",
     "cover": "papers/ftsr-recovery/assets/figures/method.svg",
-    "status": "笔记与节译",
+    "status": "全文翻译",
     "review_id": "P16",
     "source": "https://arxiv.org/abs/2606.14270v1",
     "version": "arXiv 2606.14270v1",
@@ -647,7 +647,7 @@ embeddedPapers.push(...[
   },
   {
     "id": "c-three-lorm",
-    "title": "C³-LoRM：用低秩调制统一滚行、迈步和跳跃",
+    "title": "C³-LoRM：基于对比式指令条件低秩调制的轮腿机器人统一多技能运动控制",
     "title_original": "C3-LoRM: Unified Multi-Skill Locomotion Control for Wheel-Legged Robots via Contrastive Command-Conditioned Low-Rank Modulation",
     "authors": [
       "Xing He",
@@ -668,7 +668,7 @@ embeddedPapers.push(...[
     "reader": "papers/c-three-lorm/translation-reading.html",
     "pdf": "papers/c-three-lorm/original.pdf",
     "cover": "papers/c-three-lorm/assets/figures/method.svg",
-    "status": "笔记与节译",
+    "status": "全文翻译",
     "review_id": "P21",
     "source": "https://arxiv.org/abs/2612.11178v1",
     "version": "arXiv 2612.11178v1",
