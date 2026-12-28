@@ -1,0 +1,37 @@
+{
+  "id": "rbf-l-one-wbc",
+  "title": "面向双轮足机器人的 RBF-L1-WBC 方法",
+  "title_original": "An RBF-L1-WBC Approach for Bipedal Wheeled Robots",
+  "authors": [
+    "Renyi Zhou",
+    "Yisheng Guan",
+    "Xiaoqun Chen",
+    "Haobin Zhu",
+    "Qianwen Cao",
+    "Guangcai Ma",
+    "Tie Zhang",
+    "Shouyan Chen"
+  ],
+  "year": 2026,
+  "venue": "Machines",
+  "doi": "10.3390/machines14020229",
+  "tags": [
+    "双轮足",
+    "运动控制",
+    "全身控制",
+    "自适应控制"
+  ],
+  "abstract": "径向基函数（RBF）网络拟合离线求得的 LQR 增益，L1 自适应控制补偿模型偏差，WBC 在全身层面协调任务。",
+  "project": "papers/rbf-l-one-wbc",
+  "reader": "papers/rbf-l-one-wbc/translation-reading.html",
+  "pdf": "papers/rbf-l-one-wbc/original.pdf",
+  "cover": "papers/rbf-l-one-wbc/assets/figures/method.svg",
+  "status": "全文翻译",
+  "review_id": "P15",
+  "source": "https://www.mdpi.com/2075-1702/14/2/229",
+  "version": "Machines 14(2), 229",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "key": "Machines 14(2), 229",
+  "url": "https://www.mdpi.com/2075-1702/14/2/229",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}

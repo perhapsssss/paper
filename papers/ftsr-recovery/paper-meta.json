@@ -1,0 +1,38 @@
+{
+  "id": "ftsr-recovery",
+  "title": "基于力引导学习的无臂双轮足机器人鲁棒跌倒恢复",
+  "title_original": "Robust Fall Recovery for Armless Bipedal-Wheeled Robots Via Force-Guided Learning",
+  "authors": [
+    "Haidong Hou",
+    "Zhangguo Yu",
+    "Tao Han",
+    "Hengbo Qi",
+    "Khaleel Ghazal",
+    "Yu Zhang",
+    "Yidong Du",
+    "Xuechao Chen",
+    "Fei Meng"
+  ],
+  "year": 2026,
+  "venue": "RA-L",
+  "doi": "10.1109/LRA.2026.3701481",
+  "tags": [
+    "双轮足",
+    "运动控制",
+    "强化学习",
+    "教师学生"
+  ],
+  "abstract": "FTSR 用与实时高度相关的辅助力帮助仿真探索，将对辅助的依赖写成约束，再用分阶段奖励衔接抬高、稳姿与行驶。",
+  "project": "papers/ftsr-recovery",
+  "reader": "papers/ftsr-recovery/translation-reading.html",
+  "pdf": "papers/ftsr-recovery/original.pdf",
+  "cover": "papers/ftsr-recovery/assets/figures/method.svg",
+  "status": "全文翻译",
+  "review_id": "P16",
+  "source": "https://arxiv.org/abs/2606.14270v1",
+  "version": "arXiv 2606.14270v1",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "key": "arXiv 2606.14270v1",
+  "url": "https://arxiv.org/abs/2606.14270v1",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}

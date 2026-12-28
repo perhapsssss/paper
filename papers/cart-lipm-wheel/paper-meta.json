@@ -1,0 +1,31 @@
+{
+  "id": "cart-lipm-wheel",
+  "title": "双轮足机器人的在线动态运动规划与控制",
+  "title_original": "Online Dynamic Motion Planning and Control for Wheeled Biped Robots",
+  "authors": [
+    "Songyan Xin",
+    "Sethu Vijayakumar"
+  ],
+  "year": 2020,
+  "venue": "IROS",
+  "doi": "10.1109/IROS45743.2020.9340967",
+  "tags": [
+    "双轮足",
+    "运动控制",
+    "MPC",
+    "全身控制"
+  ],
+  "abstract": "滚行由 Cart-LIPM 预测，换支撑由欠驱动线性倒立摆描述，逆动力学全身控制器把参考转成含车轮在内的关节动作。",
+  "project": "papers/cart-lipm-wheel",
+  "reader": "papers/cart-lipm-wheel/translation-reading.html",
+  "pdf": "papers/cart-lipm-wheel/original.pdf",
+  "cover": "papers/cart-lipm-wheel/assets/figures/method.svg",
+  "status": "全文翻译",
+  "review_id": "P03",
+  "source": "https://arxiv.org/abs/2003.03678v1",
+  "version": "arXiv 2003.03678v1",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "key": "arXiv 2003.03678v1",
+  "url": "https://arxiv.org/abs/2003.03678v1",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}

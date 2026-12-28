@@ -1,0 +1,32 @@
+{
+  "id": "c-three-lorm",
+  "title": "C³-LoRM：基于对比式指令条件低秩调制的轮腿机器人统一多技能运动控制",
+  "title_original": "C3-LoRM: Unified Multi-Skill Locomotion Control for Wheel-Legged Robots via Contrastive Command-Conditioned Low-Rank Modulation",
+  "authors": [
+    "Xing He",
+    "Jiatao Ding",
+    "Liang Hu"
+  ],
+  "year": 2026,
+  "venue": "arXiv 预印本",
+  "doi": "10.48550/arXiv.2612.11178",
+  "tags": [
+    "双轮足",
+    "运动控制",
+    "强化学习",
+    "多技能控制"
+  ],
+  "abstract": "C³-LoRM 在共享网络上加入由技能指令调制的低秩残差，并用对比学习约束指令与调制参数之间的对应关系。",
+  "project": "papers/c-three-lorm",
+  "reader": "papers/c-three-lorm/translation-reading.html",
+  "pdf": "papers/c-three-lorm/original.pdf",
+  "cover": "papers/c-three-lorm/assets/figures/method.svg",
+  "status": "全文翻译",
+  "review_id": "P21",
+  "source": "https://arxiv.org/abs/2612.11178v1",
+  "version": "arXiv 2612.11178v1",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "key": "arXiv 2612.11178v1",
+  "url": "https://arxiv.org/abs/2612.11178v1",
+  "license": "https://creativecommons.org/licenses/by/4.0/"
+}

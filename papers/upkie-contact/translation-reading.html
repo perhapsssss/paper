@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Upkie：用力矩和惯性信号估计轮地接触｜研究笔记</title><link rel="stylesheet" href="../../assets/wheeled-reading.css"></head>
+<body><header><strong>P12｜研究笔记</strong><a class="tool" href="https://arxiv.org/pdf/2410.12345v3" target="_blank" rel="noopener">原文 PDF ↗</a><a class="tool" href="../../index.html?tag=双轮足#library">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul>
+<li><a href="#s-0">研究问题</a></li>
+<li><a href="#s-1">接触是隐藏状态，传感器只给出线索</a></li>
+<li><a href="#s-2">怎样从加速度里提取切换线索</a></li>
+<li><a href="#s-3">公式直觉 · 独立推导</a></li>
+<li><a href="#s-4">实验与结果 · 作者报告</a></li>
+<li><a href="#s-5">漏检和延迟需要分别报告</a></li>
+<li><a href="#s-6">复现分析与 TITA 迁移设想</a></li>
+<li><a href="#s-7">来源与许可</a></li>
+</ul></nav>
+<main><h1>Upkie：用力矩和惯性信号估计轮地接触</h1><p lang="en">A Data-Driven Contact Estimation Method for Wheeled-Biped Robots</p><p>Ü. Bora Gökbakan, Frederike Dümbgen, Stéphane Caron</p><p>ICRA · 2025 · <a href="https://arxiv.org/abs/2410.12345v3" target="_blank" rel="noopener">arXiv 2410.12345v3 ↗</a></p>
+<p class="source-note">已查阅全文的方法与实验部分。下文依据论文论证顺序整理，原文结果、公式解释与迁移建议分列。</p>
+<section id="s-0">
+<h2>研究问题</h2>
+<p>轮子短暂离地时，单靠电机力矩能否分清腾空和轻载滚动？</p><p>用轮、膝力矩数据做核密度估计（KDE），构造接触与腾空两种状态的观测似然。IMU 竖直加速度历史用于预测状态转移。</p>
+</section>
+<section id="s-1">
+<h2>接触是隐藏状态，传感器只给出线索</h2>
+<figure><img src="assets/figures/method.svg" alt="惯性预测 力矩似然 接触后验"><figcaption>本站绘制 · 惯性预测 → 力矩似然 → 接触后验</figcaption></figure>
+<p>论文把每个采样时刻的轮地关系写成接触 C 或非接触 ¬C。希望估计的是给定迄今全部读数之后的状态概率。滤波器只保存上一步的概率，再结合两类新信息向前递推。这样就能把当前轮端是否承载与最近是否发生过切换分成两个统计问题，分别设计观测模型和转移模型。</p>
+<p>观测模型按人工标签将轮、膝力矩样本分组。在每组样本周围放置平滑核并求和，得到相应状态下的概率密度。两类密度高度重叠时，同一力矩读数在两种状态下都常见，观测本身就难以下结论。试验中髋膝位置固定、轮子使用速度控制，这一条件会直接影响采到的力矩分布。</p>
+</section>
+<section id="s-2">
+<h2>怎样从加速度里提取切换线索</h2>
+<p>作者将近期加速度投影到世界系竖直方向，对窗口信号做短时傅里叶变换。起跳和落地都可能引起瞬态冲击，频域能量升高时，用平滑的概率函数提高对切换事件的判断。能量本身难以分清起落方向，必须结合上一个状态来判断新的接触概率。</p>
+<p>用 a 表示从接触转到腾空的概率，b 表示从腾空转为接触的概率。按全概率公式独立整理，预测值 q = (1 − a)pₜ₋₁ + b(1 − pₜ₋₁)。第一项来自一直保持接触的路径，第二项来自刚刚落地的路径。随后再用力矩观测更新 q，避免把一次振动直接解释成确定的接触翻转。</p>
+</section>
+<section id="s-3">
+<h2>公式直觉 · 独立推导</h2>
+<div class="math">pₜ = L₁q / [L₁q + L₀(1 − q)]</div><p>令 q 为预测接触概率，L₁ 和 L₀ 分别为当前力矩在接触、腾空条件下的似然，pₜ 为归一化后的接触后验。短腾空期间，强先验可能延迟切换。</p>
+</section>
+<section id="s-4">
+<h2>实验与结果 · 作者报告</h2>
+<p>Bullet 仿真之外，表 I 的真机逐点统计中，腾空精确率与召回率为 0.55、0.37，仅用观测时为 0.53、0.40。</p>
+</section>
+<section id="s-5">
+<h2>漏检和延迟需要分别报告</h2>
+<p>表 III 只对正确识别的转移统计延迟。起跳一列中，贝叶斯方法为 77.1 ± 31.8 ms，仅观测方法为 83.1 ± 31.9 ms。着陆一列则分别为 17.9 ± 9.1 ms 和 10.1 ± 7.37 ms。增加转移模型后两个方向的均值变化相反，不能概括为所有事件都检测得更快。</p>
+<p>表 II 统计的是四分钟内的十次跌落。以起跳为例，贝叶斯滤波与仅观测方案的事件召回率都是 1.0，精确率分别为 0.91 和 0.59。一次短暂腾空只要被识别出切换，就可能算作事件命中，但切换晚了几十毫秒仍会错过中间不少采样点。这解释了为什么事件召回率可以很高，逐点腾空召回率却偏低。</p>
+<p class="source-note">核对实验与图表（PDF 页序）<br><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2410.12345v3#page=5">第 5 页 ↗</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2410.12345v3#page=6">第 6 页 ↗</a></p>
+</section>
+<section id="s-6">
+<h2>复现分析与 TITA 迁移设想</h2>
+<p>接触样本占比高时总体准确率会掩盖漏检。应把起跳与触地延迟分列，并检查漏检是否发生在最短腾空段。动态腿动作会改变力矩分布，需要重新校准。</p><p>在 TITA 上应分开采集静态腿、主动伸缩以及轮端突加扭矩的片段。先用同步外部视频标注，再按连续试验段划分训练与验证数据，避免相邻帧泄入测试集。闭环接入前还要检查误报是否会过早关闭平衡器。</p><p class="source-note">以上迁移建议为本站分析，尚未在 TITA 上验证。</p>
+</section>
+<section id="s-7">
+<h2>来源与许可</h2>
+<p><a href="https://arxiv.org/abs/2410.12345v3" target="_blank" rel="noopener">arXiv 2410.12345v3 ↗</a> · <a href="https://doi.org/10.1109/ICRA55743.2025.11128254" target="_blank" rel="noopener">DOI 10.1109/ICRA55743.2025.11128254 ↗</a></p><p><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/" target="_blank" rel="noopener">arXiv 非独占分发许可 ↗</a>。未确认此版本允许本站公开再分发及翻译。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p>
+</section>
+</main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>观测似然</summary><small lang="en">Measurement likelihood</small><p>假设某一接触状态成立时，传感器产生当前读数的相对可能性。</p></details><details open><summary>本体结构</summary>Upkie 双轮足，试验固定髋膝</details><details open><summary>控制方法</summary>轮膝力矩 KDE 似然、IMU 转移与贝叶斯滤波</details><details open><summary>证据范围</summary>Bullet 与真机人工标注，表I</details><details open><summary>阅读提示</summary>先复现实验，再评估闭环代价</details></aside></div></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ascento：用 LQR 协调闭链双轮足全身控制｜研究笔记</title><link rel="stylesheet" href="../../assets/wheeled-reading.css"></head>
+<body><header><strong>P02｜研究笔记</strong><a class="tool" href="https://arxiv.org/pdf/2005.11431v1" target="_blank" rel="noopener">原文 PDF ↗</a><a class="tool" href="../../index.html?tag=双轮足#library">返回论文库</a><button type="button" onclick="window.print()">打印 / 导出 PDF</button></header>
+<div class="layout"><nav aria-label="章节导航"><b>章节导航</b><ul>
+<li><a href="#s-0">研究问题</a></li>
+<li><a href="#s-1">从开链模型恢复真实机构</a></li>
+<li><a href="#s-2">为什么把角加速度交给优化器</a></li>
+<li><a href="#s-3">公式直觉 · 独立推导</a></li>
+<li><a href="#s-4">实验与结果 · 作者报告</a></li>
+<li><a href="#s-5">怎样看待摆锤和异高地面</a></li>
+<li><a href="#s-6">复现分析与 TITA 迁移设想</a></li>
+<li><a href="#s-7">来源与许可</a></li>
+</ul></nav>
+<main><h1>Ascento：用 LQR 协调闭链双轮足全身控制</h1><p lang="en">LQR-Assisted Whole-Body Control of a Wheeled Bipedal Robot With Kinematic Loops</p><p>Victor Klemm, Alessandro Morra, Lionel Gulich, Dominik Mannhart, David Rohr, Mina Kamel, Yvain de Viragh, Roland Siegwart</p><p>RA-L · 2020 · <a href="https://arxiv.org/abs/2005.11431v1" target="_blank" rel="noopener">arXiv 2005.11431v1 ↗</a></p>
+<p class="source-note">已查阅全文的方法与实验部分。下文依据论文论证顺序整理，原文结果、公式解释与迁移建议分列。</p>
+<section id="s-0">
+<h2>研究问题</h2>
+<p>加速需要暂时倾身，若全身控制器同时要求机身直立和轮速立即跟踪，会发生什么？</p><p>作者把线性二次调节器（LQR）的输出设为目标俯仰角加速度，交给全身控制器（WBC）分配关节力矩。</p>
+</section>
+<section id="s-1">
+<h2>从开链模型恢复真实机构</h2>
+<figure><img src="assets/figures/method.svg" alt="俯仰与轮速 目标角加速度 分层求解"><figcaption>本站绘制 · 俯仰与轮速 → 目标角加速度 → 分层求解</figcaption></figure>
+<p>论文先处理一个容易被简化模型遮住的问题。Ascento 的并联连杆形成闭环，同一个铰接点从两条支链算出来的位置必须相同。作者先在铰点切开环路，得到容易写出运动方程的树形系统，再把切口两端的作用力与反作用力作为未知量放回动力学。这样既能保留连杆惯性，也能约束两端共同运动。</p>
+<p>令 Jₗ 表示两端相对速度的雅可比，u 表示广义速度。按上述几何关系独立推导，闭合时有 Jₗu = 0，沿时间求导即得 Jₗu̇ = −J̇ₗu。右端说明即使希望切口毫不分离，几何形状的变化仍会贡献加速度。轮地接触还要另行处理，因为滚动时接触位置不断更换，不能把某个轮缘材料点永久钉在地面上。</p>
+</section>
+<section id="s-2">
+<h2>为什么把角加速度交给优化器</h2>
+<p>先想象速度指令突然增大。直立状态下，若立即要求轮子大幅向前加速，支撑点会跑到质心前方。控制器需要安排俯仰变化，让车身先建立有利的倾角。论文把轮子以外的部分等效为摆，在当前工况附近求解局部调节问题，让速度与角度误差共同决定下一步俯仰运动。</p>
+<p>全身求解按动力学、基座高度、横滚、LQR 平衡、偏航、减小驱动力矩的次序处理任务。每一级都要遵守电机双向力矩上限、地面只能提供推力以及滚动方向的静摩擦限制。低优先级目标只能利用前面留下的自由度。若某一侧轮载减小，同样的切向驱动力更容易超出该轮的摩擦能力。</p>
+</section>
+<section id="s-3">
+<h2>公式直觉 · 独立推导</h2>
+<div class="math">θ̈* = −K [Δθ, Δθ̇, Δv]ᵀ</div><p>Δ 表示相对工作点的误差，K 为反馈增益。速度误差会改变俯仰指令，因此刚开始加速时的倾斜可能正是控制器希望出现的动作。</p>
+</section>
+<section id="s-4">
+<h2>实验与结果 · 作者报告</h2>
+<p>原型控制频率为 400 Hz。作者报告平均每周期用时 1.56 ms，其中分层优化占 1.20 ms。平均值无法说明最坏情况下能否及时完成。图 8 中 2 kg 摆锤从相对高度 1 m 落下撞击，旧控制器失稳，新方案约 1 s 达到 T90。图 9 展示左右轮地面异高时的适应。</p>
+</section>
+<section id="s-5">
+<h2>怎样看待摆锤和异高地面</h2>
+<p>图 8 可以沿速度和俯仰两条曲线判断恢复过程。轮子为接住质心而产生的短时位移并非单独的跟踪失败。图 9 改变左右支撑高度，检验的是闭链运动与横滚目标能否同时满足。论文还在转弯试验中讨论利用零力矩点调整横滚参考，侧向载荷转移与前后平衡各有不同的评价量。</p>
+<p>还要留意图中信号的来历。上方的画面给出两个控制器的定性差异，下面两张曲线对应新方案。作者说明俯仰角加速度响应由当前系统状态结合动力学方程计算。它与直接传感器读数的误差来源不同，用它检查模型时要避免把同一组计算结果当作独立测量。</p>
+<p class="source-note">核对实验与图表（PDF 页序）<br><a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2005.11431v1#page=7">第 7 页 ↗</a> · <a target="_blank" rel="noopener" href="https://arxiv.org/pdf/2005.11431v1#page=8">第 8 页 ↗</a></p>
+</section>
+<section id="s-6">
+<h2>复现分析与 TITA 迁移设想</h2>
+<p>作者把冲击试验定为定性对照。重复实验应固定撞击高度与方向，记录实际冲量、饱和时长和恢复判据。仅凭摆锤势能无法得到机身受到的峰值力。</p><p>迁移至 TITA 前，应先根据实际连杆拓扑重新建立约束。若能读取关节力矩与轮速，可在日志回放中同时画出目标角加速度、全身求解结果和实测响应，区分目标设计失配、约束截断与电机跟随不足。</p><p class="source-note">以上迁移建议为本站分析，尚未在 TITA 上验证。</p>
+</section>
+<section id="s-7">
+<h2>来源与许可</h2>
+<p><a href="https://arxiv.org/abs/2005.11431v1" target="_blank" rel="noopener">arXiv 2005.11431v1 ↗</a> · <a href="https://doi.org/10.1109/LRA.2020.2979625" target="_blank" rel="noopener">DOI 10.1109/LRA.2020.2979625 ↗</a></p><p><a href="https://arxiv.org/licenses/nonexclusive-distrib/1.0/" target="_blank" rel="noopener">arXiv 非独占分发许可 ↗</a>。未确认此版本允许本站公开再分发及翻译。本站仅提供独立笔记和外部链接，未转载 PDF、原图或译文。 方法图、公式说明与分析均为本站独立整理。</p>
+</section>
+</main><aside class="terms"><h3>术语与阅读索引</h3><details open><summary>分层二次规划</summary><small lang="en">Hierarchical quadratic programming</small><p>先求高优先级任务，再在保留其结果的条件下处理次级目标。</p></details><details open><summary>本体结构</summary>Ascento 闭链双轮足</details><details open><summary>控制方法</summary>闭环约束、滚动约束与分层 QP，嵌入 LQR 任务</details><details open><summary>证据范围</summary>原型，图8–9</details><details open><summary>阅读提示</summary>把平衡纳入任务优先级</details></aside></div></body></html>

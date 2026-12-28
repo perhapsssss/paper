@@ -19,3 +19,7 @@
   .quick-read-button{min-height:44px}
   .quick-read-panel{margin-top:8px}
 }
+
+/* Preserve all three labels in the wheeled-biped concept diagrams. */
+.card-visual.method-preview { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.card-visual.method-preview img { object-fit: contain; }
