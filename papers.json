@@ -973,5 +973,25 @@
     "source": "https://arxiv.org/abs/2612.11178v1",
     "version": "arXiv 2612.11178v1",
     "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "zsl1-mpc-wbc-handbook",
+    "title": "MPC 与 WBC · 从足端受力到关节力矩",
+    "title_original": "",
+    "authors": [
+      "ZSL-1 工程自学版"
+    ],
+    "year": 2026,
+    "venue": "工程手册",
+    "tags": [
+      "四足机器人",
+      "模型预测控制",
+      "全身控制"
+    ],
+    "abstract": "ZSL-1 四足机器人运动控制工程手册。",
+    "project": "papers/zsl1-mpc-wbc-handbook",
+    "reader": "papers/zsl1-mpc-wbc-handbook/ZSL1_MPC_WBC_Handbook.pdf",
+    "pdf": "papers/zsl1-mpc-wbc-handbook/ZSL1_MPC_WBC_Handbook.pdf",
+    "status": "PDF"
   }
 ]
